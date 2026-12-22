@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://comic-manager.local/schemas/progress.schema.json",
+  "title": "Comic Manager User Progress Persistence & Backup Schema",
+  "description": "Versioned client-side localStorage persistence and portable JSON export/import contract for reader progress.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "datasetVersion",
+    "exportedAt",
+    "activeEraId",
+    "readIssueIds",
+    "skippedBlockIds",
+    "preservedUnknownIds"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0",
+      "description": "Progress envelope schema version."
+    },
+    "datasetVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$",
+      "description": "Semantic version of the chronology dataset active when this progress snapshot was written."
+    },
+    "exportedAt": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ISO 8601 UTC date-time timestamp (or non-empty timestamp string) recording when the snapshot was exported or saved."
+    },
+    "activeEraId": {
+      "$ref": "#/$defs/canonicalId",
+      "description": "Canonical ID of the reader's currently focused era."
+    },
+    "readIssueIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/canonicalId"
+      },
+      "description": "Deduplicated list of canonical issue IDs marked as read."
+    },
+    "skippedBlockIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/canonicalId"
+      },
+      "description": "Deduplicated list of canonical block IDs explicitly marked as skipped."
+    },
+    "preservedUnknownIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Unrecognized legacy or future IDs preserved non-destructively across dataset migrations and export/import round-trips."
+    }
+  },
+  "$defs": {
+    "canonicalId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "minLength": 1
+    }
+  }
+}

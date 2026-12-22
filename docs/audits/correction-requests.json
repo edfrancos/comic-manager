@@ -1,0 +1,72 @@
+{
+  "auditVersion": "v1",
+  "status": "APPROVED",
+  "requests": [
+    {
+      "id": "CR-001",
+      "severity": "major",
+      "ownerAgent": "marvel-bibliographic-researcher",
+      "targetFile": "research/catalog/bibliographic-catalog.json",
+      "targetId": "avengers-2010",
+      "category": "metadata",
+      "description": "Malformed MediaWiki infobox template text ('| Inker2_1            =' and '| Inker2_1                =') leaked into artist/creator arrays for series 'avengers-2010' (primaryCreators[2]) and 12 atomic issues: avengers-2010-6, avengers-2010-7, avengers-2010-8, avengers-2010-11, avengers-2010-12, new-avengers-2010-4, new-avengers-2010-5, new-avengers-2010-6, new-avengers-2010-7, new-avengers-2010-8, new-avengers-2010-10, and new-avengers-2010-11.",
+      "expectedResolution": "Remove all malformed '| Inker2_1 ... =' strings from series[id='avengers-2010'].primaryCreators and all 12 affected issues' creators.artists arrays (optionally replacing them only with verified human creator names from bibliographic sources, never template markup). Ensure every remaining issue still has at least one verified writer and one verified artist.",
+      "status": "resolved"
+    },
+    {
+      "id": "CR-002",
+      "severity": "major",
+      "ownerAgent": "marvel-continuity-architect",
+      "targetFile": "data/chronology.json",
+      "targetId": "avengers-2010",
+      "category": "metadata",
+      "description": "Malformed MediaWiki infobox template text ('| Inker2_1            =' and '| Inker2_1                =') propagated from the catalog into public UI-facing metadata in data/chronology.json for series 'avengers-2010' (primaryCreators[2]) and 12 atomic issues: avengers-2010-6, avengers-2010-7, avengers-2010-8, avengers-2010-11, avengers-2010-12, new-avengers-2010-4, new-avengers-2010-5, new-avengers-2010-6, new-avengers-2010-7, new-avengers-2010-8, new-avengers-2010-10, and new-avengers-2010-11.",
+      "expectedResolution": "After CR-001 is resolved in research/catalog/bibliographic-catalog.json, sync series[id='avengers-2010'].primaryCreators and the 12 affected issues[].creators arrays in data/chronology.json so zero malformed markup strings remain anywhere in the public dataset. Re-run hooks/dataset-validation.mjs and hooks/spoiler-review.mjs.",
+      "status": "resolved"
+    },
+    {
+      "id": "CR-003",
+      "severity": "minor",
+      "ownerAgent": "marvel-bibliographic-researcher",
+      "targetFile": "research/catalog/bibliographic-catalog.json",
+      "targetId": "secret-invasion-2008",
+      "category": "metadata",
+      "description": "Duplicate and unnormalized creator name variants appear in series and issue creator lists. Specifically, secret-invasion-2008.primaryCreators lists both 'Leinil Francis Yu' and 'Leinil Yu', and the-sentry-2005.primaryCreators lists both 'John Romita, Jr.' and 'John Romita Jr.'. Cross-catalog variants also exist for: 'Daniel Acuna' vs 'Daniel Acuña', 'Esad Ribic' vs 'Esad Ribić', 'Harvey Talibao' vs 'Harvey Tolibao', 'John Romita, Jr.' vs 'John Romita Jr.', 'Leinil Yu' vs 'Leinil Francis Yu', 'Michael Avon Oeming' vs 'Mike Oeming', 'Mike Deodato Jr' / 'Mike Deodato Jr.' vs 'Mike Deodato', and 'Walter Simonson' vs 'Walt Simonson'.",
+      "expectedResolution": "Normalize each creator to a single canonical spelling across all 77 series primaryCreators and 713 issue creator arrays (e.g., 'Daniel Acuña', 'Esad Ribić', 'Harvey Tolibao', 'John Romita Jr.', 'Leinil Francis Yu', 'Michael Avon Oeming', 'Mike Deodato Jr.', 'Walt Simonson') and deduplicate repeated entries within the same array.",
+      "status": "resolved"
+    },
+    {
+      "id": "CR-004",
+      "severity": "minor",
+      "ownerAgent": "marvel-continuity-architect",
+      "targetFile": "data/chronology.json",
+      "targetId": "the-sentry-2005",
+      "category": "metadata",
+      "description": "Duplicate and unnormalized creator name variants propagated into data/chronology.json (e.g., secret-invasion-2008.primaryCreators contains both 'Leinil Francis Yu' and 'Leinil Yu'; the-sentry-2005.primaryCreators contains both 'John Romita, Jr.' and 'John Romita Jr.'; cross-dataset inconsistencies for Acuna/Acuña, Ribic/Ribić, Talibao/Tolibao, Oeming, Deodato, and Simonson).",
+      "expectedResolution": "After CR-003 is resolved, sync normalized, deduplicated creator names into data/chronology.json series[].primaryCreators and issues[].creators so UI creator filters and metadata badges do not display duplicate entries for the same person.",
+      "status": "resolved"
+    },
+    {
+      "id": "CR-005",
+      "severity": "minor",
+      "ownerAgent": "marvel-continuity-architect",
+      "targetFile": "data/chronology.json",
+      "targetId": "dep-043",
+      "category": "dag",
+      "description": "DAG dependency 'dep-043' (block-dark-avengers-1-12 -> block-siege-preludes) is typed as 'mandatory', which contradicts its user-visible label 'Recommended event prelude' (and creates mild tension with dep-046, also 'mandatory' with label 'Series continuation').",
+      "expectedResolution": "Align dep-043's label with its edge type — e.g., update label to 'Required event prelude' if keeping type 'mandatory' (consistent with dep-050 and block-siege-preludes.isOptionalSkipAllowed: false), or change type to 'recommended' if intended as advisory. Optionally clarify dep-046's label (e.g., 'Required pre-event continuation'). Re-run hooks/chronology-validation.mjs.",
+      "status": "resolved"
+    },
+    {
+      "id": "CR-006",
+      "severity": "minor",
+      "ownerAgent": "marvel-bibliographic-researcher",
+      "targetFile": "research/evidence/anomalies-and-additions.md",
+      "targetId": "ANO-01",
+      "category": "metadata",
+      "description": "Minor Markdown formatting typo on line 44 in the ANO-01 row: '`#6* (Jun 13, 2018)' mixes a backtick opening with an asterisk closing instead of '*#6*' or '`#6`'.",
+      "expectedResolution": "Fix the typo on line 44 of research/evidence/anomalies-and-additions.md to '*S.H.I.E.L.D. Vol. 2 #5* (May 23, 2018) and *#6* (Jun 13, 2018)' (or matching italic formatting).",
+      "status": "resolved"
+    }
+  ]
+}

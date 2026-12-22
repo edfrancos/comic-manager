@@ -9,6 +9,11 @@ export interface ConvergenceBannerProps {
   onOpenFineOrder: (groupId: string) => void;
 }
 
+function getShortGroupName(title: string): string {
+  const dashIndex = title.indexOf('—');
+  return dashIndex > 0 ? title.slice(0, dashIndex).trim() : title;
+}
+
 /**
  * Full-width Convergence Bridge row linking parallel lanes with neutral ⇄ iconography.
  */
@@ -59,7 +64,11 @@ export function ConvergenceBanner({
                 className="btn btn--secondary btn--compact"
                 onClick={() => onOpenFineOrder(group.id)}
               >
-                <span>Open Crossover Order</span>
+                <span>
+                  {fineOrderGroups.length === 1
+                    ? 'Open Crossover Order'
+                    : `${getShortGroupName(group.title)}${group.required ? '' : ' (Optional)'}`}
+                </span>
                 <span aria-hidden="true">→</span>
               </button>
             ))}

@@ -18,8 +18,8 @@ export interface FineOrderDrawerProps {
 
 /**
  * Level 3 Fine Issue-by-Issue Crossover Drawer:
+ * - Supports all 8 fineOrderGroups (4 required + 4 optional clearly badged).
  * - Accessible modal dialog with focus trap, Escape dismissal, and opener focus restoration.
- * - Live synced checkboxes update Level 2 cards, Era totals, and Global counters immediately.
  */
 export function FineOrderDrawer({
   group,
@@ -45,7 +45,6 @@ export function FineOrderDrawer({
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
-  // Capture triggering element, move focus inside drawer, restore focus on close, trap Tab & Escape.
   useEffect(() => {
     if (!group) return;
 
@@ -137,7 +136,10 @@ export function FineOrderDrawer({
     return true;
   });
 
-  const unreadRequiredIds = requiredSteps.filter((s) => !s.isRead).map((s) => s.step.issueId);
+  const targetBulkIds =
+    requiredSteps.length > 0
+      ? requiredSteps.filter((s) => !s.isRead).map((s) => s.step.issueId)
+      : enrichedSteps.filter((s) => !s.isRead).map((s) => s.step.issueId);
   const fillClass =
     percent === 100
       ? 'progress__fill progress__fill--completed'
@@ -163,7 +165,12 @@ export function FineOrderDrawer({
         <div className="drawer__header">
           <div className="drawer__title-row">
             <div>
-              <span className="eyebrow">Fine Crossover Order</span>
+              <div className="drawer__eyebrow-row">
+                <span className="eyebrow">Fine Crossover Order</span>
+                <span className={group.required ? 'badge badge--required' : 'badge badge--optional'}>
+                  {group.required ? 'Required' : 'Optional'}
+                </span>
+              </div>
               <h2 id={titleId} className="drawer__title">
                 {group.title}
               </h2>
@@ -296,10 +303,19 @@ export function FineOrderDrawer({
             <button
               type="button"
               className="btn btn--primary btn--compact"
-              disabled={unreadRequiredIds.length === 0}
-              onClick={() => onMarkIssuesRead(unreadRequiredIds, `${group.title} (required)`)}
+              disabled={targetBulkIds.length === 0}
+              onClick={() =>
+                onMarkIssuesRead(
+                  targetBulkIds,
+                  requiredSteps.length > 0 ? `${group.title} (required)` : group.title,
+                )
+              }
             >
-              {unreadRequiredIds.length === 0 ? 'All Required Read' : 'Mark Required Read'}
+              {targetBulkIds.length === 0
+                ? 'All Required Read'
+                : requiredSteps.length > 0
+                  ? 'Mark Required Read'
+                  : 'Mark All Read'}
             </button>
             <button
               type="button"

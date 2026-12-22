@@ -172,6 +172,9 @@ export function BlockCard({
         <div className="block-card__badges">
           <LaneBadge lane={lane} compact />
           <span className="badge badge--class">{classLabel}</span>
+          {block.isUltimateCoreTrunk && (
+            <span className="badge badge--class">Bounded Trunk</span>
+          )}
           {block.priority === 'optional' && (
             <span className="badge badge--optional">Optional</span>
           )}

@@ -1,37 +1,67 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import rawDataset from '../data/chronology.json';
 import { getEraConvergences } from './domain/dag';
-import type { ChronologyDataset, Era, FineOrderGroup } from './domain/types';
+import { applyFilters } from './domain/filter';
+import type {
+  ChronologyDataset,
+  Era,
+  FilterCriteria,
+  FineOrderGroup,
+} from './domain/types';
+import { AnalyticsPanel } from './components/AnalyticsPanel';
+import { BackupModal } from './components/BackupModal';
 import { EraNav } from './components/EraNav';
 import { FineOrderDrawer } from './components/FineOrderDrawer';
 import { Header } from './components/Header';
-import { PrintMasthead } from './components/PrintMasthead';
-import { SwimlaneBoard, type BoardViewMode } from './components/SwimlaneBoard';
+import { PrintArchiveView } from './components/PrintArchiveView';
+import { SearchFilterBar, type SearchScope } from './components/SearchFilterBar';
+import {
+  SwimlaneBoard,
+  type BoardViewMode,
+  type LinearOrderScope,
+} from './components/SwimlaneBoard';
 import { ProgressProvider, useProgress } from './state/ProgressContext';
 
 const DATASET = rawDataset as unknown as ChronologyDataset;
 
-/**
- * Configurable vertical-slice era scope.
- * Phase 6 expands to all 12 eras simply by setting this to null (or including all era IDs)
- * with zero architectural changes to components or state calculations.
- */
-export const ENABLED_ERA_IDS: readonly string[] | null = [
-  'era-04-secret-invasion',
-  'era-05-dark-reign',
-];
+const EMPTY_FILTERS: FilterCriteria = {
+  search: '',
+  laneId: 'all',
+  status: 'all',
+  editorialClassification: 'all',
+  priority: 'all',
+  sharedOnly: false,
+  fineCrossoverOnly: false,
+};
 
+function isFilterActive(criteria: FilterCriteria): boolean {
+  return Boolean(
+    (criteria.search && criteria.search.trim().length > 0) ||
+      (criteria.laneId && criteria.laneId !== 'all') ||
+      (criteria.status && criteria.status !== 'all') ||
+      (criteria.editorialClassification && criteria.editorialClassification !== 'all') ||
+      (criteria.priority && criteria.priority !== 'all') ||
+      criteria.sharedOnly ||
+      criteria.fineCrossoverOnly,
+  );
+}
+
+/**
+ * Full 12-era interactive reading guide shell.
+ * Pass optional enabledEraIds only if embedding a scoped slice in tests.
+ */
 export interface AppShellProps {
   enabledEraIds?: readonly string[] | null;
 }
 
-export function AppShell({ enabledEraIds = ENABLED_ERA_IDS }: AppShellProps) {
+export function AppShell({ enabledEraIds = null }: AppShellProps) {
   const {
     dataset,
     progress,
     readIssueSet,
     globalProgress,
     eraProgressById,
+    laneProgressById,
     blockProgressById,
     eraById,
     laneById,
@@ -50,46 +80,82 @@ export function AppShell({ enabledEraIds = ENABLED_ERA_IDS }: AppShellProps) {
     toggleSkipBlock,
     markIssuesRead,
     setActiveEra,
+    resetToDefault,
+    clearAllProgress,
+    exportJson,
+    previewImportJson,
+    applyImportedProgress,
     undoLastAction,
     dismissToast,
     dismissStorageWarnings,
   } = useProgress();
 
   const [viewMode, setViewMode] = useState<BoardViewMode>('swimlanes');
+  const [linearScope, setLinearScope] = useState<LinearOrderScope>('era');
   const [mobileLaneFilter, setMobileLaneFilter] = useState<string>('all');
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchScope, setSearchScope] = useState<SearchScope>('all');
+  const [filters, setFilters] = useState<FilterCriteria>(EMPTY_FILTERS);
+  const searchBarId = useId();
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+
   const [openFineOrderId, setOpenFineOrderId] = useState<string | null>(null);
+  const [isAnalyticsOpen, setIsAnalyticsOpen] = useState(false);
+  const [isBackupOpen, setIsBackupOpen] = useState(false);
+
   const [highlightedBlockId, setHighlightedBlockId] = useState<string | null>(null);
   const highlightTimerRef = useRef<number | null>(null);
   const pendingJumpBlockRef = useRef<string | null>(null);
 
-  const allEras = useMemo(
-    () => [...dataset.eras].sort((a, b) => a.order - b.order),
-    [dataset.eras],
-  );
-
-  const scopedEras = useMemo(() => {
-    if (!enabledEraIds) return allEras;
+  const allEras = useMemo(() => {
+    const sorted = [...dataset.eras].sort((a, b) => a.order - b.order);
+    if (!enabledEraIds) return sorted;
     const allowed = new Set(enabledEraIds);
-    return allEras.filter((era) => allowed.has(era.id));
-  }, [allEras, enabledEraIds]);
+    return sorted.filter((era) => allowed.has(era.id));
+  }, [dataset.eras, enabledEraIds]);
 
-  const scopedEraIdSet = useMemo(
-    () => new Set(scopedEras.map((era) => era.id)),
-    [scopedEras],
-  );
+  const scopedEraIdSet = useMemo(() => new Set(allEras.map((era) => era.id)), [allEras]);
 
   const activeFocusEra = useMemo(() => {
-    const flagged = scopedEras.find((era) => era.isActiveFocus) ?? allEras.find((era) => era.isActiveFocus);
-    return flagged ?? scopedEras[0] ?? null;
-  }, [allEras, scopedEras]);
+    const flagged = allEras.find((era) => era.isActiveFocus);
+    return flagged ?? allEras[0] ?? null;
+  }, [allEras]);
 
-  // Keep effective active era within the configured slice without corrupting full stored state.
   const effectiveEra: Era | null = useMemo(() => {
     if (scopedEraIdSet.has(progress.activeEraId)) {
-      return eraById.get(progress.activeEraId) ?? scopedEras[0] ?? null;
+      return eraById.get(progress.activeEraId) ?? allEras[0] ?? null;
     }
-    return activeFocusEra ?? scopedEras[0] ?? null;
-  }, [activeFocusEra, eraById, progress.activeEraId, scopedEraIdSet, scopedEras]);
+    return activeFocusEra ?? allEras[0] ?? null;
+  }, [activeFocusEra, allEras, eraById, progress.activeEraId, scopedEraIdSet]);
+
+  const hasActiveFilters = isFilterActive(filters);
+
+  // Filter results computed via src/domain/filter.ts across all 12 eras and active era
+  const allErasFilterResult = useMemo(
+    () =>
+      applyFilters(dataset, progress, {
+        ...filters,
+        eraId: 'all',
+      }),
+    [dataset, filters, progress],
+  );
+
+  const currentEraFilterResult = useMemo(
+    () =>
+      applyFilters(dataset, progress, {
+        ...filters,
+        eraId: effectiveEra?.id ?? 'all',
+      }),
+    [dataset, effectiveEra?.id, filters, progress],
+  );
+
+  const filteredBlockIdSet = useMemo(() => {
+    if (!hasActiveFilters) return null;
+    const source = searchScope === 'all' ? allErasFilterResult : currentEraFilterResult;
+    return new Set(source.matchingBlockIds);
+  }, [allErasFilterResult, currentEraFilterResult, hasActiveFilters, searchScope]);
 
   const blocksInEra = useMemo(() => {
     if (!effectiveEra) return [];
@@ -147,6 +213,44 @@ export function AppShell({ enabledEraIds = ENABLED_ERA_IDS }: AppShellProps) {
     };
   }, []);
 
+  const handleToggleSearch = useCallback(() => {
+    setIsSearchOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        window.setTimeout(() => {
+          searchInputRef.current?.focus();
+        }, 0);
+      }
+      return next;
+    });
+  }, []);
+
+  const handleChangeFilters = useCallback((patch: Partial<FilterCriteria>) => {
+    setFilters((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const handleClearFilters = useCallback(() => {
+    setFilters(EMPTY_FILTERS);
+  }, []);
+
+  const handleOpenFineOrder = useCallback((groupId: string) => {
+    setIsAnalyticsOpen(false);
+    setIsBackupOpen(false);
+    setOpenFineOrderId(groupId);
+  }, []);
+
+  const handleOpenAnalytics = useCallback(() => {
+    setOpenFineOrderId(null);
+    setIsBackupOpen(false);
+    setIsAnalyticsOpen(true);
+  }, []);
+
+  const handleOpenBackup = useCallback(() => {
+    setOpenFineOrderId(null);
+    setIsAnalyticsOpen(false);
+    setIsBackupOpen(true);
+  }, []);
+
   const handleSelectEra = useCallback(
     (eraId: string) => {
       setActiveEra(eraId);
@@ -158,6 +262,7 @@ export function AppShell({ enabledEraIds = ENABLED_ERA_IDS }: AppShellProps) {
 
   const handleJumpToActiveFocus = useCallback(() => {
     if (!activeFocusEra) return;
+    setFilters(EMPTY_FILTERS);
     setActiveEra(activeFocusEra.id);
     setMobileLaneFilter('all');
     window.requestAnimationFrame(() => {
@@ -170,6 +275,10 @@ export function AppShell({ enabledEraIds = ENABLED_ERA_IDS }: AppShellProps) {
   const handleJumpToBlock = useCallback(
     (blockId: string, eraId: string) => {
       if (!scopedEraIdSet.has(eraId)) return;
+      // Clear blocking filters if the target block is currently filtered out
+      if (hasActiveFilters && filteredBlockIdSet && !filteredBlockIdSet.has(blockId)) {
+        setFilters(EMPTY_FILTERS);
+      }
       setMobileLaneFilter('all');
       if (effectiveEra?.id !== eraId) {
         pendingJumpBlockRef.current = blockId;
@@ -178,19 +287,30 @@ export function AppShell({ enabledEraIds = ENABLED_ERA_IDS }: AppShellProps) {
       }
       focusAndHighlightBlock(blockId);
     },
-    [effectiveEra?.id, focusAndHighlightBlock, scopedEraIdSet, setActiveEra],
+    [
+      effectiveEra?.id,
+      filteredBlockIdSet,
+      focusAndHighlightBlock,
+      hasActiveFilters,
+      scopedEraIdSet,
+      setActiveEra,
+    ],
   );
+
+  const handleSwitchSearchToAllEras = useCallback(() => {
+    setSearchScope('all');
+    setIsSearchOpen(true);
+    const firstMatchingEra = allEras.find(
+      (era) => (allErasFilterResult.matchingEraCounts[era.id] ?? 0) > 0,
+    );
+    if (firstMatchingEra && firstMatchingEra.id !== effectiveEra?.id) {
+      setActiveEra(firstMatchingEra.id);
+    }
+  }, [allEras, allErasFilterResult.matchingEraCounts, effectiveEra?.id, setActiveEra]);
 
   const handlePrint = useCallback(() => {
     window.print();
   }, []);
-
-  const outsideReadEras = useMemo(() => {
-    return allEras
-      .filter((era) => !scopedEraIdSet.has(era.id))
-      .map((era) => ({ era, progress: eraProgressById.get(era.id) }))
-      .filter((entry) => Boolean(entry.progress && entry.progress.read > 0));
-  }, [allEras, eraProgressById, scopedEraIdSet]);
 
   if (!effectiveEra) {
     return null;
@@ -200,8 +320,6 @@ export function AppShell({ enabledEraIds = ENABLED_ERA_IDS }: AppShellProps) {
   if (!effectiveEraProgress) {
     return null;
   }
-
-  const isPartialScope = scopedEras.length < allEras.length;
 
   return (
     <div className="app-shell">
@@ -214,8 +332,33 @@ export function AppShell({ enabledEraIds = ENABLED_ERA_IDS }: AppShellProps) {
         subtitle={dataset.subtitle}
         globalProgress={globalProgress}
         activeFocusEra={activeFocusEra}
+        isSearchOpen={isSearchOpen}
+        searchBarId={searchBarId}
+        hasActiveFilters={hasActiveFilters}
         onJumpToActiveFocus={handleJumpToActiveFocus}
+        onToggleSearch={handleToggleSearch}
+        onOpenAnalytics={handleOpenAnalytics}
+        onOpenBackup={handleOpenBackup}
         onPrint={handlePrint}
+      />
+
+      <SearchFilterBar
+        id={searchBarId}
+        isOpen={isSearchOpen}
+        criteria={filters}
+        searchScope={searchScope}
+        activeEra={effectiveEra}
+        allEras={allEras}
+        sortedLanes={sortedLanes}
+        scopedResult={currentEraFilterResult}
+        allErasResult={allErasFilterResult}
+        hasActiveFilters={hasActiveFilters}
+        inputRef={searchInputRef}
+        onChangeCriteria={handleChangeFilters}
+        onChangeSearchScope={setSearchScope}
+        onClearFilters={handleClearFilters}
+        onJumpToEra={handleSelectEra}
+        onClose={() => setIsSearchOpen(false)}
       />
 
       {storageWarnings.length > 0 && (
@@ -240,51 +383,37 @@ export function AppShell({ enabledEraIds = ENABLED_ERA_IDS }: AppShellProps) {
 
       <div className="app-layout">
         <EraNav
-          scopedEras={scopedEras}
           allEras={allEras}
           activeEraId={effectiveEra.id}
           eraProgressById={eraProgressById}
           sortedLanes={sortedLanes}
-          totalCanonicalIssues={globalProgress.total}
+          fineOrderGroups={dataset.fineOrderGroups}
+          readIssueSet={readIssueSet}
+          matchingEraCounts={hasActiveFilters ? allErasFilterResult.matchingEraCounts : null}
+          isSidebarCollapsed={isSidebarCollapsed}
+          onToggleSidebarCollapsed={() => setIsSidebarCollapsed((prev) => !prev)}
           onSelectEra={handleSelectEra}
+          onOpenFineOrder={handleOpenFineOrder}
         />
 
         <main id="main-content" className="app-main">
-          <PrintMasthead
-            title={dataset.title}
-            subtitle={dataset.subtitle}
-            globalProgress={globalProgress}
-            activeEra={effectiveEra}
-            skippedIssuesCount={globalProgress.skippedBlocks}
-          />
-
-          {isPartialScope && (
-            <div className="scope-strip-mobile no-print">
-              <span>
-                Slice: {scopedEras.length} of {allEras.length} eras · Global counts all{' '}
-                <span className="tabular-nums">{globalProgress.total}</span> issues
-              </span>
-              {outsideReadEras.map(({ era, progress: ep }) =>
-                ep ? (
-                  <span key={era.id} className="font-mono tabular-nums">
-                    Era {era.code}: {ep.read}/{ep.total}
-                  </span>
-                ) : null,
-              )}
-            </div>
-          )}
-
           <SwimlaneBoard
             era={effectiveEra}
             eraProgress={effectiveEraProgress}
             blocksInEra={blocksInEra}
+            allBlocks={dataset.blocks}
             convergences={eraConvergences}
             fineOrderGroups={eraFineOrderGroups}
+            allFineOrderGroups={dataset.fineOrderGroups}
             sortedLanes={sortedLanes}
             linearOrder={linearOrder}
             viewMode={viewMode}
+            linearScope={linearScope}
             mobileLaneFilter={mobileLaneFilter}
             highlightedBlockId={highlightedBlockId}
+            hasActiveFilters={hasActiveFilters}
+            filteredBlockIdSet={filteredBlockIdSet}
+            allErasMatchingCount={allErasFilterResult.totalMatchingBlocks}
             readIssueSet={readIssueSet}
             laneById={laneById}
             eraById={eraById}
@@ -296,17 +425,29 @@ export function AppShell({ enabledEraIds = ENABLED_ERA_IDS }: AppShellProps) {
             neighborsByBlockId={neighborsByBlockId}
             scopedEraIdSet={scopedEraIdSet}
             onChangeViewMode={setViewMode}
+            onChangeLinearScope={setLinearScope}
             onChangeMobileLaneFilter={setMobileLaneFilter}
+            onClearFilters={handleClearFilters}
+            onSwitchSearchToAllEras={handleSwitchSearchToAllEras}
             onToggleIssue={toggleIssue}
             onSetBlockRead={setBlockRead}
             onToggleSkip={toggleSkipBlock}
-            onOpenFineOrder={setOpenFineOrderId}
+            onOpenFineOrder={handleOpenFineOrder}
             onJumpToBlock={handleJumpToBlock}
           />
 
-          <p className="print-only print-footer">
-            Zero-spoiler canonical checklist · Progress counts unique issue IDs once.
-          </p>
+          <PrintArchiveView
+            dataset={dataset}
+            allEras={allEras}
+            sortedLanes={sortedLanes}
+            globalProgress={globalProgress}
+            eraProgressById={eraProgressById}
+            blockProgressById={blockProgressById}
+            issueById={issueById}
+            laneById={laneById}
+            homeBlockByIssueId={homeBlockByIssueId}
+            readIssueSet={readIssueSet}
+          />
         </main>
       </div>
 
@@ -314,7 +455,8 @@ export function AppShell({ enabledEraIds = ENABLED_ERA_IDS }: AppShellProps) {
         <div className="app-footer__inner">
           <span>{dataset.title} · Zero-spoiler structural guide</span>
           <span className="font-mono tabular-nums">
-            Dataset v{dataset.datasetVersion} · {globalProgress.total} unique issues
+            Dataset v{dataset.datasetVersion} · {allEras.length} eras · {globalProgress.total}{' '}
+            unique issues
           </span>
         </div>
       </footer>
@@ -328,6 +470,31 @@ export function AppShell({ enabledEraIds = ENABLED_ERA_IDS }: AppShellProps) {
         onToggleIssue={toggleIssue}
         onMarkIssuesRead={markIssuesRead}
         onClose={() => setOpenFineOrderId(null)}
+      />
+
+      <AnalyticsPanel
+        isOpen={isAnalyticsOpen}
+        globalProgress={globalProgress}
+        allEras={allEras}
+        sortedLanes={sortedLanes}
+        eraProgressById={eraProgressById}
+        laneProgressById={laneProgressById}
+        activeEraId={effectiveEra.id}
+        onJumpToEra={handleSelectEra}
+        onClose={() => setIsAnalyticsOpen(false)}
+      />
+
+      <BackupModal
+        isOpen={isBackupOpen}
+        globalProgress={globalProgress}
+        baselineIssueCount={dataset.defaultUserProgress.readIssueIds.length}
+        eraById={eraById}
+        onExportJson={exportJson}
+        onPreviewImportJson={previewImportJson}
+        onApplyImportedProgress={applyImportedProgress}
+        onResetToBaseline={resetToDefault}
+        onClearAllProgress={clearAllProgress}
+        onClose={() => setIsBackupOpen(false)}
       />
 
       {/* Screen-reader polite status announcer */}
@@ -369,7 +536,7 @@ export function AppShell({ enabledEraIds = ENABLED_ERA_IDS }: AppShellProps) {
 export default function App() {
   return (
     <ProgressProvider dataset={DATASET}>
-      <AppShell enabledEraIds={ENABLED_ERA_IDS} />
+      <AppShell />
     </ProgressProvider>
   );
 }

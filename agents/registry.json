@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "comic-manager",
+  "repository": "edfrancos/comic-manager",
+  "domains": [
+    "orchestration",
+    "editorial",
+    "technology",
+    "quality-assurance"
+  ],
+  "agents": [
+    {
+      "id": "project-orchestrator",
+      "name": "Project Orchestrator",
+      "domain": "orchestration",
+      "manifest": "agents/project-orchestrator.md",
+      "recommendedModelTier": "pro",
+      "skills": [
+        "project-planning",
+        "agent-orchestration",
+        "context-management",
+        "requirements-traceability",
+        "decision-management"
+      ],
+      "ownedPaths": [
+        "AGENTS.md",
+        "README.md",
+        "agents/",
+        "skills/",
+        "hooks/",
+        ".agents/",
+        ".githooks/",
+        "docs/planning/",
+        "docs/decisions/"
+      ],
+      "authority": "Approves phase transitions and coordinates corrections; cannot bypass quality gates or override justified auditor rejections."
+    },
+    {
+      "id": "marvel-bibliographic-researcher",
+      "name": "Marvel Bibliographic Researcher",
+      "domain": "editorial",
+      "manifest": "agents/marvel-bibliographic-researcher.md",
+      "recommendedModelTier": "flash",
+      "skills": [
+        "source-research",
+        "bibliographic-verification",
+        "issue-normalization",
+        "evidence-management"
+      ],
+      "ownedPaths": [
+        "research/catalog/",
+        "research/evidence/sources.json",
+        "research/evidence/anomalies-and-additions.md",
+        "research/evidence/traceability-map.json"
+      ],
+      "authority": "Establishes verified bibliographic identity and existence of issues; does not unilaterally set final reading order."
+    },
+    {
+      "id": "marvel-continuity-architect",
+      "name": "Marvel Continuity & Reading Order Architect",
+      "domain": "editorial",
+      "manifest": "agents/marvel-continuity-architect.md",
+      "recommendedModelTier": "pro",
+      "skills": [
+        "marvel-continuity-analysis",
+        "reading-order-optimization",
+        "crossover-analysis",
+        "reading-block-construction",
+        "spoiler-safe-writing",
+        "scope-validation"
+      ],
+      "ownedPaths": [
+        "data/chronology.json",
+        "data/id-registry.json",
+        "research/evidence/editorial-decisions.md"
+      ],
+      "authority": "Owns DAG reading order, blocks, convergences, and fine crossover sequences; must stay spoiler-free in public data."
+    },
+    {
+      "id": "editorial-integrity-auditor",
+      "name": "Editorial Integrity & Spoiler Auditor",
+      "domain": "quality-assurance",
+      "manifest": "agents/editorial-integrity-auditor.md",
+      "recommendedModelTier": "pro",
+      "skills": [
+        "editorial-audit",
+        "spoiler-detection",
+        "scope-validation",
+        "requirements-traceability"
+      ],
+      "ownedPaths": [
+        "docs/audits/"
+      ],
+      "authority": "Blocking veto over editorial approval whenever critical inconsistencies, omissions, scope violations, or spoilers remain."
+    },
+    {
+      "id": "software-data-architect",
+      "name": "Software & Data Architect",
+      "domain": "technology",
+      "manifest": "agents/software-data-architect.md",
+      "recommendedModelTier": "pro",
+      "skills": [
+        "domain-modeling",
+        "schema-design",
+        "graph-data-modeling",
+        "data-versioning",
+        "local-storage-management",
+        "data-integrity-testing"
+      ],
+      "ownedPaths": [
+        "schemas/",
+        "scripts/",
+        "docs/architecture/",
+        "src/domain/"
+      ],
+      "authority": "Owns data schemas, persistence/migration contracts, pure domain layer, and deterministic validators."
+    },
+    {
+      "id": "ui-ux-information-designer",
+      "name": "UI/UX & Information Designer",
+      "domain": "technology",
+      "manifest": "agents/ui-ux-information-designer.md",
+      "recommendedModelTier": "inherit",
+      "skills": [
+        "mobile-first-design",
+        "timeline-visualization",
+        "accessibility-audit",
+        "print-layout-design"
+      ],
+      "ownedPaths": [
+        "docs/design/",
+        "src/styles/"
+      ],
+      "authority": "Owns editorial visual system, responsive layout specifications, timeline visualization rules, and print spec."
+    },
+    {
+      "id": "frontend-engineer",
+      "name": "Frontend Software Engineer",
+      "domain": "technology",
+      "manifest": "agents/frontend-engineer.md",
+      "recommendedModelTier": "inherit",
+      "skills": [
+        "state-management",
+        "local-storage-management",
+        "timeline-visualization",
+        "mobile-first-design",
+        "print-layout-design"
+      ],
+      "ownedPaths": [
+        "index.html",
+        "public/",
+        "src/App.tsx",
+        "src/main.tsx",
+        "src/components/",
+        "src/state/"
+      ],
+      "authority": "Implements UI components, navigation levels, state integration, and print views consuming only approved public data."
+    },
+    {
+      "id": "qa-engineer",
+      "name": "Quality Assurance Engineer",
+      "domain": "quality-assurance",
+      "manifest": "agents/qa-engineer.md",
+      "recommendedModelTier": "inherit",
+      "skills": [
+        "data-integrity-testing",
+        "end-to-end-testing",
+        "accessibility-audit",
+        "regression-testing"
+      ],
+      "ownedPaths": [
+        "tests/",
+        "docs/qa/",
+        "playwright.config.ts",
+        "vitest.config.ts"
+      ],
+      "authority": "Blocking veto over release delivery whenever critical functional, data integrity, persistence, responsive, or accessibility defects exist."
+    }
+  ]
+}

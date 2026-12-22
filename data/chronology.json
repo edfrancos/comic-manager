@@ -317,7 +317,7 @@
         "Brian Michael Bendis",
         "Paul Jenkins",
         "Jeff Parker",
-        "Leinil Yu",
+        "Leinil Francis Yu",
         "Billy Tan",
         "David Finch"
       ]
@@ -476,8 +476,7 @@
       "volumeLabel": "Vol. 1",
       "primaryCreators": [
         "Brian Michael Bendis",
-        "Leinil Francis Yu",
-        "Leinil Yu"
+        "Leinil Francis Yu"
       ]
     },
     {
@@ -653,8 +652,8 @@
       "primaryCreators": [
         "Brian Michael Bendis",
         "John Romita Jr.",
-        "| Inker2_1            =",
-        "Walt Simonson"
+        "Walt Simonson",
+        "Daniel Acuña"
       ]
     },
     {
@@ -680,7 +679,7 @@
       "volumeLabel": "Vol. 2",
       "primaryCreators": [
         "Brian Michael Bendis",
-        "Mike Deodato",
+        "Mike Deodato Jr.",
         "Stuart Immonen",
         "Howard Chaykin"
       ]
@@ -954,7 +953,7 @@
         "Jonathan Hickman",
         "Matt Fraction",
         "Adi Granov",
-        "Daniel Acuna"
+        "Daniel Acuña"
       ]
     },
     {
@@ -1053,7 +1052,7 @@
         "Al Ewing",
         "Leinil Francis Yu",
         "Stefano Caselli",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ]
     },
     {
@@ -1065,7 +1064,7 @@
       "volumeLabel": "Vol. 3",
       "primaryCreators": [
         "Jonathan Hickman",
-        "Mike Deodato",
+        "Mike Deodato Jr.",
         "Steve Epting",
         "Kev Walker"
       ]
@@ -1216,7 +1215,7 @@
       "format": "limited",
       "volumeLabel": "Vol. 1",
       "primaryCreators": [
-        "Mike Oeming",
+        "Michael Avon Oeming",
         "Travel Foreman"
       ]
     },
@@ -1229,7 +1228,6 @@
       "volumeLabel": "Vol. 2",
       "primaryCreators": [
         "Paul Jenkins",
-        "John Romita, Jr.",
         "John Romita Jr."
       ]
     },
@@ -1552,7 +1550,7 @@
       "coverYear": 2006,
       "format": "limited",
       "creators": [
-        "Mike Oeming",
+        "Michael Avon Oeming",
         "Travel Foreman"
       ],
       "classification": "essential-precursor",
@@ -1571,7 +1569,7 @@
       "coverYear": 2006,
       "format": "limited",
       "creators": [
-        "Mike Oeming",
+        "Michael Avon Oeming",
         "Travel Foreman"
       ],
       "classification": "essential-precursor",
@@ -1590,7 +1588,7 @@
       "coverYear": 2006,
       "format": "limited",
       "creators": [
-        "Mike Oeming",
+        "Michael Avon Oeming",
         "Travel Foreman"
       ],
       "classification": "essential-precursor",
@@ -1609,7 +1607,7 @@
       "coverYear": 2006,
       "format": "limited",
       "creators": [
-        "Mike Oeming",
+        "Michael Avon Oeming",
         "Travel Foreman"
       ],
       "classification": "essential-precursor",
@@ -1628,7 +1626,7 @@
       "coverYear": 2006,
       "format": "limited",
       "creators": [
-        "Mike Oeming",
+        "Michael Avon Oeming",
         "Travel Foreman"
       ],
       "classification": "essential-precursor",
@@ -2300,7 +2298,7 @@
       "format": "limited",
       "creators": [
         "Paul Jenkins",
-        "John Romita, Jr."
+        "John Romita Jr."
       ],
       "classification": "essential-precursor",
       "laneIds": [
@@ -2338,7 +2336,7 @@
       "format": "limited",
       "creators": [
         "Paul Jenkins",
-        "John Romita, Jr."
+        "John Romita Jr."
       ],
       "classification": "essential-precursor",
       "laneIds": [
@@ -2357,7 +2355,7 @@
       "format": "limited",
       "creators": [
         "Paul Jenkins",
-        "John Romita, Jr."
+        "John Romita Jr."
       ],
       "classification": "essential-precursor",
       "laneIds": [
@@ -2376,7 +2374,7 @@
       "format": "limited",
       "creators": [
         "Paul Jenkins",
-        "John Romita, Jr."
+        "John Romita Jr."
       ],
       "classification": "essential-precursor",
       "laneIds": [
@@ -2414,7 +2412,7 @@
       "format": "limited",
       "creators": [
         "Paul Jenkins",
-        "John Romita, Jr."
+        "John Romita Jr."
       ],
       "classification": "essential-precursor",
       "laneIds": [
@@ -2433,7 +2431,7 @@
       "format": "limited",
       "creators": [
         "Paul Jenkins",
-        "John Romita, Jr."
+        "John Romita Jr."
       ],
       "classification": "essential-precursor",
       "laneIds": [
@@ -3007,7 +3005,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Leinil Yu"
+        "Leinil Francis Yu"
       ],
       "classification": "core",
       "laneIds": [
@@ -3295,7 +3293,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Leinil Yu"
+        "Leinil Francis Yu"
       ],
       "classification": "core",
       "laneIds": [
@@ -3314,7 +3312,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Leinil Yu"
+        "Leinil Francis Yu"
       ],
       "classification": "core",
       "laneIds": [
@@ -3333,7 +3331,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Leinil Yu"
+        "Leinil Francis Yu"
       ],
       "classification": "core",
       "laneIds": [
@@ -3352,7 +3350,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Leinil Yu"
+        "Leinil Francis Yu"
       ],
       "classification": "core",
       "laneIds": [
@@ -3371,7 +3369,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Leinil Yu"
+        "Leinil Francis Yu"
       ],
       "classification": "core",
       "laneIds": [
@@ -3390,7 +3388,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Leinil Yu"
+        "Leinil Francis Yu"
       ],
       "classification": "core",
       "laneIds": [
@@ -3409,7 +3407,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Leinil Yu"
+        "Leinil Francis Yu"
       ],
       "classification": "core",
       "laneIds": [
@@ -3428,7 +3426,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Leinil Yu"
+        "Leinil Francis Yu"
       ],
       "classification": "core",
       "laneIds": [
@@ -3447,7 +3445,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Leinil Yu"
+        "Leinil Francis Yu"
       ],
       "classification": "core",
       "laneIds": [
@@ -3466,7 +3464,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Leinil Yu"
+        "Leinil Francis Yu"
       ],
       "classification": "core",
       "laneIds": [
@@ -3485,7 +3483,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Leinil Yu"
+        "Leinil Francis Yu"
       ],
       "classification": "core",
       "laneIds": [
@@ -4616,7 +4614,7 @@
       "creators": [
         "Dan Slott",
         "Christos N. Gage",
-        "Harvey Talibao"
+        "Harvey Tolibao"
       ],
       "classification": "necessary-tie-in",
       "laneIds": [
@@ -4656,7 +4654,7 @@
       "creators": [
         "Dan Slott",
         "Christos N. Gage",
-        "Harvey Talibao",
+        "Harvey Tolibao",
         "Bong Dazo"
       ],
       "classification": "necessary-tie-in",
@@ -4676,7 +4674,7 @@
       "format": "limited",
       "creators": [
         "Brian Michael Bendis",
-        "Leinil Yu"
+        "Leinil Francis Yu"
       ],
       "classification": "core",
       "laneIds": [
@@ -5212,7 +5210,7 @@
       "creators": [
         "Dan Slott",
         "Stephen Segovia",
-        "Harvey Talibao"
+        "Harvey Tolibao"
       ],
       "classification": "core",
       "laneIds": [
@@ -5657,7 +5655,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -6443,7 +6441,7 @@
         "Jonathan Hickman",
         "Matt Fraction",
         "Adi Granov",
-        "Daniel Acuna"
+        "Daniel Acuña"
       ],
       "classification": "necessary-tie-in",
       "laneIds": [
@@ -6805,7 +6803,7 @@
       "creators": [
         "Brian Michael Bendis",
         "Stuart Immonen",
-        "Daniel Acuna"
+        "Daniel Acuña"
       ],
       "classification": "core",
       "laneIds": [
@@ -6825,7 +6823,7 @@
       "creators": [
         "Brian Michael Bendis",
         "Stuart Immonen",
-        "Daniel Acuna"
+        "Daniel Acuña"
       ],
       "classification": "core",
       "laneIds": [
@@ -7958,8 +7956,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "John Romita Jr.",
-        "| Inker2_1            ="
+        "John Romita Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -7978,8 +7975,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "John Romita Jr.",
-        "| Inker2_1            ="
+        "John Romita Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -7998,8 +7994,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "John Romita Jr.",
-        "| Inker2_1            ="
+        "John Romita Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -8057,8 +8052,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "John Romita Jr.",
-        "| Inker2_1            ="
+        "John Romita Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -8077,8 +8071,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "John Romita Jr.",
-        "| Inker2_1            ="
+        "John Romita Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -8176,8 +8169,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Stuart Immonen",
-        "| Inker2_1                ="
+        "Stuart Immonen"
       ],
       "classification": "core",
       "laneIds": [
@@ -8196,8 +8188,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Stuart Immonen",
-        "| Inker2_1                ="
+        "Stuart Immonen"
       ],
       "classification": "core",
       "laneIds": [
@@ -8216,8 +8207,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Stuart Immonen",
-        "| Inker2_1                ="
+        "Stuart Immonen"
       ],
       "classification": "core",
       "laneIds": [
@@ -8236,8 +8226,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Stuart Immonen",
-        "| Inker2_1            ="
+        "Stuart Immonen"
       ],
       "classification": "core",
       "laneIds": [
@@ -8256,8 +8245,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Daniel Acuna",
-        "| Inker2_1            ="
+        "Daniel Acuña"
       ],
       "classification": "core",
       "laneIds": [
@@ -8297,9 +8285,8 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato",
-        "Howard Chaykin",
-        "| Inker2_1            ="
+        "Mike Deodato Jr.",
+        "Howard Chaykin"
       ],
       "classification": "core",
       "laneIds": [
@@ -8318,9 +8305,8 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato",
-        "Howard Chaykin",
-        "| Inker2_1            ="
+        "Mike Deodato Jr.",
+        "Howard Chaykin"
       ],
       "classification": "core",
       "laneIds": [
@@ -8340,7 +8326,7 @@
       "creators": [
         "Brian Michael Bendis",
         "Howard Chaykin",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -8359,7 +8345,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato",
+        "Mike Deodato Jr.",
         "Howard Chaykin"
       ],
       "classification": "core",
@@ -9515,7 +9501,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Daniel Acuna"
+        "Daniel Acuña"
       ],
       "classification": "core",
       "laneIds": [
@@ -9534,7 +9520,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Daniel Acuna"
+        "Daniel Acuña"
       ],
       "classification": "core",
       "laneIds": [
@@ -9553,7 +9539,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -9572,7 +9558,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -9591,7 +9577,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -9629,7 +9615,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato",
+        "Mike Deodato Jr.",
         "Will Conrad"
       ],
       "classification": "core",
@@ -9649,7 +9635,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -9668,7 +9654,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -9687,7 +9673,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato Jr"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -9706,7 +9692,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -9725,7 +9711,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -9744,7 +9730,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -11065,7 +11051,7 @@
       "format": "limited",
       "creators": [
         "Matt Fraction",
-        "John Romita, Jr."
+        "John Romita Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -11474,7 +11460,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Walter Simonson"
+        "Walt Simonson"
       ],
       "classification": "core",
       "laneIds": [
@@ -11551,7 +11537,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato",
+        "Mike Deodato Jr.",
         "Will Conrad"
       ],
       "classification": "core",
@@ -11571,7 +11557,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato",
+        "Mike Deodato Jr.",
         "Will Conrad"
       ],
       "classification": "core",
@@ -11591,7 +11577,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -11610,7 +11596,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -11629,7 +11615,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -11648,7 +11634,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -11667,7 +11653,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -12020,7 +12006,7 @@
       "format": "ongoing",
       "creators": [
         "Jonathan Hickman",
-        "Esad Ribic"
+        "Esad Ribić"
       ],
       "classification": "core",
       "laneIds": [
@@ -12412,7 +12398,7 @@
       "format": "ongoing",
       "creators": [
         "Brian Michael Bendis",
-        "Mike Deodato",
+        "Mike Deodato Jr.",
         "Chuck BB"
       ],
       "classification": "core",
@@ -13008,7 +12994,7 @@
       "creators": [
         "Jonathan Hickman",
         "Nick Spencer",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -13028,7 +13014,7 @@
       "creators": [
         "Jonathan Hickman",
         "Nick Spencer",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -13531,7 +13517,7 @@
       "format": "ongoing",
       "creators": [
         "Jonathan Hickman",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -13569,7 +13555,7 @@
       "format": "ongoing",
       "creators": [
         "Jonathan Hickman",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -13607,7 +13593,7 @@
       "format": "ongoing",
       "creators": [
         "Jonathan Hickman",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -13798,7 +13784,7 @@
       "format": "ongoing",
       "creators": [
         "Jonathan Hickman",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -13817,7 +13803,7 @@
       "format": "ongoing",
       "creators": [
         "Jonathan Hickman",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -13836,7 +13822,7 @@
       "format": "ongoing",
       "creators": [
         "Jonathan Hickman",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -13855,7 +13841,7 @@
       "format": "ongoing",
       "creators": [
         "Jonathan Hickman",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -13874,7 +13860,7 @@
       "format": "ongoing",
       "creators": [
         "Jonathan Hickman",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -13893,7 +13879,7 @@
       "format": "ongoing",
       "creators": [
         "Jonathan Hickman",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -14218,7 +14204,7 @@
       "format": "ongoing",
       "creators": [
         "Jonathan Hickman",
-        "Mike Deodato",
+        "Mike Deodato Jr.",
         "Mike Perkins"
       ],
       "classification": "core",
@@ -14295,7 +14281,7 @@
       "format": "ongoing",
       "creators": [
         "Jonathan Hickman",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -14314,7 +14300,7 @@
       "format": "ongoing",
       "creators": [
         "Jonathan Hickman",
-        "Mike Deodato"
+        "Mike Deodato Jr."
       ],
       "classification": "core",
       "laneIds": [
@@ -19271,7 +19257,7 @@
       "fromBlockId": "block-dark-avengers-1-12",
       "toBlockId": "block-siege-preludes",
       "type": "mandatory",
-      "label": "Recommended event prelude"
+      "label": "Required event prelude"
     },
     {
       "id": "dep-044",
@@ -19292,7 +19278,7 @@
       "fromBlockId": "block-new-avengers-48-60",
       "toBlockId": "block-siege-event",
       "type": "mandatory",
-      "label": "Series continuation"
+      "label": "Required pre-event continuation"
     },
     {
       "id": "dep-047",

@@ -1,0 +1,3639 @@
+{
+  "mapVersion": "1.0.0",
+  "generatedAt": "2026-12-22",
+  "summary": {
+    "guideARawTokens": 160,
+    "guideBRawTokens": 86,
+    "userPreAuditEntries": 16,
+    "verifiedGapEntries": 2,
+    "totalCanonicalSeries": 77,
+    "totalCanonicalIssues": 713
+  },
+  "guideA": [
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 3,
+      "section": "1. Disassembled & House of M",
+      "tokenIndex": 1,
+      "rawEntry": "Avengers #500-503, Avengers Finale",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-1998-500",
+        "avengers-1998-501",
+        "avengers-1998-502",
+        "avengers-1998-503",
+        "avengers-finale-2004-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 3,
+      "section": "1. Disassembled & House of M",
+      "tokenIndex": 2,
+      "rawEntry": "The Pulse #1-5",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "the-pulse-2004-1",
+        "the-pulse-2004-2",
+        "the-pulse-2004-3",
+        "the-pulse-2004-4",
+        "the-pulse-2004-5"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 3,
+      "section": "1. Disassembled & House of M",
+      "tokenIndex": 3,
+      "rawEntry": "Secret War #1-5",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "secret-war-2004-1",
+        "secret-war-2004-2",
+        "secret-war-2004-3",
+        "secret-war-2004-4",
+        "secret-war-2004-5"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 3,
+      "section": "1. Disassembled & House of M",
+      "tokenIndex": 4,
+      "rawEntry": "The Pulse #6-9",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "the-pulse-2004-6",
+        "the-pulse-2004-7",
+        "the-pulse-2004-8",
+        "the-pulse-2004-9"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 3,
+      "section": "1. Disassembled & House of M",
+      "tokenIndex": 5,
+      "rawEntry": "Young Avengers #1-6",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "young-avengers-2005-1",
+        "young-avengers-2005-2",
+        "young-avengers-2005-3",
+        "young-avengers-2005-4",
+        "young-avengers-2005-5",
+        "young-avengers-2005-6"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 3,
+      "section": "1. Disassembled & House of M",
+      "tokenIndex": 6,
+      "rawEntry": "New Avengers #1-6",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-1",
+        "new-avengers-2004-2",
+        "new-avengers-2004-3",
+        "new-avengers-2004-4",
+        "new-avengers-2004-5",
+        "new-avengers-2004-6"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 3,
+      "section": "1. Disassembled & House of M",
+      "tokenIndex": 7,
+      "rawEntry": "New Avengers #7-10",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-7",
+        "new-avengers-2004-8",
+        "new-avengers-2004-9",
+        "new-avengers-2004-10"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 3,
+      "section": "1. Disassembled & House of M",
+      "tokenIndex": 8,
+      "rawEntry": "Young Avengers #7-8, Special #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "young-avengers-2005-7",
+        "young-avengers-2005-8",
+        "young-avengers-special-2006-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 3,
+      "section": "1. Disassembled & House of M",
+      "tokenIndex": 9,
+      "rawEntry": "House of M #1-5",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "house-of-m-2005-1",
+        "house-of-m-2005-2",
+        "house-of-m-2005-3",
+        "house-of-m-2005-4",
+        "house-of-m-2005-5"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 3,
+      "section": "1. Disassembled & House of M",
+      "tokenIndex": 10,
+      "rawEntry": "The Pulse #10",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "the-pulse-2004-10"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 3,
+      "section": "1. Disassembled & House of M",
+      "tokenIndex": 11,
+      "rawEntry": "House of M #6-8",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "house-of-m-2005-6",
+        "house-of-m-2005-7",
+        "house-of-m-2005-8"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 4,
+      "section": "2. Civil War",
+      "tokenIndex": 1,
+      "rawEntry": "New Avengers #11-15",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-11",
+        "new-avengers-2004-12",
+        "new-avengers-2004-13",
+        "new-avengers-2004-14",
+        "new-avengers-2004-15"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 4,
+      "section": "2. Civil War",
+      "tokenIndex": 2,
+      "rawEntry": "The Pulse #11-14",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "the-pulse-2004-11",
+        "the-pulse-2004-12",
+        "the-pulse-2004-13",
+        "the-pulse-2004-14"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 4,
+      "section": "2. Civil War",
+      "tokenIndex": 3,
+      "rawEntry": "Young Avengers #9-12",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "young-avengers-2005-9",
+        "young-avengers-2005-10",
+        "young-avengers-2005-11",
+        "young-avengers-2005-12"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 4,
+      "section": "2. Civil War",
+      "tokenIndex": 4,
+      "rawEntry": "New Avengers #16-20, Annual #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-16",
+        "new-avengers-2004-17",
+        "new-avengers-2004-18",
+        "new-avengers-2004-19",
+        "new-avengers-2004-20",
+        "new-avengers-annual-2006-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 4,
+      "section": "2. Civil War",
+      "tokenIndex": 5,
+      "rawEntry": "New Avengers: Illuminati Special #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-illuminati-2006-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 4,
+      "section": "2. Civil War",
+      "tokenIndex": 6,
+      "rawEntry": "Civil War #1-2",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "civil-war-2006-1",
+        "civil-war-2006-2"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 4,
+      "section": "2. Civil War",
+      "tokenIndex": 7,
+      "rawEntry": "New Avengers #21-23",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-21",
+        "new-avengers-2004-22",
+        "new-avengers-2004-23"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 4,
+      "section": "2. Civil War",
+      "tokenIndex": 8,
+      "rawEntry": "Civil War #3-4",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "civil-war-2006-3",
+        "civil-war-2006-4"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 4,
+      "section": "2. Civil War",
+      "tokenIndex": 9,
+      "rawEntry": "New Avengers #24",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-24"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 4,
+      "section": "2. Civil War",
+      "tokenIndex": 10,
+      "rawEntry": "Civil War #5",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "civil-war-2006-5"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 4,
+      "section": "2. Civil War",
+      "tokenIndex": 11,
+      "rawEntry": "New Avengers #25",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-25"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 4,
+      "section": "2. Civil War",
+      "tokenIndex": 12,
+      "rawEntry": "Civil War #6-7",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "civil-war-2006-6",
+        "civil-war-2006-7"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 4,
+      "section": "2. Civil War",
+      "tokenIndex": 13,
+      "rawEntry": "Civil War: The Confession",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "civil-war-the-confession-2007-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 4,
+      "section": "2. Civil War",
+      "tokenIndex": 14,
+      "rawEntry": "Civil War: The Initiative",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "civil-war-the-initiative-2007-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 5,
+      "section": "3. The Initiative",
+      "tokenIndex": 1,
+      "rawEntry": "New Avengers #26",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-26"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 5,
+      "section": "3. The Initiative",
+      "tokenIndex": 2,
+      "rawEntry": "Avengers: The Initiative #1-3",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-the-initiative-2007-1",
+        "avengers-the-initiative-2007-2",
+        "avengers-the-initiative-2007-3"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 5,
+      "section": "3. The Initiative",
+      "tokenIndex": 3,
+      "rawEntry": "World War Hulk #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "world-war-hulk-2007-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 5,
+      "section": "3. The Initiative",
+      "tokenIndex": 4,
+      "rawEntry": "Avengers: The Initiative #4",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-the-initiative-2007-4"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 5,
+      "section": "3. The Initiative",
+      "tokenIndex": 5,
+      "rawEntry": "World War Hulk #2-5",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "world-war-hulk-2007-2",
+        "world-war-hulk-2007-3",
+        "world-war-hulk-2007-4",
+        "world-war-hulk-2007-5"
+      ],
+      "notes": "Corrected from original infographic erratum (#2.5 -> #2-5)."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 5,
+      "section": "3. The Initiative",
+      "tokenIndex": 6,
+      "rawEntry": "Avengers: The Initiative #5",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-the-initiative-2007-5"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 5,
+      "section": "3. The Initiative",
+      "tokenIndex": 7,
+      "rawEntry": "New Avengers #27-32",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-27",
+        "new-avengers-2004-28",
+        "new-avengers-2004-29",
+        "new-avengers-2004-30",
+        "new-avengers-2004-31",
+        "new-avengers-2004-32"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 5,
+      "section": "3. The Initiative",
+      "tokenIndex": 8,
+      "rawEntry": "Mighty Avengers #1-6",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "mighty-avengers-2007-1",
+        "mighty-avengers-2007-2",
+        "mighty-avengers-2007-3",
+        "mighty-avengers-2007-4",
+        "mighty-avengers-2007-5",
+        "mighty-avengers-2007-6"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 5,
+      "section": "3. The Initiative",
+      "tokenIndex": 9,
+      "rawEntry": "New Avengers #33-35",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-33",
+        "new-avengers-2004-34",
+        "new-avengers-2004-35"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 5,
+      "section": "3. The Initiative",
+      "tokenIndex": 10,
+      "rawEntry": "Mighty Avengers #7-8",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "mighty-avengers-2007-7",
+        "mighty-avengers-2007-8"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 5,
+      "section": "3. The Initiative",
+      "tokenIndex": 11,
+      "rawEntry": "New Avengers #36-37",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-36",
+        "new-avengers-2004-37"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 5,
+      "section": "3. The Initiative",
+      "tokenIndex": 12,
+      "rawEntry": "Mighty Avengers #9-11",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "mighty-avengers-2007-9",
+        "mighty-avengers-2007-10",
+        "mighty-avengers-2007-11"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 5,
+      "section": "3. The Initiative",
+      "tokenIndex": 13,
+      "rawEntry": "New Avengers Annual #2",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-annual-2006-2"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 5,
+      "section": "3. The Initiative",
+      "tokenIndex": 14,
+      "rawEntry": "New Avengers: Illuminati #1-5",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-illuminati-2007-1",
+        "new-avengers-illuminati-2007-2",
+        "new-avengers-illuminati-2007-3",
+        "new-avengers-illuminati-2007-4",
+        "new-avengers-illuminati-2007-5"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 5,
+      "section": "3. The Initiative",
+      "tokenIndex": 15,
+      "rawEntry": "Avengers: The Initiative #6-13, Annual #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-the-initiative-2007-6",
+        "avengers-the-initiative-2007-7",
+        "avengers-the-initiative-2007-8",
+        "avengers-the-initiative-2007-9",
+        "avengers-the-initiative-2007-10",
+        "avengers-the-initiative-2007-11",
+        "avengers-the-initiative-2007-12",
+        "avengers-the-initiative-2007-13",
+        "avengers-the-initiative-annual-2007-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 1,
+      "rawEntry": "New Avengers #38-39",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-38",
+        "new-avengers-2004-39"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 2,
+      "rawEntry": "Mighty Avengers #12",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "mighty-avengers-2007-12"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 3,
+      "rawEntry": "New Avengers #40",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-40"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 4,
+      "rawEntry": "Secret Invasion #1-2",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "secret-invasion-2008-1",
+        "secret-invasion-2008-2"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 5,
+      "rawEntry": "Mighty Avengers #13",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "mighty-avengers-2007-13"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 6,
+      "rawEntry": "New Avengers #41-43",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-41",
+        "new-avengers-2004-42",
+        "new-avengers-2004-43"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 7,
+      "rawEntry": "Mighty Avengers #14-15",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "mighty-avengers-2007-14",
+        "mighty-avengers-2007-15"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 8,
+      "rawEntry": "New Avengers #44",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-44"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 9,
+      "rawEntry": "Mighty Avengers #16",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "mighty-avengers-2007-16"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 10,
+      "rawEntry": "New Avengers #45",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-45"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 11,
+      "rawEntry": "Mighty Avengers #17",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "mighty-avengers-2007-17"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 12,
+      "rawEntry": "New Avengers #46",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-46"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 13,
+      "rawEntry": "Mighty Avengers #18",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "mighty-avengers-2007-18"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 14,
+      "rawEntry": "Avengers: The Initiative #14-15",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-the-initiative-2007-14",
+        "avengers-the-initiative-2007-15"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 15,
+      "rawEntry": "Secret Invasion #3-4",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "secret-invasion-2008-3",
+        "secret-invasion-2008-4"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 16,
+      "rawEntry": "Avengers: The Initiative #16-18",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-the-initiative-2007-16",
+        "avengers-the-initiative-2007-17",
+        "avengers-the-initiative-2007-18"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 17,
+      "rawEntry": "Secret Invasion #5",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "secret-invasion-2008-5"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 18,
+      "rawEntry": "Mighty Avengers #19",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "mighty-avengers-2007-19"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 19,
+      "rawEntry": "Secret Invasion #6-8",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "secret-invasion-2008-6",
+        "secret-invasion-2008-7",
+        "secret-invasion-2008-8"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 20,
+      "rawEntry": "New Avengers #47",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-47"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 21,
+      "rawEntry": "Avengers: The Initiative #19",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-the-initiative-2007-19"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 22,
+      "rawEntry": "Secret Invasion: Requiem",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "secret-invasion-requiem-2008-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 6,
+      "section": "4. Secret Invasion",
+      "tokenIndex": 23,
+      "rawEntry": "Secret Invasion: Dark Reign #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "secret-invasion-dark-reign-2008-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 7,
+      "section": "5. Dark Reign",
+      "tokenIndex": 1,
+      "rawEntry": "Mighty Avengers #20",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "mighty-avengers-2007-20"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 7,
+      "section": "5. Dark Reign",
+      "tokenIndex": 2,
+      "rawEntry": "New Avengers #48-49",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-48",
+        "new-avengers-2004-49"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 7,
+      "section": "5. Dark Reign",
+      "tokenIndex": 3,
+      "rawEntry": "Dark Avengers #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "dark-avengers-2009-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 7,
+      "section": "5. Dark Reign",
+      "tokenIndex": 4,
+      "rawEntry": "New Avengers #50-54",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-50",
+        "new-avengers-2004-51",
+        "new-avengers-2004-52",
+        "new-avengers-2004-53",
+        "new-avengers-2004-54"
+      ],
+      "notes": "Original infographic repeated New Avengers #51-54; deduplicated to single canonical issues."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 7,
+      "section": "5. Dark Reign",
+      "tokenIndex": 5,
+      "rawEntry": "Dark Avengers #2-6",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "dark-avengers-2009-2",
+        "dark-avengers-2009-3",
+        "dark-avengers-2009-4",
+        "dark-avengers-2009-5",
+        "dark-avengers-2009-6"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 7,
+      "section": "5. Dark Reign",
+      "tokenIndex": 6,
+      "rawEntry": "Avengers: The Initiative #20, Special #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-the-initiative-2007-20",
+        "avengers-the-initiative-special-2009-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 7,
+      "section": "5. Dark Reign",
+      "tokenIndex": 7,
+      "rawEntry": "New Avengers: The Reunion #1-4",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-the-reunion-2009-1",
+        "new-avengers-the-reunion-2009-2",
+        "new-avengers-the-reunion-2009-3",
+        "new-avengers-the-reunion-2009-4"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 7,
+      "section": "5. Dark Reign",
+      "tokenIndex": 8,
+      "rawEntry": "Mighty Avengers #21-26",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "mighty-avengers-2007-21",
+        "mighty-avengers-2007-22",
+        "mighty-avengers-2007-23",
+        "mighty-avengers-2007-24",
+        "mighty-avengers-2007-25",
+        "mighty-avengers-2007-26"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 7,
+      "section": "5. Dark Reign",
+      "tokenIndex": 9,
+      "rawEntry": "Avengers: The Initiative #21-25",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-the-initiative-2007-21",
+        "avengers-the-initiative-2007-22",
+        "avengers-the-initiative-2007-23",
+        "avengers-the-initiative-2007-24",
+        "avengers-the-initiative-2007-25"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 7,
+      "section": "5. Dark Reign",
+      "tokenIndex": 10,
+      "rawEntry": "New Avengers #55",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-55"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 7,
+      "section": "5. Dark Reign",
+      "tokenIndex": 11,
+      "rawEntry": "Dark Avengers #7-12",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "dark-avengers-2009-7",
+        "dark-avengers-2009-8",
+        "dark-avengers-2009-9",
+        "dark-avengers-2009-10",
+        "dark-avengers-2009-11",
+        "dark-avengers-2009-12"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 7,
+      "section": "5. Dark Reign",
+      "tokenIndex": 12,
+      "rawEntry": "Mighty Avengers #27-31",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "mighty-avengers-2007-27",
+        "mighty-avengers-2007-28",
+        "mighty-avengers-2007-29",
+        "mighty-avengers-2007-30",
+        "mighty-avengers-2007-31"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 7,
+      "section": "5. Dark Reign",
+      "tokenIndex": 13,
+      "rawEntry": "Avengers: The Initiative #26-30",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-the-initiative-2007-26",
+        "avengers-the-initiative-2007-27",
+        "avengers-the-initiative-2007-28",
+        "avengers-the-initiative-2007-29",
+        "avengers-the-initiative-2007-30"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 7,
+      "section": "5. Dark Reign",
+      "tokenIndex": 14,
+      "rawEntry": "New Avengers #56-60",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-56",
+        "new-avengers-2004-57",
+        "new-avengers-2004-58",
+        "new-avengers-2004-59",
+        "new-avengers-2004-60"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 1,
+      "rawEntry": "Dark Reign: The List #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "dark-reign-the-list-avengers-2009-1"
+      ],
+      "notes": "Disambiguated Guide A shorthand to Dark Reign: The List - Avengers #1."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 2,
+      "rawEntry": "New Avengers Annual #3",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-annual-2006-3"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 3,
+      "rawEntry": "Dark Avengers Annual #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "dark-avengers-annual-2009-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 4,
+      "rawEntry": "Mighty Avengers #32-34",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "mighty-avengers-2007-32",
+        "mighty-avengers-2007-33",
+        "mighty-avengers-2007-34"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 5,
+      "rawEntry": "Dark Avengers #13-15",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "dark-avengers-2009-13",
+        "dark-avengers-2009-14",
+        "dark-avengers-2009-15"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 6,
+      "rawEntry": "Siege: The Cabal #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "siege-the-cabal-2009-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 7,
+      "rawEntry": "Avengers: The Initiative #31",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-the-initiative-2007-31"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 8,
+      "rawEntry": "Origins of Siege #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "origins-of-siege-2009-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 9,
+      "rawEntry": "Siege #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "siege-2010-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 10,
+      "rawEntry": "Avengers: The Initiative #32",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-the-initiative-2007-32"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 11,
+      "rawEntry": "New Avengers #61-62",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-61",
+        "new-avengers-2004-62"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 12,
+      "rawEntry": "Mighty Avengers #35",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "mighty-avengers-2007-35"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 13,
+      "rawEntry": "Siege #2",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "siege-2010-2"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 14,
+      "rawEntry": "Avengers: The Initiative #33-34",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-the-initiative-2007-33",
+        "avengers-the-initiative-2007-34"
+      ],
+      "notes": "Original infographic overlapped #33-35; cleanly split into #33-34 and #35 with zero duplicates."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 15,
+      "rawEntry": "Siege #3",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "siege-2010-3"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 16,
+      "rawEntry": "New Avengers #63-64",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2004-63",
+        "new-avengers-2004-64"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 17,
+      "rawEntry": "Mighty Avengers #36",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "mighty-avengers-2007-36"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 18,
+      "rawEntry": "Siege #4",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "siege-2010-4"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 19,
+      "rawEntry": "Avengers: The Initiative #35",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-the-initiative-2007-35"
+      ],
+      "notes": "Original infographic overlapped #33-35; cleanly split into #33-34 and #35 with zero duplicates."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 20,
+      "rawEntry": "Dark Avengers #16",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "dark-avengers-2009-16"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 8,
+      "section": "6. Siege",
+      "tokenIndex": 21,
+      "rawEntry": "New Avengers Finale",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-finale-2010-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 9,
+      "section": "7. Heroic Age",
+      "tokenIndex": 1,
+      "rawEntry": "Enter the Heroic Age #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "enter-the-heroic-age-2010-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 9,
+      "section": "7. Heroic Age",
+      "tokenIndex": 2,
+      "rawEntry": "Avengers Prime #1-5",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-prime-2010-1",
+        "avengers-prime-2010-2",
+        "avengers-prime-2010-3",
+        "avengers-prime-2010-4",
+        "avengers-prime-2010-5"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 9,
+      "section": "7. Heroic Age",
+      "tokenIndex": 3,
+      "rawEntry": "Avengers (2010) #1-6",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2010-1",
+        "avengers-2010-2",
+        "avengers-2010-3",
+        "avengers-2010-4",
+        "avengers-2010-5",
+        "avengers-2010-6"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 9,
+      "section": "7. Heroic Age",
+      "tokenIndex": 4,
+      "rawEntry": "Chaos War #1-5",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "chaos-war-2010-1",
+        "chaos-war-2010-2",
+        "chaos-war-2010-3",
+        "chaos-war-2010-4",
+        "chaos-war-2010-5"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 9,
+      "section": "7. Heroic Age",
+      "tokenIndex": 5,
+      "rawEntry": "New Avengers (2010) #1-6",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2010-1",
+        "new-avengers-2010-2",
+        "new-avengers-2010-3",
+        "new-avengers-2010-4",
+        "new-avengers-2010-5",
+        "new-avengers-2010-6"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 9,
+      "section": "7. Heroic Age",
+      "tokenIndex": 6,
+      "rawEntry": "Secret Avengers #1-12",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "secret-avengers-2010-1",
+        "secret-avengers-2010-2",
+        "secret-avengers-2010-3",
+        "secret-avengers-2010-4",
+        "secret-avengers-2010-5",
+        "secret-avengers-2010-6",
+        "secret-avengers-2010-7",
+        "secret-avengers-2010-8",
+        "secret-avengers-2010-9",
+        "secret-avengers-2010-10",
+        "secret-avengers-2010-11",
+        "secret-avengers-2010-12"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 9,
+      "section": "7. Heroic Age",
+      "tokenIndex": 7,
+      "rawEntry": "Avengers: The Children's Crusade #1-9",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-the-childrens-crusade-2010-1",
+        "avengers-the-childrens-crusade-2010-2",
+        "avengers-the-childrens-crusade-2010-3",
+        "avengers-the-childrens-crusade-2010-4",
+        "avengers-the-childrens-crusade-2010-5",
+        "avengers-the-childrens-crusade-2010-6",
+        "avengers-the-childrens-crusade-2010-7",
+        "avengers-the-childrens-crusade-2010-8",
+        "avengers-the-childrens-crusade-2010-9"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 9,
+      "section": "7. Heroic Age",
+      "tokenIndex": 8,
+      "rawEntry": "Avengers #7-12",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2010-7",
+        "avengers-2010-8",
+        "avengers-2010-9",
+        "avengers-2010-10",
+        "avengers-2010-11",
+        "avengers-2010-12"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 9,
+      "section": "7. Heroic Age",
+      "tokenIndex": 9,
+      "rawEntry": "New Avengers #7-13",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2010-7",
+        "new-avengers-2010-8",
+        "new-avengers-2010-9",
+        "new-avengers-2010-10",
+        "new-avengers-2010-11",
+        "new-avengers-2010-12",
+        "new-avengers-2010-13"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 9,
+      "section": "7. Heroic Age",
+      "tokenIndex": 10,
+      "rawEntry": "Avengers #12.1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2010-12-pt-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 9,
+      "section": "7. Heroic Age",
+      "tokenIndex": 11,
+      "rawEntry": "Secret Avengers #12.1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "secret-avengers-2010-12-pt-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 1,
+      "rawEntry": "Fear Itself: The Book of the Skull #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "fear-itself-the-book-of-the-skull-2011-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 2,
+      "rawEntry": "Fear Itself #1-2",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "fear-itself-2011-1",
+        "fear-itself-2011-2"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 3,
+      "rawEntry": "Avengers #13",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2010-13"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 4,
+      "rawEntry": "Secret Avengers #13-14",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "secret-avengers-2010-13",
+        "secret-avengers-2010-14"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 5,
+      "rawEntry": "Fear Itself #3",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "fear-itself-2011-3"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 6,
+      "rawEntry": "Avengers #14-15",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2010-14",
+        "avengers-2010-15"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 7,
+      "rawEntry": "Fear Itself #4",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "fear-itself-2011-4"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 8,
+      "rawEntry": "New Avengers #14-16",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2010-14",
+        "new-avengers-2010-15",
+        "new-avengers-2010-16"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 9,
+      "rawEntry": "Avengers #16-17",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2010-16",
+        "avengers-2010-17"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 10,
+      "rawEntry": "Secret Avengers #15",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "secret-avengers-2010-15"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 11,
+      "rawEntry": "Fear Itself #5-7, #7.1-7.3",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "fear-itself-2011-5",
+        "fear-itself-2011-6",
+        "fear-itself-2011-7",
+        "fear-itself-2011-7-pt-1",
+        "fear-itself-2011-7-pt-2",
+        "fear-itself-2011-7-pt-3"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 12,
+      "rawEntry": "Fear Itself: The Fearless #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "fear-itself-the-fearless-2011-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 13,
+      "rawEntry": "Secret Avengers #16-25",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "secret-avengers-2010-16",
+        "secret-avengers-2010-17",
+        "secret-avengers-2010-18",
+        "secret-avengers-2010-19",
+        "secret-avengers-2010-20",
+        "secret-avengers-2010-21",
+        "secret-avengers-2010-22",
+        "secret-avengers-2010-23",
+        "secret-avengers-2010-24",
+        "secret-avengers-2010-25"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 14,
+      "rawEntry": "New Avengers #16.1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2010-16-pt-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 15,
+      "rawEntry": "Avengers #18",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2010-18"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 16,
+      "rawEntry": "New Avengers #17-20",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2010-17",
+        "new-avengers-2010-18",
+        "new-avengers-2010-19",
+        "new-avengers-2010-20"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 17,
+      "rawEntry": "Avengers #19-23",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2010-19",
+        "avengers-2010-20",
+        "avengers-2010-21",
+        "avengers-2010-22",
+        "avengers-2010-23"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 18,
+      "rawEntry": "New Avengers #21-23",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2010-21",
+        "new-avengers-2010-22",
+        "new-avengers-2010-23"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 19,
+      "rawEntry": "Avengers #24",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2010-24"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 20,
+      "rawEntry": "Fear Itself: The Fearless #2-12",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "fear-itself-the-fearless-2011-2",
+        "fear-itself-the-fearless-2011-3",
+        "fear-itself-the-fearless-2011-4",
+        "fear-itself-the-fearless-2011-5",
+        "fear-itself-the-fearless-2011-6",
+        "fear-itself-the-fearless-2011-7",
+        "fear-itself-the-fearless-2011-8",
+        "fear-itself-the-fearless-2011-9",
+        "fear-itself-the-fearless-2011-10",
+        "fear-itself-the-fearless-2011-11",
+        "fear-itself-the-fearless-2011-12"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 10,
+      "section": "8. Fear Itself",
+      "tokenIndex": 21,
+      "rawEntry": "Avengers Assemble #1-8",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-assemble-2012-1",
+        "avengers-assemble-2012-2",
+        "avengers-assemble-2012-3",
+        "avengers-assemble-2012-4",
+        "avengers-assemble-2012-5",
+        "avengers-assemble-2012-6",
+        "avengers-assemble-2012-7",
+        "avengers-assemble-2012-8"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 1,
+      "rawEntry": "Avengers: X-Sanction #1-4",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-x-sanction-2011-1",
+        "avengers-x-sanction-2011-2",
+        "avengers-x-sanction-2011-3",
+        "avengers-x-sanction-2011-4"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 2,
+      "rawEntry": "Avengers #24.1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2010-24-pt-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 3,
+      "rawEntry": "Avengers vs. X-Men #0-1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-vs-x-men-2012-0",
+        "avengers-vs-x-men-2012-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 4,
+      "rawEntry": "New Avengers #24",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2010-24"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 5,
+      "rawEntry": "AvX #2",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-vs-x-men-2012-2"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 6,
+      "rawEntry": "AvX: Vs. #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avx-vs-2012-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 7,
+      "rawEntry": "AvX #3",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-vs-x-men-2012-3"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 8,
+      "rawEntry": "Avengers #25",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2010-25"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 9,
+      "rawEntry": "Secret Avengers #26-28",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "secret-avengers-2010-26",
+        "secret-avengers-2010-27",
+        "secret-avengers-2010-28"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 10,
+      "rawEntry": "Avengers #26-27",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2010-26",
+        "avengers-2010-27"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 11,
+      "rawEntry": "AvX #4",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-vs-x-men-2012-4"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 12,
+      "rawEntry": "AvX: Vs. #2",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avx-vs-2012-2"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 13,
+      "rawEntry": "AvX #5",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-vs-x-men-2012-5"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 14,
+      "rawEntry": "AvX: Vs. #3",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avx-vs-2012-3"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 15,
+      "rawEntry": "AvX #6",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-vs-x-men-2012-6"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 16,
+      "rawEntry": "Avengers #28",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2010-28"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 17,
+      "rawEntry": "AvX #7",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-vs-x-men-2012-7"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 18,
+      "rawEntry": "AvX: Vs. #4-5",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avx-vs-2012-4",
+        "avx-vs-2012-5"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 19,
+      "rawEntry": "AvX #8",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-vs-x-men-2012-8"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 20,
+      "rawEntry": "New Avengers #25-29",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2010-25",
+        "new-avengers-2010-26",
+        "new-avengers-2010-27",
+        "new-avengers-2010-28",
+        "new-avengers-2010-29"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 21,
+      "rawEntry": "AvX #9-12",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-vs-x-men-2012-9",
+        "avengers-vs-x-men-2012-10",
+        "avengers-vs-x-men-2012-11",
+        "avengers-vs-x-men-2012-12"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 22,
+      "rawEntry": "AvX: Vs. #6",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avx-vs-2012-6"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 23,
+      "rawEntry": "New Avengers #30",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2010-30"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 24,
+      "rawEntry": "Avengers #30",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2010-30"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 11,
+      "section": "9. Avengers vs. X-Men",
+      "tokenIndex": 25,
+      "rawEntry": "AvX: Consequences #1-5",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avx-consequences-2012-1",
+        "avx-consequences-2012-2",
+        "avx-consequences-2012-3",
+        "avx-consequences-2012-4",
+        "avx-consequences-2012-5"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 12,
+      "section": "10. Marvel Now & Age of Ultron",
+      "tokenIndex": 1,
+      "rawEntry": "Marvel Now! Point One #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "marvel-now-point-one-2012-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 12,
+      "section": "10. Marvel Now & Age of Ultron",
+      "tokenIndex": 2,
+      "rawEntry": "Avengers #31-34",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2010-31",
+        "avengers-2010-32",
+        "avengers-2010-33",
+        "avengers-2010-34"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 12,
+      "section": "10. Marvel Now & Age of Ultron",
+      "tokenIndex": 3,
+      "rawEntry": "New Avengers #31-34",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2010-31",
+        "new-avengers-2010-32",
+        "new-avengers-2010-33",
+        "new-avengers-2010-34"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 12,
+      "section": "10. Marvel Now & Age of Ultron",
+      "tokenIndex": 4,
+      "rawEntry": "Secret Avengers #29-37",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "secret-avengers-2010-29",
+        "secret-avengers-2010-30",
+        "secret-avengers-2010-31",
+        "secret-avengers-2010-32",
+        "secret-avengers-2010-33",
+        "secret-avengers-2010-34",
+        "secret-avengers-2010-35",
+        "secret-avengers-2010-36",
+        "secret-avengers-2010-37"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-a-bendis-raw.txt",
+      "line": 12,
+      "section": "10. Marvel Now & Age of Ultron",
+      "tokenIndex": 5,
+      "rawEntry": "Age of Ultron #1-10",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "age-of-ultron-2013-1",
+        "age-of-ultron-2013-2",
+        "age-of-ultron-2013-3",
+        "age-of-ultron-2013-4",
+        "age-of-ultron-2013-5",
+        "age-of-ultron-2013-6",
+        "age-of-ultron-2013-7",
+        "age-of-ultron-2013-8",
+        "age-of-ultron-2013-9",
+        "age-of-ultron-2013-10"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    }
+  ],
+  "guideB": [
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 3,
+      "section": "1. S.H.I.E.L.D.",
+      "tokenIndex": 1,
+      "rawEntry": "S.H.I.E.L.D. (2010) #1-6",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "shield-2010-1",
+        "shield-2010-2",
+        "shield-2010-3",
+        "shield-2010-4",
+        "shield-2010-5",
+        "shield-2010-6"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 3,
+      "section": "1. S.H.I.E.L.D.",
+      "tokenIndex": 2,
+      "rawEntry": "S.H.I.E.L.D. (2011) #1-6",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "shield-2011-1",
+        "shield-2011-2",
+        "shield-2011-3",
+        "shield-2011-4",
+        "shield-2011-5",
+        "shield-2011-6"
+      ],
+      "notes": "Note: S.H.I.E.L.D. (2011) #5-6 were released in May-June 2018."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 4,
+      "section": "2. Secret Warriors",
+      "tokenIndex": 1,
+      "rawEntry": "Mighty Avengers (2007) #13, #18 (solo escenas de Fury)",
+      "disposition": "mapped-shared-issue",
+      "canonicalIssueIds": [
+        "mighty-avengers-2007-13",
+        "mighty-avengers-2007-18"
+      ],
+      "notes": "Cross-guide shared issues with Guide A."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 4,
+      "section": "2. Secret Warriors",
+      "tokenIndex": 2,
+      "rawEntry": "Dark Reign: New Nation #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "dark-reign-new-nation-2008-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 4,
+      "section": "2. Secret Warriors",
+      "tokenIndex": 3,
+      "rawEntry": "Secret Warriors #1-9",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "secret-warriors-2009-1",
+        "secret-warriors-2009-2",
+        "secret-warriors-2009-3",
+        "secret-warriors-2009-4",
+        "secret-warriors-2009-5",
+        "secret-warriors-2009-6",
+        "secret-warriors-2009-7",
+        "secret-warriors-2009-8",
+        "secret-warriors-2009-9"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 4,
+      "section": "2. Secret Warriors",
+      "tokenIndex": 4,
+      "rawEntry": "Dark Reign: The List - Secret Warriors #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "dark-reign-the-list-secret-warriors-2009-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 4,
+      "section": "2. Secret Warriors",
+      "tokenIndex": 5,
+      "rawEntry": "Secret Warriors #10-16",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "secret-warriors-2009-10",
+        "secret-warriors-2009-11",
+        "secret-warriors-2009-12",
+        "secret-warriors-2009-13",
+        "secret-warriors-2009-14",
+        "secret-warriors-2009-15",
+        "secret-warriors-2009-16"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 4,
+      "section": "2. Secret Warriors",
+      "tokenIndex": 6,
+      "rawEntry": "Siege: Secret Warriors #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "siege-secret-warriors-2010-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 4,
+      "section": "2. Secret Warriors",
+      "tokenIndex": 7,
+      "rawEntry": "Secret Warriors #17-28",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "secret-warriors-2009-17",
+        "secret-warriors-2009-18",
+        "secret-warriors-2009-19",
+        "secret-warriors-2009-20",
+        "secret-warriors-2009-21",
+        "secret-warriors-2009-22",
+        "secret-warriors-2009-23",
+        "secret-warriors-2009-24",
+        "secret-warriors-2009-25",
+        "secret-warriors-2009-26",
+        "secret-warriors-2009-27",
+        "secret-warriors-2009-28"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 5,
+      "section": "3. Fantastic Four & FF",
+      "tokenIndex": 1,
+      "rawEntry": "Dark Reign: Fantastic Four #1-5",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "dark-reign-fantastic-four-2009-1",
+        "dark-reign-fantastic-four-2009-2",
+        "dark-reign-fantastic-four-2009-3",
+        "dark-reign-fantastic-four-2009-4",
+        "dark-reign-fantastic-four-2009-5"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 5,
+      "section": "3. Fantastic Four & FF",
+      "tokenIndex": 2,
+      "rawEntry": "Dark Reign: The Cabal #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "dark-reign-the-cabal-2009-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 5,
+      "section": "3. Fantastic Four & FF",
+      "tokenIndex": 3,
+      "rawEntry": "Fantastic Four #570-588",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "fantastic-four-1998-570",
+        "fantastic-four-1998-571",
+        "fantastic-four-1998-572",
+        "fantastic-four-1998-573",
+        "fantastic-four-1998-574",
+        "fantastic-four-1998-575",
+        "fantastic-four-1998-576",
+        "fantastic-four-1998-577",
+        "fantastic-four-1998-578",
+        "fantastic-four-1998-579",
+        "fantastic-four-1998-580",
+        "fantastic-four-1998-581",
+        "fantastic-four-1998-582",
+        "fantastic-four-1998-583",
+        "fantastic-four-1998-584",
+        "fantastic-four-1998-585",
+        "fantastic-four-1998-586",
+        "fantastic-four-1998-587",
+        "fantastic-four-1998-588"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 5,
+      "section": "3. Fantastic Four & FF",
+      "tokenIndex": 4,
+      "rawEntry": "FF (2011) #1-11",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "ff-2011-1",
+        "ff-2011-2",
+        "ff-2011-3",
+        "ff-2011-4",
+        "ff-2011-5",
+        "ff-2011-6",
+        "ff-2011-7",
+        "ff-2011-8",
+        "ff-2011-9",
+        "ff-2011-10",
+        "ff-2011-11"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 5,
+      "section": "3. Fantastic Four & FF",
+      "tokenIndex": 5,
+      "rawEntry": "Fantastic Four #600",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "fantastic-four-1998-600"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 5,
+      "section": "3. Fantastic Four & FF",
+      "tokenIndex": 6,
+      "rawEntry": "FF #12",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "ff-2011-12"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 5,
+      "section": "3. Fantastic Four & FF",
+      "tokenIndex": 7,
+      "rawEntry": "Fantastic Four #601",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "fantastic-four-1998-601"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 5,
+      "section": "3. Fantastic Four & FF",
+      "tokenIndex": 8,
+      "rawEntry": "FF #13-14",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "ff-2011-13",
+        "ff-2011-14"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 5,
+      "section": "3. Fantastic Four & FF",
+      "tokenIndex": 9,
+      "rawEntry": "Fantastic Four #602-604",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "fantastic-four-1998-602",
+        "fantastic-four-1998-603",
+        "fantastic-four-1998-604"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 5,
+      "section": "3. Fantastic Four & FF",
+      "tokenIndex": 10,
+      "rawEntry": "FF #15-16",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "ff-2011-15",
+        "ff-2011-16"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 5,
+      "section": "3. Fantastic Four & FF",
+      "tokenIndex": 11,
+      "rawEntry": "Fantastic Four #605-606",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "fantastic-four-1998-605",
+        "fantastic-four-1998-606"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 5,
+      "section": "3. Fantastic Four & FF",
+      "tokenIndex": 12,
+      "rawEntry": "FF #17-18",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "ff-2011-17",
+        "ff-2011-18"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 5,
+      "section": "3. Fantastic Four & FF",
+      "tokenIndex": 13,
+      "rawEntry": "Fantastic Four #607-608",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "fantastic-four-1998-607",
+        "fantastic-four-1998-608"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 5,
+      "section": "3. Fantastic Four & FF",
+      "tokenIndex": 14,
+      "rawEntry": "FF #19-21",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "ff-2011-19",
+        "ff-2011-20",
+        "ff-2011-21"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 5,
+      "section": "3. Fantastic Four & FF",
+      "tokenIndex": 15,
+      "rawEntry": "Fantastic Four #609-610",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "fantastic-four-1998-609",
+        "fantastic-four-1998-610"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 5,
+      "section": "3. Fantastic Four & FF",
+      "tokenIndex": 16,
+      "rawEntry": "FF #22",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "ff-2011-22"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 5,
+      "section": "3. Fantastic Four & FF",
+      "tokenIndex": 17,
+      "rawEntry": "Fantastic Four #611",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "fantastic-four-1998-611"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 5,
+      "section": "3. Fantastic Four & FF",
+      "tokenIndex": 18,
+      "rawEntry": "FF #23",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "ff-2011-23"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 6,
+      "section": "4. Ultimate Universe",
+      "tokenIndex": 1,
+      "rawEntry": "Ultimate Thor #1-4",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "ultimate-thor-2010-1",
+        "ultimate-thor-2010-2",
+        "ultimate-thor-2010-3",
+        "ultimate-thor-2010-4"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 6,
+      "section": "4. Ultimate Universe",
+      "tokenIndex": 2,
+      "rawEntry": "Ultimate Fallout #2-6 (partes de Hickman)",
+      "disposition": "mapped-partial-volume",
+      "canonicalIssueIds": [
+        "ultimate-fallout-2011-2",
+        "ultimate-fallout-2011-3",
+        "ultimate-fallout-2011-4",
+        "ultimate-fallout-2011-5",
+        "ultimate-fallout-2011-6"
+      ],
+      "notes": "Rule 2 flags ultimate-fallout-2011-1 as volume-completion candidate."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 6,
+      "section": "4. Ultimate Universe",
+      "tokenIndex": 3,
+      "rawEntry": "Ultimate Comics: Hawkeye #1-4",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "ultimate-comics-hawkeye-2011-1",
+        "ultimate-comics-hawkeye-2011-2",
+        "ultimate-comics-hawkeye-2011-3",
+        "ultimate-comics-hawkeye-2011-4"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 6,
+      "section": "4. Ultimate Universe",
+      "tokenIndex": 4,
+      "rawEntry": "Ultimate Comics: Ultimates #1-12",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "ultimate-comics-ultimates-2011-1",
+        "ultimate-comics-ultimates-2011-2",
+        "ultimate-comics-ultimates-2011-3",
+        "ultimate-comics-ultimates-2011-4",
+        "ultimate-comics-ultimates-2011-5",
+        "ultimate-comics-ultimates-2011-6",
+        "ultimate-comics-ultimates-2011-7",
+        "ultimate-comics-ultimates-2011-8",
+        "ultimate-comics-ultimates-2011-9",
+        "ultimate-comics-ultimates-2011-10",
+        "ultimate-comics-ultimates-2011-11",
+        "ultimate-comics-ultimates-2011-12"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 7,
+      "section": "5. Avengers World",
+      "tokenIndex": 1,
+      "rawEntry": "Avengers (2012) #1-3",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-1",
+        "avengers-2012-2",
+        "avengers-2012-3"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 7,
+      "section": "5. Avengers World",
+      "tokenIndex": 2,
+      "rawEntry": "New Avengers (2013) #1-3",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-1",
+        "new-avengers-2013-2",
+        "new-avengers-2013-3"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 7,
+      "section": "5. Avengers World",
+      "tokenIndex": 3,
+      "rawEntry": "Avengers #4-5",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-4",
+        "avengers-2012-5"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 7,
+      "section": "5. Avengers World",
+      "tokenIndex": 4,
+      "rawEntry": "New Avengers #4-6",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-4",
+        "new-avengers-2013-5",
+        "new-avengers-2013-6"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 7,
+      "section": "5. Avengers World",
+      "tokenIndex": 5,
+      "rawEntry": "Avengers #6-13",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-6",
+        "avengers-2012-7",
+        "avengers-2012-8",
+        "avengers-2012-9",
+        "avengers-2012-10",
+        "avengers-2012-11",
+        "avengers-2012-12",
+        "avengers-2012-13"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 7,
+      "section": "5. Avengers World",
+      "tokenIndex": 6,
+      "rawEntry": "New Avengers #7",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-7"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 8,
+      "section": "6. Infinity",
+      "tokenIndex": 1,
+      "rawEntry": "Avengers #14-17",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-14",
+        "avengers-2012-15",
+        "avengers-2012-16",
+        "avengers-2012-17"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 8,
+      "section": "6. Infinity",
+      "tokenIndex": 2,
+      "rawEntry": "New Avengers #8",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-8"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 8,
+      "section": "6. Infinity",
+      "tokenIndex": 3,
+      "rawEntry": "Infinity #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "infinity-2013-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 8,
+      "section": "6. Infinity",
+      "tokenIndex": 4,
+      "rawEntry": "Avengers #18",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-18"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 8,
+      "section": "6. Infinity",
+      "tokenIndex": 5,
+      "rawEntry": "New Avengers #9",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-9"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 8,
+      "section": "6. Infinity",
+      "tokenIndex": 6,
+      "rawEntry": "Infinity #2",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "infinity-2013-2"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 8,
+      "section": "6. Infinity",
+      "tokenIndex": 7,
+      "rawEntry": "Avengers #19",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-19"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 8,
+      "section": "6. Infinity",
+      "tokenIndex": 8,
+      "rawEntry": "New Avengers #10",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-10"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 8,
+      "section": "6. Infinity",
+      "tokenIndex": 9,
+      "rawEntry": "Infinity #3",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "infinity-2013-3"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 8,
+      "section": "6. Infinity",
+      "tokenIndex": 10,
+      "rawEntry": "Avengers #20",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-20"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 8,
+      "section": "6. Infinity",
+      "tokenIndex": 11,
+      "rawEntry": "Infinity #4",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "infinity-2013-4"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 8,
+      "section": "6. Infinity",
+      "tokenIndex": 12,
+      "rawEntry": "Avengers #21",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-21"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 8,
+      "section": "6. Infinity",
+      "tokenIndex": 13,
+      "rawEntry": "New Avengers #11",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-11"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 8,
+      "section": "6. Infinity",
+      "tokenIndex": 14,
+      "rawEntry": "Infinity #5",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "infinity-2013-5"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 8,
+      "section": "6. Infinity",
+      "tokenIndex": 15,
+      "rawEntry": "Avengers #22-23",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-22",
+        "avengers-2012-23"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 8,
+      "section": "6. Infinity",
+      "tokenIndex": 16,
+      "rawEntry": "Infinity #6",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "infinity-2013-6"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 8,
+      "section": "6. Infinity",
+      "tokenIndex": 17,
+      "rawEntry": "New Avengers #12",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-12"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 9,
+      "section": "7. The Incursions",
+      "tokenIndex": 1,
+      "rawEntry": "Avengers World (2014) #1-14",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-world-2014-1",
+        "avengers-world-2014-2",
+        "avengers-world-2014-3",
+        "avengers-world-2014-4",
+        "avengers-world-2014-5",
+        "avengers-world-2014-6",
+        "avengers-world-2014-7",
+        "avengers-world-2014-8",
+        "avengers-world-2014-9",
+        "avengers-world-2014-10",
+        "avengers-world-2014-11",
+        "avengers-world-2014-12",
+        "avengers-world-2014-13",
+        "avengers-world-2014-14"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 9,
+      "section": "7. The Incursions",
+      "tokenIndex": 2,
+      "rawEntry": "Avengers #24",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-24"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 9,
+      "section": "7. The Incursions",
+      "tokenIndex": 3,
+      "rawEntry": "New Avengers #13-15",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-13",
+        "new-avengers-2013-14",
+        "new-avengers-2013-15"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 9,
+      "section": "7. The Incursions",
+      "tokenIndex": 4,
+      "rawEntry": "Avengers #25-28",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-25",
+        "avengers-2012-26",
+        "avengers-2012-27",
+        "avengers-2012-28"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 9,
+      "section": "7. The Incursions",
+      "tokenIndex": 5,
+      "rawEntry": "New Avengers #16-17",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-16",
+        "new-avengers-2013-17"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 9,
+      "section": "7. The Incursions",
+      "tokenIndex": 6,
+      "rawEntry": "Avengers #29-34",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-29",
+        "avengers-2012-30",
+        "avengers-2012-31",
+        "avengers-2012-32",
+        "avengers-2012-33",
+        "avengers-2012-34"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 9,
+      "section": "7. The Incursions",
+      "tokenIndex": 7,
+      "rawEntry": "New Avengers Annual #1",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-annual-2014-1"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 9,
+      "section": "7. The Incursions",
+      "tokenIndex": 8,
+      "rawEntry": "New Avengers #18-23",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-18",
+        "new-avengers-2013-19",
+        "new-avengers-2013-20",
+        "new-avengers-2013-21",
+        "new-avengers-2013-22",
+        "new-avengers-2013-23"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 9,
+      "section": "7. The Incursions",
+      "tokenIndex": 9,
+      "rawEntry": "Avengers #34.1-34.2",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-34-pt-1",
+        "avengers-2012-34-pt-2"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 9,
+      "section": "7. The Incursions",
+      "tokenIndex": 10,
+      "rawEntry": "Avengers World #15-16",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-world-2014-15",
+        "avengers-world-2014-16"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 1,
+      "rawEntry": "Avengers #35",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-35"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 2,
+      "rawEntry": "New Avengers #24",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-24"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 3,
+      "rawEntry": "Avengers #36",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-36"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 4,
+      "rawEntry": "New Avengers #25",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-25"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 5,
+      "rawEntry": "Avengers #37",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-37"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 6,
+      "rawEntry": "New Avengers #26",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-26"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 7,
+      "rawEntry": "Avengers #38",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-38"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 8,
+      "rawEntry": "New Avengers #27",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-27"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 9,
+      "rawEntry": "Avengers #39",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-39"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 10,
+      "rawEntry": "New Avengers #28",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-28"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 11,
+      "rawEntry": "Avengers #40",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-40"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 12,
+      "rawEntry": "New Avengers #29",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-29"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 13,
+      "rawEntry": "Avengers #41",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-41"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 14,
+      "rawEntry": "New Avengers #30",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-30"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 15,
+      "rawEntry": "Avengers #42",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-42"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 16,
+      "rawEntry": "New Avengers #31-32",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-31",
+        "new-avengers-2013-32"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 17,
+      "rawEntry": "Avengers #43",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-43"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 18,
+      "rawEntry": "New Avengers #33",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "new-avengers-2013-33"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 19,
+      "rawEntry": "Avengers #44",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-2012-44"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 10,
+      "section": "8. Time Runs Out",
+      "tokenIndex": 20,
+      "rawEntry": "Avengers World #17-21",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "avengers-world-2014-17",
+        "avengers-world-2014-18",
+        "avengers-world-2014-19",
+        "avengers-world-2014-20",
+        "avengers-world-2014-21"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 11,
+      "section": "9. Secret Wars",
+      "tokenIndex": 1,
+      "rawEntry": "FCBD: Secret Wars #0",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "fcbd-secret-wars-2015-0"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    },
+    {
+      "sourceFile": "research/sources/guide-b-hickman-raw.txt",
+      "line": 11,
+      "section": "9. Secret Wars",
+      "tokenIndex": 2,
+      "rawEntry": "Secret Wars (2015) #1-9",
+      "disposition": "mapped",
+      "canonicalIssueIds": [
+        "secret-wars-2015-1",
+        "secret-wars-2015-2",
+        "secret-wars-2015-3",
+        "secret-wars-2015-4",
+        "secret-wars-2015-5",
+        "secret-wars-2015-6",
+        "secret-wars-2015-7",
+        "secret-wars-2015-8",
+        "secret-wars-2015-9"
+      ],
+      "notes": "Clean 1-to-1 expansion."
+    }
+  ],
+  "userPreAudits": [
+    {
+      "sourceFile": "research/sources/user-preferences-and-audits-raw.md",
+      "section": "Column 0 (Origins / Prior Dossiers, 2000-2006)",
+      "rawEntry": "The Sentry (2000) #1-5",
+      "disposition": "mapped-pre-approved-addition",
+      "canonicalIssueIds": [
+        "the-sentry-2000-1",
+        "the-sentry-2000-2",
+        "the-sentry-2000-3",
+        "the-sentry-2000-4",
+        "the-sentry-2000-5"
+      ],
+      "notes": "Pre-approved Column 0 origin miniseries."
+    },
+    {
+      "sourceFile": "research/sources/user-preferences-and-audits-raw.md",
+      "section": "Column 0 (Origins / Prior Dossiers, 2000-2006)",
+      "rawEntry": "Sentry/Fantastic Four",
+      "disposition": "mapped-pre-approved-addition",
+      "canonicalIssueIds": [
+        "sentry-fantastic-four-2001-1"
+      ],
+      "notes": "Pre-approved 2001 Sentry companion one-shot."
+    },
+    {
+      "sourceFile": "research/sources/user-preferences-and-audits-raw.md",
+      "section": "Column 0 (Origins / Prior Dossiers, 2000-2006)",
+      "rawEntry": "Sentry/Hulk",
+      "disposition": "mapped-pre-approved-addition",
+      "canonicalIssueIds": [
+        "sentry-hulk-2001-1"
+      ],
+      "notes": "Pre-approved 2001 Sentry companion one-shot."
+    },
+    {
+      "sourceFile": "research/sources/user-preferences-and-audits-raw.md",
+      "section": "Column 0 (Origins / Prior Dossiers, 2000-2006)",
+      "rawEntry": "Sentry/Spider-Man",
+      "disposition": "mapped-pre-approved-addition",
+      "canonicalIssueIds": [
+        "sentry-spider-man-2001-1"
+      ],
+      "notes": "Pre-approved 2001 Sentry companion one-shot."
+    },
+    {
+      "sourceFile": "research/sources/user-preferences-and-audits-raw.md",
+      "section": "Column 0 (Origins / Prior Dossiers, 2000-2006)",
+      "rawEntry": "Sentry/X-Men",
+      "disposition": "mapped-pre-approved-addition",
+      "canonicalIssueIds": [
+        "sentry-x-men-2001-1"
+      ],
+      "notes": "Pre-approved 2001 Sentry companion one-shot."
+    },
+    {
+      "sourceFile": "research/sources/user-preferences-and-audits-raw.md",
+      "section": "Column 0 (Origins / Prior Dossiers, 2000-2006)",
+      "rawEntry": "Sentry vs. The Void",
+      "disposition": "mapped-pre-approved-addition",
+      "canonicalIssueIds": [
+        "sentry-vs-the-void-2001-1"
+      ],
+      "notes": "Pre-approved 2001 Sentry finale one-shot (Marvel Database: Sentry/The Void Vol. 1 #1)."
+    },
+    {
+      "sourceFile": "research/sources/user-preferences-and-audits-raw.md",
+      "section": "Column 0 (Origins / Prior Dossiers, 2000-2006)",
+      "rawEntry": "Secret War (2004-2005) #1-5",
+      "disposition": "mapped-shared-issue",
+      "canonicalIssueIds": [
+        "secret-war-2004-1",
+        "secret-war-2004-2",
+        "secret-war-2004-3",
+        "secret-war-2004-4",
+        "secret-war-2004-5"
+      ],
+      "notes": "Single canonical identity shared between Column 0 pre-audit and Guide A Section 1."
+    },
+    {
+      "sourceFile": "research/sources/user-preferences-and-audits-raw.md",
+      "section": "Column 0 (Origins / Prior Dossiers, 2000-2006)",
+      "rawEntry": "Ares (2006) #1-5 (Ares: God of War)",
+      "disposition": "mapped-pre-approved-addition",
+      "canonicalIssueIds": [
+        "ares-2006-1",
+        "ares-2006-2",
+        "ares-2006-3",
+        "ares-2006-4",
+        "ares-2006-5"
+      ],
+      "notes": "Pre-approved Column 0 origin miniseries."
+    },
+    {
+      "sourceFile": "research/sources/user-preferences-and-audits-raw.md",
+      "section": "Additions in Era 1 (Disassembled & House of M)",
+      "rawEntry": "The Sentry (2005) #1-8 (Reborn, after New Avengers #10)",
+      "disposition": "mapped-pre-approved-addition",
+      "canonicalIssueIds": [
+        "the-sentry-2005-1",
+        "the-sentry-2005-2",
+        "the-sentry-2005-3",
+        "the-sentry-2005-4",
+        "the-sentry-2005-5",
+        "the-sentry-2005-6",
+        "the-sentry-2005-7",
+        "the-sentry-2005-8"
+      ],
+      "notes": "Pre-approved Era 1 miniseries."
+    },
+    {
+      "sourceFile": "research/sources/user-preferences-and-audits-raw.md",
+      "section": "Additions in Era 1 (Disassembled & House of M)",
+      "rawEntry": "Giant-Size Spider-Woman #1 (alongside New Avengers #11-15)",
+      "disposition": "mapped-pre-approved-addition",
+      "canonicalIssueIds": [
+        "giant-size-spider-woman-2005-1"
+      ],
+      "notes": "Pre-approved Era 1 one-shot."
+    },
+    {
+      "sourceFile": "research/sources/user-preferences-and-audits-raw.md",
+      "section": "Strict Rules and User Preferences (Rule 5)",
+      "rawEntry": "S.H.I.E.L.D. (2010) Vol. 1 (#1-6)",
+      "disposition": "mapped-user-baseline",
+      "canonicalIssueIds": [
+        "shield-2010-1",
+        "shield-2010-2",
+        "shield-2010-3",
+        "shield-2010-4",
+        "shield-2010-5",
+        "shield-2010-6"
+      ],
+      "notes": "Part 1 of the 25-issue pre-loaded reader baseline."
+    },
+    {
+      "sourceFile": "research/sources/user-preferences-and-audits-raw.md",
+      "section": "Strict Rules and User Preferences (Rule 5)",
+      "rawEntry": "Mighty Avengers (2007) #1-19",
+      "disposition": "mapped-user-baseline",
+      "canonicalIssueIds": [
+        "mighty-avengers-2007-1",
+        "mighty-avengers-2007-2",
+        "mighty-avengers-2007-3",
+        "mighty-avengers-2007-4",
+        "mighty-avengers-2007-5",
+        "mighty-avengers-2007-6",
+        "mighty-avengers-2007-7",
+        "mighty-avengers-2007-8",
+        "mighty-avengers-2007-9",
+        "mighty-avengers-2007-10",
+        "mighty-avengers-2007-11",
+        "mighty-avengers-2007-12",
+        "mighty-avengers-2007-13",
+        "mighty-avengers-2007-14",
+        "mighty-avengers-2007-15",
+        "mighty-avengers-2007-16",
+        "mighty-avengers-2007-17",
+        "mighty-avengers-2007-18",
+        "mighty-avengers-2007-19"
+      ],
+      "notes": "Part 2 of the 25-issue pre-loaded reader baseline."
+    },
+    {
+      "sourceFile": "research/sources/user-preferences-and-audits-raw.md",
+      "section": "Errata spotted in the original Bendis infographic",
+      "rawEntry": "World War Hulk #2.5 -> corresponds to World War Hulk #2-5",
+      "disposition": "erratum-corrected",
+      "canonicalIssueIds": [
+        "world-war-hulk-2007-2",
+        "world-war-hulk-2007-3",
+        "world-war-hulk-2007-4",
+        "world-war-hulk-2007-5"
+      ],
+      "notes": "Phantom decimal #2.5 rejected; corrected to #2, #3, #4, #5."
+    },
+    {
+      "sourceFile": "research/sources/user-preferences-and-audits-raw.md",
+      "section": "Errata spotted in the original Bendis infographic",
+      "rawEntry": "New Avengers #51-54 appears repeated in the Dark Reign column",
+      "disposition": "erratum-deduplicated",
+      "canonicalIssueIds": [
+        "new-avengers-2004-51",
+        "new-avengers-2004-52",
+        "new-avengers-2004-53",
+        "new-avengers-2004-54"
+      ],
+      "notes": "Duplicate infographic entries removed; each issue exists once."
+    },
+    {
+      "sourceFile": "research/sources/user-preferences-and-audits-raw.md",
+      "section": "Errata spotted in the original Bendis infographic",
+      "rawEntry": "Avengers: The Initiative #33-35 appears overlapping in Siege (only #35 was missing)",
+      "disposition": "erratum-deduplicated",
+      "canonicalIssueIds": [
+        "avengers-the-initiative-2007-33",
+        "avengers-the-initiative-2007-34",
+        "avengers-the-initiative-2007-35"
+      ],
+      "notes": "Overlapping range normalized cleanly into #33-34 and #35 with zero duplicates."
+    },
+    {
+      "sourceFile": "research/sources/user-preferences-and-audits-raw.md",
+      "section": "Strict Rules and User Preferences (Rule 4)",
+      "rawEntry": "Bounded Ultimate Universe (core Hickman trunk only)",
+      "disposition": "scope-boundary",
+      "canonicalIssueIds": [],
+      "notes": "Excludes non-Hickman Ultimate Universe series (e.g. Ultimate Spider-Man, Ultimate X-Men, Cataclysm) outside the 4 core Hickman Ultimate series."
+    }
+  ],
+  "verifiedGaps": [
+    {
+      "issueId": "avengers-2010-29",
+      "guideId": "gap-verification",
+      "section": "9. Avengers vs. X-Men",
+      "rawEntry": "Verified omitted Bendis AvX tie-in (between Avengers #28 and #30 in Guide A)",
+      "disposition": "verified-gap-addition",
+      "notes": "Avengers (2010) #29 is a canonical Bendis/Simonson AvX tie-in omitted from Guide A raw transcript."
+    },
+    {
+      "issueId": "ultimate-fallout-2011-1",
+      "guideId": "gap-verification",
+      "section": "4. Ultimate Universe",
+      "rawEntry": "Verified Rule 2 volume-completion candidate (Guide B lists Ultimate Fallout #2-6)",
+      "disposition": "verified-gap-candidate",
+      "notes": "Flagged under Rule 2 (complete volumes / no partial reads) to precede Ultimate Fallout #2-6."
+    }
+  ]
+}

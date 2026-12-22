@@ -1,0 +1,287 @@
+{
+  "registryVersion": "1.0.0",
+  "verifiedAt": "2026-12-22",
+  "verificationPolicy": {
+    "tierDefinitions": {
+      "tier1": "Official publisher catalogs and canonical bibliographic indexes (Marvel.com, Grand Comics Database)",
+      "tier2": "Established community bibliographic encyclopedias (Marvel Database Fandom via MediaWiki API, English Wikipedia)",
+      "tier3": "User-supplied reading guides, pre-audits, and curated continuity timelines"
+    },
+    "tier1AccessNote": "Direct HTTP requests to Marvel.com and Comics.org returned HTTP 403 (CloudFront/anti-bot) from the research environment. Per zero-fabrication standards, no unverified Tier 1 URLs were guessed; every series and all 713 atomic issues were verified programmatically via the Marvel Database Fandom MediaWiki API and cross-checked against HTTP-200 English Wikipedia articles and local primary transcripts."
+  },
+  "sources": [
+    {
+      "id": "src-guide-a",
+      "title": "Guide A: Avengers - The Brian Michael Bendis Era (2004-2013) Raw Transcript",
+      "type": "local-transcript",
+      "path": "research/sources/guide-a-bendis-raw.txt",
+      "url": null,
+      "tier": 3,
+      "verifiedAt": "2026-12-22",
+      "notes": "Immutable raw transcript covering 10 Bendis Avengers eras from Avengers Disassembled through Age of Ultron."
+    },
+    {
+      "id": "src-guide-b",
+      "title": "Guide B: Jonathan Hickman's Secret Wars Saga (2009-2016) Raw Transcript",
+      "type": "local-transcript",
+      "path": "research/sources/guide-b-hickman-raw.txt",
+      "url": null,
+      "tier": 3,
+      "verifiedAt": "2026-12-22",
+      "notes": "Immutable raw transcript covering 9 Hickman saga sections from S.H.I.E.L.D. through Secret Wars (2015)."
+    },
+    {
+      "id": "src-user-pre-audits",
+      "title": "Immutable User Preferences & Prior Audit Baseline",
+      "type": "local-transcript",
+      "path": "research/sources/user-preferences-and-audits-raw.md",
+      "url": null,
+      "tier": 3,
+      "verifiedAt": "2026-12-22",
+      "notes": "User baseline (25 read issues), pre-approved Column 0 and Era 1 additions, errata specifications, and Ultimate Universe scope constraint."
+    },
+    {
+      "id": "src-mf-api",
+      "title": "Marvel Database (Fandom) MediaWiki API",
+      "type": "bibliographic-api",
+      "url": "https://marvel.fandom.com/api.php",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "Queried all 713 atomic issue pages for canonical volume titles, release dates, cover dates, and writer/penciler credits (0 missing pages)."
+    },
+    {
+      "id": "src-mf-avengers-v4-29",
+      "title": "Marvel Database: Avengers Vol 4 #29",
+      "type": "issue-record",
+      "url": "https://marvel.fandom.com/wiki/Avengers_Vol_4_29",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "Confirms Avengers (2010) #29 exists (on-sale Aug 15, 2012; cover Oct 2012; writer Brian Michael Bendis; penciler Walt Simonson) as an AvX tie-in omitted from Guide A."
+    },
+    {
+      "id": "src-mf-list-avengers",
+      "title": "Marvel Database: Dark Reign: The List - Avengers Vol 1 #1",
+      "type": "issue-record",
+      "url": "https://marvel.fandom.com/wiki/Dark_Reign:_The_List_-_Avengers_Vol_1_1",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "Disambiguates Guide A shorthand 'Dark Reign: The List #1' as Dark Reign: The List - Avengers #1 (on-sale Sep 10, 2009; cover Nov 2009; Bendis/Djurdjevic)."
+    },
+    {
+      "id": "src-mf-ultimate-fallout-1",
+      "title": "Marvel Database: Ultimate Fallout Vol 1 #1",
+      "type": "issue-record",
+      "url": "https://marvel.fandom.com/wiki/Ultimate_Fallout_Vol_1_1",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "Confirms Ultimate Fallout (2011) #1 (on-sale Jul 13, 2011; cover Sep 2011; Bendis/Bagley) as Rule 2 volume-completion candidate for Guide B's #2-6 block."
+    },
+    {
+      "id": "src-mf-shield-v2-5",
+      "title": "Marvel Database: S.H.I.E.L.D. Vol 2 #5",
+      "type": "issue-record",
+      "url": "https://marvel.fandom.com/wiki/S.H.I.E.L.D._Vol_2_5",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "Confirms delayed publication of S.H.I.E.L.D. (2011) #5 on May 23, 2018 (cover Jul 2018) by Hickman/Weaver."
+    },
+    {
+      "id": "src-mf-shield-v2-6",
+      "title": "Marvel Database: S.H.I.E.L.D. Vol 2 #6",
+      "type": "issue-record",
+      "url": "https://marvel.fandom.com/wiki/S.H.I.E.L.D._Vol_2_6",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "Confirms delayed publication of S.H.I.E.L.D. (2011) #6 on Jun 13, 2018 (cover Aug 2018) by Hickman/Weaver."
+    },
+    {
+      "id": "src-mf-fcbd-sw-2015",
+      "title": "Marvel Database: Free Comic Book Day 2015 (Secret Wars) Vol 1 #1",
+      "type": "issue-record",
+      "url": "https://marvel.fandom.com/wiki/Free_Comic_Book_Day_2015_(Secret_Wars)_Vol_1_1",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "Confirms FCBD 2015 (Secret Wars) released May 2, 2015 by Hickman/Renaud, indexed as #0 in Guide B and story-titled 'Secret Wars #0'."
+    },
+    {
+      "id": "src-mf-sentry-void",
+      "title": "Marvel Database: Sentry/The Void Vol 1 #1",
+      "type": "issue-record",
+      "url": "https://marvel.fandom.com/wiki/Sentry/The_Void_Vol_1_1",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "Confirms canonical Marvel Database entry for the 2001 one-shot 'Sentry vs. The Void #1' (on-sale Jan 31, 2001; cover Feb 2001; Jenkins/Lee)."
+    },
+    {
+      "id": "src-mf-fear-itself-decimals",
+      "title": "Marvel Database: Fear Itself Vol 1 #7.1, #7.2, #7.3",
+      "type": "issue-record",
+      "url": "https://marvel.fandom.com/wiki/Fear_Itself_Vol_1_7.1",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "Confirms decimal epilogue issues #7.1 (Captain America), #7.2 (Thor), #7.3 (Iron Man) released Nov 2011 (cover Jan 2012)."
+    },
+    {
+      "id": "src-mf-giant-size-sw",
+      "title": "Marvel Database: Giant-Size Spider-Woman Vol 1 #1",
+      "type": "issue-record",
+      "url": "https://marvel.fandom.com/wiki/Giant-Size_Spider-Woman_Vol_1_1",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "Confirms Giant-Size Spider-Woman (2005) #1 (on-sale Jul 27, 2005; cover Sep 2005; Bendis/Mays)."
+    },
+    {
+      "id": "src-mf-wwh",
+      "title": "Marvel Database: World War Hulk Vol 1",
+      "type": "series-record",
+      "url": "https://marvel.fandom.com/wiki/World_War_Hulk_Vol_1",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "Confirms World War Hulk (2007) runs #1-5 with no #2.5 decimal issue."
+    },
+    {
+      "id": "src-mf-ares",
+      "title": "Marvel Database: Ares Vol 1",
+      "type": "series-record",
+      "url": "https://marvel.fandom.com/wiki/Ares_Vol_1",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "Confirms Ares (2006) #1-5 limited series (Oeming/Foreman)."
+    },
+    {
+      "id": "src-mf-secret-war",
+      "title": "Marvel Database: Secret War Vol 1",
+      "type": "series-record",
+      "url": "https://marvel.fandom.com/wiki/Secret_War_Vol_1",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "Confirms Secret War (2004-2005) #1-5 (Bendis/Dell'Otto)."
+    },
+    {
+      "id": "src-wiki-new-avengers",
+      "title": "Wikipedia: The New Avengers (comics)",
+      "type": "encyclopedia-article",
+      "url": "https://en.wikipedia.org/wiki/The_New_Avengers_(comics)",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "HTTP 200 verified. Corroborates Vol. 1 (2004, #1-64 + Annual #1-3 + Finale), Vol. 2 (2010, #1-34 + #16.1), and Vol. 3 (2013, #1-33 + Annual #1)."
+    },
+    {
+      "id": "src-wiki-mighty-avengers",
+      "title": "Wikipedia: Mighty Avengers",
+      "type": "encyclopedia-article",
+      "url": "https://en.wikipedia.org/wiki/Mighty_Avengers",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "HTTP 200 verified. Corroborates Mighty Avengers (2007) #1-36."
+    },
+    {
+      "id": "src-wiki-dark-avengers",
+      "title": "Wikipedia: Dark Avengers",
+      "type": "encyclopedia-article",
+      "url": "https://en.wikipedia.org/wiki/Dark_Avengers",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "HTTP 200 verified. Corroborates Dark Avengers (2009) #1-16 and Annual #1."
+    },
+    {
+      "id": "src-wiki-secret-war",
+      "title": "Wikipedia: Secret War (comics)",
+      "type": "encyclopedia-article",
+      "url": "https://en.wikipedia.org/wiki/Secret_War_(comics)",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "HTTP 200 verified. Corroborates Secret War (2004-2005) #1-5 distinct from Secret Wars (2015)."
+    },
+    {
+      "id": "src-wiki-secret-wars-2015",
+      "title": "Wikipedia: Secret Wars (2015 comic book)",
+      "type": "encyclopedia-article",
+      "url": "https://en.wikipedia.org/wiki/Secret_Wars_(2015_comic_book)",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "HTTP 200 verified. Corroborates Secret Wars (2015) #1-9 and FCBD prelude."
+    },
+    {
+      "id": "src-wiki-secret-invasion",
+      "title": "Wikipedia: Secret Invasion",
+      "type": "encyclopedia-article",
+      "url": "https://en.wikipedia.org/wiki/Secret_Invasion",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "HTTP 200 verified. Corroborates Secret Invasion (2008) #1-8, Requiem, and Dark Reign one-shots."
+    },
+    {
+      "id": "src-wiki-siege",
+      "title": "Wikipedia: Siege (comics)",
+      "type": "encyclopedia-article",
+      "url": "https://en.wikipedia.org/wiki/Siege_(comics)",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "HTTP 200 verified. Corroborates Siege (2010) #1-4 and tie-in specials."
+    },
+    {
+      "id": "src-wiki-fear-itself",
+      "title": "Wikipedia: Fear Itself (comics)",
+      "type": "encyclopedia-article",
+      "url": "https://en.wikipedia.org/wiki/Fear_Itself_(comics)",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "HTTP 200 verified. Corroborates Fear Itself (2011) #1-7, #7.1-7.3, Book of the Skull, and The Fearless #1-12."
+    },
+    {
+      "id": "src-wiki-avx",
+      "title": "Wikipedia: Avengers vs. X-Men",
+      "type": "encyclopedia-article",
+      "url": "https://en.wikipedia.org/wiki/Avengers_vs._X-Men",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "HTTP 200 verified. Corroborates Avengers vs. X-Men (2012) #0-12, AvX: VS #1-6, Consequences #1-5, and Avengers (2010) #25-30 tie-ins."
+    },
+    {
+      "id": "src-wiki-infinity",
+      "title": "Wikipedia: Infinity (comic book)",
+      "type": "encyclopedia-article",
+      "url": "https://en.wikipedia.org/wiki/Infinity_(comic_book)",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "HTTP 200 verified. Corroborates Infinity (2013) #1-6 and Avengers/New Avengers crossover structure."
+    },
+    {
+      "id": "src-wiki-sentry",
+      "title": "Wikipedia: Sentry (Robert Reynolds)",
+      "type": "encyclopedia-article",
+      "url": "https://en.wikipedia.org/wiki/Sentry_(Robert_Reynolds)",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "HTTP 200 verified. Corroborates The Sentry (2000) #1-5, the five 2001 one-shots, and The Sentry (2005) #1-8."
+    },
+    {
+      "id": "src-wiki-secret-warriors",
+      "title": "Wikipedia: Secret Warriors (comic book)",
+      "type": "encyclopedia-article",
+      "url": "https://en.wikipedia.org/wiki/Secret_Warriors_(comic_book)",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "HTTP 200 verified. Corroborates Secret Warriors (2009) #1-28, Dark Reign: New Nation #1, The List #1, and Siege #1."
+    },
+    {
+      "id": "src-wiki-wwh",
+      "title": "Wikipedia: World War Hulk",
+      "type": "encyclopedia-article",
+      "url": "https://en.wikipedia.org/wiki/World_War_Hulk",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "HTTP 200 verified. Corroborates World War Hulk (2007) #1-5."
+    },
+    {
+      "id": "src-wiki-ultimate-fallout",
+      "title": "Wikipedia: Ultimate Fallout",
+      "type": "encyclopedia-article",
+      "url": "https://en.wikipedia.org/wiki/Ultimate_Fallout",
+      "tier": 2,
+      "verifiedAt": "2026-12-22",
+      "notes": "HTTP 200 verified. Corroborates Ultimate Fallout (2011) #1-6."
+    }
+  ]
+}

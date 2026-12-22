@@ -145,7 +145,6 @@ export function Header({
               type="button"
               className="btn btn--secondary btn--compact app-header__focus-btn"
               onClick={onJumpToActiveFocus}
-              aria-label={`Jump to active focus era ${activeFocusEra.code} ${activeFocusEra.title}`}
             >
               <span className="app-header__focus-label-short">
                 Focus: {activeFocusEra.shortTitle}
@@ -153,6 +152,7 @@ export function Header({
               <span className="app-header__focus-label-long">
                 Active Focus: {activeFocusEra.shortTitle}
               </span>
+              <span className="sr-only"> (Era {activeFocusEra.code})</span>
               <span aria-hidden="true">→</span>
             </button>
           )}

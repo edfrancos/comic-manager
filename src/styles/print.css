@@ -117,20 +117,20 @@
   }
 
   /* Expand collapsed issue checklists when marked printable */
-  .checklist-panel[hidden],
-  [data-print-expand="true"][hidden] {
+  .checklist-panel[hidden]:not(.no-print):not([data-print="hide"]):not(.screen-only),
+  [data-print-expand="true"][hidden]:not(.no-print):not([data-print="hide"]):not(.screen-only) {
     display: block !important;
   }
 
   /* ------------------------------------------------------------------------
      3. Reveal Print-Only Archival Masthead, Legend & Status Markers
      ------------------------------------------------------------------------ */
-  .print-only {
+  .print-only:not(.no-print):not([data-print="hide"]) {
     display: block !important;
   }
 
-  .print-only-inline,
-  .print-marker {
+  .print-only-inline:not(.no-print):not([data-print="hide"]),
+  .print-marker:not(.no-print):not([data-print="hide"]) {
     display: inline !important;
     font-family: var(--font-mono) !important;
     font-size: 8pt !important;
@@ -171,7 +171,7 @@
   /* ------------------------------------------------------------------------
      4. Archival Masthead & Typography Scale (pt)
      ------------------------------------------------------------------------ */
-  .print-masthead {
+  .print-masthead:not(.no-print):not([data-print="hide"]) {
     display: block !important;
     margin: 0 0 10pt 0 !important;
     padding: 0 0 8pt 0 !important;
@@ -217,7 +217,8 @@
     page-break-after: avoid;
   }
 
-  .era-section {
+  /* Guard against overriding .no-print / [data-print="hide"] / .screen-only (QA-001) */
+  .era-section:not(.no-print):not([data-print="hide"]):not(.screen-only) {
     display: block !important;
     margin: 0 0 12pt 0 !important;
     padding: 0 !important;
@@ -235,12 +236,12 @@
   }
 
   /* Stack swimlanes cleanly in a single print column for Letter & A4 parity */
-  .swimlane-grid {
+  .swimlane-grid:not(.no-print):not([data-print="hide"]):not(.screen-only) {
     display: block !important;
   }
 
-  .lane-column,
-  .lane-section {
+  .lane-column:not(.no-print):not([data-print="hide"]):not(.screen-only),
+  .lane-section:not(.no-print):not([data-print="hide"]):not(.screen-only) {
     display: block !important;
     margin: 0 0 8pt 0 !important;
     padding: 0 !important;
@@ -260,8 +261,8 @@
   /* ------------------------------------------------------------------------
      5. Reading Blocks, Badges, Crossovers & Pagination Safety
      ------------------------------------------------------------------------ */
-  .block-card,
-  .reading-block {
+  .block-card:not(.no-print):not([data-print="hide"]):not(.screen-only),
+  .reading-block:not(.no-print):not([data-print="hide"]):not(.screen-only) {
     display: block !important;
     margin: 0 0 6pt 0 !important;
     padding: 6pt 8pt !important;
@@ -296,8 +297,8 @@
     color: #111111 !important;
   }
 
-  .badge,
-  .chip {
+  .badge:not(.no-print):not([data-print="hide"]):not(.screen-only),
+  .chip:not(.no-print):not([data-print="hide"]):not(.screen-only) {
     display: inline-block !important;
     min-height: 0 !important;
     padding: 0.5pt 3pt !important;
@@ -329,8 +330,8 @@
     font-size: 7.5pt !important;
   }
 
-  .convergence-banner,
-  .crossover-block {
+  .convergence-banner:not(.no-print):not([data-print="hide"]):not(.screen-only),
+  .crossover-block:not(.no-print):not([data-print="hide"]):not(.screen-only) {
     display: block !important;
     margin: 6pt 0 !important;
     padding: 5pt 8pt !important;
@@ -352,8 +353,8 @@
     column-gap: 12pt;
   }
 
-  .issue-row,
-  .crossover-step {
+  .issue-row:not(.no-print):not([data-print="hide"]):not(.screen-only),
+  .crossover-step:not(.no-print):not([data-print="hide"]):not(.screen-only) {
     display: block !important;
     font-size: 8pt !important;
     line-height: 1.35 !important;

@@ -630,7 +630,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: calc(var(--touch-target-min) - 6px);
+  min-height: var(--touch-target-min);
   padding: 0 var(--space-3);
   border-radius: 3px;
   font-size: var(--text-meta);

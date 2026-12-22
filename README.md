@@ -7,6 +7,8 @@ An interactive, mobile-first, **zero-spoiler** Marvel chronological reading guid
 
 Built with **React**, **TypeScript**, **Vite**, and **Vanilla CSS** (zero backend, zero remote database, zero authentication), engineered end-to-end through an 8-agent, 30-skill, 7-hook multi-agent architecture.
 
+**Live App (GitHub Pages):** https://edfrancos.github.io/comic-manager/
+
 ## Key Features
 
 - **3-Level Chronological Navigation**

@@ -13,7 +13,6 @@ import type {
 } from '../domain/types';
 import { BlockCard } from './BlockCard';
 import { ConvergenceBanner } from './ConvergenceBanner';
-import { ConvergenceIcon } from './ConvergenceIcon';
 import { getLaneCssKey } from './labels';
 
 export type BoardViewMode = 'swimlanes' | 'linear';
@@ -26,7 +25,6 @@ export interface SwimlaneBoardProps {
   allBlocks: readonly ReadingBlock[];
   convergences: readonly Convergence[];
   fineOrderGroups: readonly FineOrderGroup[];
-  allFineOrderGroups: readonly FineOrderGroup[];
   sortedLanes: readonly Lane[];
   linearOrder: LinearOrderResult;
   viewMode: BoardViewMode;
@@ -64,10 +62,9 @@ function getShortGroupTitle(title: string): string {
 }
 
 /**
- * Level 2 Parallel Swimlanes & Recommended Linear Order Board:
- * - Desktop (>= 1024px): 3-column aligned grid with Convergence Bridge spans.
- * - Mobile (< 1024px): lane filter tabs, mobile crossover launcher strip, and stacked blocks.
- * - Linear mode: derived from computeRecommendedLinearOrder DAG sort (era or all 12 eras).
+ * Infographic Comic Map board:
+ * - Default 'linear' (Reading Order): continuous vertical poster spine with numbered nodes.
+ * - 'swimlanes' (Parallel Map): adaptive 1/2/3 colored vertical track rails with zero empty columns.
  */
 export function SwimlaneBoard({
   era,
@@ -75,7 +72,6 @@ export function SwimlaneBoard({
   blocksInEra,
   convergences,
   fineOrderGroups,
-  allFineOrderGroups,
   sortedLanes,
   linearOrder,
   viewMode,
@@ -113,36 +109,37 @@ export function SwimlaneBoard({
     return blocksInEra.filter((block) => filteredBlockIdSet.has(block.id));
   }, [blocksInEra, filteredBlockIdSet]);
 
-  // Group blocks by primary lane preserving chronological orderIndex
-  const laneColumns = useMemo(() => {
-    return sortedLanes.map((lane) => {
-      const blocks = visibleBlocksInEra
-        .filter((b) => b.laneId === lane.id)
-        .sort((a, b) => a.orderIndex - b.orderIndex || a.id.localeCompare(b.id));
+  // Only keep lanes that actually have blocks in the current era (zero empty dashed columns!)
+  const activeLaneColumns = useMemo(() => {
+    return sortedLanes
+      .map((lane) => {
+        const blocks = visibleBlocksInEra
+          .filter((b) => b.laneId === lane.id)
+          .sort((a, b) => a.orderIndex - b.orderIndex || a.id.localeCompare(b.id));
 
-      const uniqueIssues = new Set<string>();
-      for (const b of blocks) {
-        for (const issueId of b.issueIds) {
-          uniqueIssues.add(issueId);
+        const uniqueIssues = new Set<string>();
+        for (const b of blocks) {
+          for (const issueId of b.issueIds) {
+            uniqueIssues.add(issueId);
+          }
         }
-      }
-      let readCount = 0;
-      for (const issueId of uniqueIssues) {
-        if (readIssueSet.has(issueId)) {
-          readCount += 1;
+        let readCount = 0;
+        for (const issueId of uniqueIssues) {
+          if (readIssueSet.has(issueId)) {
+            readCount += 1;
+          }
         }
-      }
 
-      return {
-        lane,
-        blocks,
-        read: readCount,
-        total: uniqueIssues.size,
-      };
-    });
+        return {
+          lane,
+          blocks,
+          read: readCount,
+          total: uniqueIssues.size,
+        };
+      })
+      .filter((col) => col.blocks.length > 0);
   }, [readIssueSet, sortedLanes, visibleBlocksInEra]);
 
-  // Recommended DAG linear order (current era or full 12-era saga)
   const linearBlocks = useMemo(() => {
     const base =
       linearScope === 'all'
@@ -152,22 +149,14 @@ export function SwimlaneBoard({
     return base.filter((b) => filteredBlockIdSet.has(b.id));
   }, [era.id, filteredBlockIdSet, linearOrder.orderedBlocks, linearScope]);
 
-  const sortedAllCrossovers = useMemo(() => {
-    return [...allFineOrderGroups].sort((a, b) => {
-      if (a.required !== b.required) return a.required ? -1 : 1;
-      return a.title.localeCompare(b.title);
-    });
-  }, [allFineOrderGroups]);
-
-  const visibleColumns = useMemo(() => {
-    if (mobileLaneFilter === 'all') return laneColumns;
-    return laneColumns.filter((col) => col.lane.id === mobileLaneFilter);
-  }, [laneColumns, mobileLaneFilter]);
+  const effectiveMobileFilter = activeLaneColumns.some((c) => c.lane.id === mobileLaneFilter)
+    ? mobileLaneFilter
+    : 'all';
 
   const eraFillClass =
     eraProgress.percent === 100
       ? 'progress__fill progress__fill--completed'
-      : 'progress__fill progress__fill--progress';
+      : 'progress__fill progress__fill--bendis';
 
   const renderCard = (block: ReadingBlock) => {
     const lane = laneById.get(block.laneId);
@@ -222,23 +211,12 @@ export function SwimlaneBoard({
     <section className="era-section no-print" aria-labelledby={eraHeadingId}>
       <header className="era-header">
         <div className="era-header__top">
-          <div>
-            <div className="era-header__eyebrow">
-              <span className="eyebrow">
-                Era {era.code} · {era.periodLabel}
-              </span>
-              {era.isActiveFocus && (
-                <span className="badge badge--state-progress">Active Focus</span>
-              )}
-              {fineOrderGroups.length > 0 && (
-                <span className="badge badge--class">
-                  <ConvergenceIcon size={12} />
-                  <span>Fine Crossover Available</span>
-                </span>
-              )}
-            </div>
+          <div className="era-header__title-wrap">
             <h2 id={eraHeadingId} tabIndex={-1} className="era-header__title era-section__header">
-              {era.title}
+              <span className="era-header__code">{era.code}</span>
+              <span aria-hidden="true"> · </span>
+              <span>{era.title}</span>
+              <span className="era-header__period"> ({era.periodLabel})</span>
             </h2>
             <p className="era-header__summary">{era.summary}</p>
           </div>
@@ -256,98 +234,81 @@ export function SwimlaneBoard({
                 <div className={eraFillClass} style={{ width: `${eraProgress.percent}%` }} />
               </div>
               <span className="progress__label">
-                {eraProgress.read} / {eraProgress.total} unique
+                {eraProgress.read} of {eraProgress.total} read
               </span>
             </div>
-            <span className="meta-text tabular-nums">
-              {eraProgress.completedBlocks} of {eraProgress.totalBlocks} blocks completed
-            </span>
           </div>
         </div>
 
         <div className="era-toolbar">
-          <div className="segmented view-toggle" role="group" aria-label="Reading board layout">
-            <button
-              type="button"
-              className="segmented__btn"
-              aria-pressed={viewMode === 'swimlanes'}
-              onClick={() => onChangeViewMode('swimlanes')}
-            >
-              Parallel Lanes
-            </button>
+          <div className="segmented view-toggle" role="group" aria-label="Reading view mode">
             <button
               type="button"
               className="segmented__btn"
               aria-pressed={viewMode === 'linear'}
               onClick={() => onChangeViewMode('linear')}
             >
-              Recommended Linear
+              Reading Order
             </button>
-          </div>
-
-          <div className="era-toolbar__crossovers">
-            {fineOrderGroups.map((group) => (
-              <button
-                key={group.id}
-                type="button"
-                className={
-                  group.required ? 'btn btn--primary btn--compact' : 'btn btn--secondary btn--compact'
-                }
-                onClick={() => onOpenFineOrder(group.id)}
-              >
-                <ConvergenceIcon size={14} />
-                <span>
-                  {fineOrderGroups.length === 1
-                    ? 'Open Crossover Order'
-                    : `${getShortGroupTitle(group.title)}${group.required ? '' : ' (Opt)'}`}
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Mobile-only quick access strip for all 8 fine crossover orders */}
-        <div className="mobile-crossovers snap-rail" role="group" aria-label="All fine crossover orders">
-          {sortedAllCrossovers.map((group) => (
             <button
-              key={group.id}
               type="button"
-              className="chip chip--interactive"
-              onClick={() => onOpenFineOrder(group.id)}
+              className="segmented__btn"
+              aria-pressed={viewMode === 'swimlanes'}
+              onClick={() => onChangeViewMode('swimlanes')}
             >
-              <ConvergenceIcon size={12} />
-              <span>{getShortGroupTitle(group.title)}</span>
-              <span className={group.required ? 'badge badge--required' : 'badge badge--optional'}>
-                {group.required ? 'Req' : 'Opt'}
-              </span>
+              Parallel Map
             </button>
-          ))}
+          </div>
+
+          {fineOrderGroups.length > 0 && (
+            <div className="era-toolbar__crossovers">
+              {fineOrderGroups.map((group) => (
+                <button
+                  key={group.id}
+                  type="button"
+                  className={
+                    group.required
+                      ? 'btn btn--secondary btn--compact'
+                      : 'btn btn--outline btn--compact'
+                  }
+                  onClick={() => onOpenFineOrder(group.id)}
+                >
+                  <span>
+                    {fineOrderGroups.length === 1
+                      ? `Issue-by-Issue (${group.steps.length})`
+                      : `${getShortGroupTitle(group.title)} (${group.steps.length})${group.required ? '' : ' Opt'}`}
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
-        {viewMode === 'swimlanes' && (
-          <div className="lane-tabs snap-rail" role="group" aria-label="Filter lanes">
+        {viewMode === 'swimlanes' && activeLaneColumns.length > 1 && (
+          <div className="lane-tabs snap-rail" role="group" aria-label="Filter tracks">
             <button
               type="button"
               className="lane-tab"
-              aria-pressed={mobileLaneFilter === 'all'}
+              aria-pressed={effectiveMobileFilter === 'all'}
               onClick={() => onChangeMobileLaneFilter('all')}
             >
-              <span>All Lanes</span>
-              <span className="lane-tab__count">({visibleBlocksInEra.length})</span>
+              <span>All</span>
+              <span className="lane-tab__count">{visibleBlocksInEra.length}</span>
             </button>
-            {laneColumns.map(({ lane, blocks }) => {
+            {activeLaneColumns.map(({ lane, blocks }) => {
               const cssKey = getLaneCssKey(lane.colorToken);
               return (
                 <button
                   key={lane.id}
                   type="button"
                   className="lane-tab"
-                  aria-pressed={mobileLaneFilter === lane.id}
+                  aria-pressed={effectiveMobileFilter === lane.id}
                   onClick={() => onChangeMobileLaneFilter(lane.id)}
                 >
                   <span className={`lane-shape lane-shape--${cssKey}`} aria-hidden="true" />
                   <span>{lane.shortTitle}</span>
-                  <span className="lane-tab__count">({blocks.length})</span>
+                  <span className="lane-tab__count">{blocks.length}</span>
                 </button>
               );
             })}
@@ -357,7 +318,7 @@ export function SwimlaneBoard({
 
       {hasZeroEraMatches || hasZeroLinearMatches ? (
         <div className="empty-state" role="status">
-          <p>No reading blocks match the current search and filters in this view.</p>
+          <p>No comic blocks match your current search or filters here.</p>
           <div className="empty-state__actions">
             <button type="button" className="btn btn--primary btn--compact" onClick={onClearFilters}>
               Clear Filters
@@ -368,13 +329,16 @@ export function SwimlaneBoard({
                 className="btn btn--secondary btn--compact"
                 onClick={onSwitchSearchToAllEras}
               >
-                Show matches across all eras ({allErasMatchingCount})
+                Show matches in all eras ({allErasMatchingCount})
               </button>
             )}
           </div>
         </div>
       ) : viewMode === 'swimlanes' ? (
-        <div className="swimlane-grid">
+        <div
+          className="track-map-grid"
+          data-cols={activeLaneColumns.length}
+        >
           {convergences.map((conv) => (
             <ConvergenceBanner
               key={conv.id}
@@ -385,109 +349,120 @@ export function SwimlaneBoard({
             />
           ))}
 
-          {laneColumns.map(({ lane, blocks, read, total }) => {
+          {activeLaneColumns.map(({ lane, blocks, read, total }) => {
             const cssKey = getLaneCssKey(lane.colorToken);
             const isHiddenOnMobile =
-              mobileLaneFilter !== 'all' && !visibleColumns.some((c) => c.lane.id === lane.id);
+              effectiveMobileFilter !== 'all' && effectiveMobileFilter !== lane.id;
 
             return (
               <section
                 key={lane.id}
-                className={isHiddenOnMobile ? 'lane-column lane-column--mobile-hidden' : 'lane-column'}
+                className={isHiddenOnMobile ? 'track-col track-col--mobile-hidden' : 'track-col'}
                 aria-labelledby={`lane-heading-${era.id}-${lane.id}`}
               >
-                <div
-                  className={`lane-column__header lane-column__header--${cssKey} lane-section__header`}
-                >
-                  <div className="lane-column__title-wrap">
+                <div className={`track-col__header track-col__header--${cssKey}`}>
+                  <div className="track-col__title-wrap">
                     <span className={`lane-shape lane-shape--${cssKey}`} aria-hidden="true" />
-                    <h3 id={`lane-heading-${era.id}-${lane.id}`} className="lane-column__title">
+                    <h3 id={`lane-heading-${era.id}-${lane.id}`} className="track-col__title">
                       {lane.title}
                     </h3>
                   </div>
-                  <span className="lane-column__count">
+                  <span className="track-col__count">
                     {read}/{total}
                   </span>
                 </div>
 
-                <div className="lane-column__stack">
-                  {blocks.length > 0 ? (
-                    blocks.map((block) => renderCard(block))
-                  ) : (
-                    <div className="lane-empty-slot">No active blocks in this era</div>
-                  )}
+                <div className={`track-col__rail track-col__rail--${cssKey}`}>
+                  {blocks.map((block) => (
+                    <div key={block.id} className="track-col__item">
+                      <span
+                        className={`track-col__dot track-col__dot--${cssKey}`}
+                        aria-hidden="true"
+                      />
+                      {renderCard(block)}
+                    </div>
+                  ))}
                 </div>
               </section>
             );
           })}
         </div>
       ) : (
-        <div className="linear-board" aria-label="Recommended linear reading order">
-          <div className="linear-board__intro">
-            <span className="eyebrow">
-              Recommended Linear Order · Derived from reading dependencies
-            </span>
-
-            <div className="linear-board__controls">
-              <div className="segmented" role="group" aria-label="Linear order scope">
-                <button
-                  type="button"
-                  className="segmented__btn"
-                  aria-pressed={linearScope === 'era'}
-                  onClick={() => onChangeLinearScope('era')}
-                >
-                  Era {era.code}
-                </button>
-                <button
-                  type="button"
-                  className="segmented__btn"
-                  aria-pressed={linearScope === 'all'}
-                  onClick={() => onChangeLinearScope('all')}
-                >
-                  All 12 Eras
-                </button>
-              </div>
-              <span className="meta-text tabular-nums">{linearBlocks.length} blocks</span>
+        <div className="reading-spine-wrap" aria-label="Recommended reading order">
+          <div className="reading-spine__toolbar">
+            <div className="segmented" role="group" aria-label="Order scope">
+              <button
+                type="button"
+                className="segmented__btn"
+                aria-pressed={linearScope === 'era'}
+                onClick={() => onChangeLinearScope('era')}
+              >
+                This Era
+              </button>
+              <button
+                type="button"
+                className="segmented__btn"
+                aria-pressed={linearScope === 'all'}
+                onClick={() => onChangeLinearScope('all')}
+              >
+                All 12 Eras
+              </button>
             </div>
+            <span className="meta-text font-mono tabular-nums">
+              {linearBlocks.length} block{linearBlocks.length === 1 ? '' : 's'}
+            </span>
           </div>
 
           {linearOrder.hasCycles && (
             <div className="alert alert--warning" role="status">
               <span>
-                Dependency cycle detected in dataset; showing resolvable blocks in deterministic
-                order.
+                Circular connection detected; showing resolvable blocks in order.
               </span>
             </div>
           )}
 
-          {linearBlocks.map((block, idx) => {
-            const neighbors = neighborsByBlockId.get(block.id);
-            const blockEra = eraById.get(block.eraId);
-            const relevantPrereqs = (neighbors?.prerequisiteBlockIds ?? [])
-              .map((id) => blockById.get(id))
-              .filter((b): b is ReadingBlock =>
-                Boolean(b && (linearScope === 'all' || b.eraId === era.id)),
-              );
+          {linearScope === 'era' &&
+            convergences.map((conv) => (
+              <ConvergenceBanner
+                key={conv.id}
+                convergence={conv}
+                laneById={laneById}
+                fineOrderGroups={fineOrderGroups}
+                onOpenFineOrder={onOpenFineOrder}
+              />
+            ))}
 
-            return (
-              <div key={block.id} className="linear-step">
-                <div className="linear-step__meta">
-                  <span className="linear-step__index">
-                    {String(idx + 1).padStart(2, '0')}
+          <ol className="reading-spine">
+            {linearBlocks.map((block, idx) => {
+              const lane = laneById.get(block.laneId);
+              const bp = blockProgressById.get(block.id);
+              const blockEra = eraById.get(block.eraId);
+              const cssKey = lane ? getLaneCssKey(lane.colorToken) : 'origins';
+              const isDone = bp?.status === 'completed';
+              const nodeClass = isDone
+                ? 'reading-spine__node reading-spine__node--done'
+                : `reading-spine__node reading-spine__node--${cssKey}`;
+
+              return (
+                <li key={block.id} className="reading-spine__item">
+                  <span className={nodeClass} aria-hidden="true">
+                    {isDone ? '✓' : String(idx + 1).padStart(2, '0')}
                   </span>
-                  {linearScope === 'all' && blockEra && (
-                    <span className="badge badge--class">
-                      Era {blockEra.code} · {blockEra.shortTitle}
-                    </span>
-                  )}
-                  {relevantPrereqs.length > 0 && (
-                    <span>After: {relevantPrereqs.map((b) => b.title).join(', ')}</span>
-                  )}
-                </div>
-                {renderCard(block)}
-              </div>
-            );
-          })}
+
+                  <div className="reading-spine__content">
+                    {linearScope === 'all' && blockEra && (
+                      <div className="reading-spine__era-label">
+                        <span className="font-mono">{blockEra.code}</span>
+                        <span>{blockEra.shortTitle}</span>
+                        <span className="meta-text">({blockEra.periodLabel})</span>
+                      </div>
+                    )}
+                    {renderCard(block)}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       )}
     </section>

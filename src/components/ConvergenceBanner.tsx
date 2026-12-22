@@ -1,6 +1,5 @@
 import type { Convergence, FineOrderGroup, Lane } from '../domain/types';
-import { ConvergenceIcon } from './ConvergenceIcon';
-import { LaneBadge } from './LaneBadge';
+import { getLaneCssKey } from './labels';
 
 export interface ConvergenceBannerProps {
   convergence: Convergence;
@@ -15,7 +14,8 @@ function getShortGroupName(title: string): string {
 }
 
 /**
- * Full-width Convergence Bridge row linking parallel lanes with neutral ⇄ iconography.
+ * Plain-English Crossover Junction Bridge connecting parallel tracks visually
+ * with matching colored lane node dots.
  */
 export function ConvergenceBanner({
   convergence,
@@ -27,36 +27,38 @@ export function ConvergenceBanner({
     .map((id) => laneById.get(id))
     .filter((lane): lane is Lane => lane !== undefined);
 
+  const laneNames = participatingLanes.map((l) => l.shortTitle);
+  const laneSentence =
+    laneNames.length === 2
+      ? `${laneNames[0]} and ${laneNames[1]} storylines intersect here.`
+      : laneNames.length > 2
+        ? `${laneNames.slice(0, -1).join(', ')}, and ${laneNames[laneNames.length - 1]} storylines intersect here.`
+        : convergence.summary;
+
   return (
     <section
-      className="convergence-banner"
+      className="crossover-junction"
       aria-labelledby={`conv-heading-${convergence.id}`}
     >
-      <div className="convergence-banner__header">
-        <div className="convergence-banner__title-row">
-          <ConvergenceIcon size={16} />
-          <h3 id={`conv-heading-${convergence.id}`} className="convergence-banner__title">
-            {convergence.title}
-          </h3>
-        </div>
-
-        {convergence.handoffLabel && (
-          <span className="badge badge--class">{convergence.handoffLabel}</span>
-        )}
+      <div className="crossover-junction__rail" aria-hidden="true">
+        {participatingLanes.map((lane) => (
+          <span
+            key={lane.id}
+            className={`crossover-junction__dot crossover-junction__dot--${getLaneCssKey(lane.colorToken)}`}
+          />
+        ))}
       </div>
 
-      <p className="convergence-banner__summary">{convergence.summary}</p>
-
-      <div className="convergence-banner__footer">
-        <div className="convergence-banner__lanes" aria-label="Participating lanes">
-          <span className="eyebrow">Connects</span>
-          {participatingLanes.map((lane) => (
-            <LaneBadge key={lane.id} lane={lane} compact />
-          ))}
+      <div className="crossover-junction__content">
+        <div className="crossover-junction__copy">
+          <h3 id={`conv-heading-${convergence.id}`} className="crossover-junction__title">
+            Crossover Point: {convergence.title}
+          </h3>
+          <p className="crossover-junction__summary">{laneSentence}</p>
         </div>
 
         {fineOrderGroups.length > 0 && (
-          <div className="convergence-banner__actions no-print">
+          <div className="crossover-junction__actions no-print">
             {fineOrderGroups.map((group) => (
               <button
                 key={group.id}
@@ -66,8 +68,8 @@ export function ConvergenceBanner({
               >
                 <span>
                   {fineOrderGroups.length === 1
-                    ? 'Open Crossover Order'
-                    : `${getShortGroupName(group.title)}${group.required ? '' : ' (Optional)'}`}
+                    ? 'Issue-by-Issue Order'
+                    : `${getShortGroupName(group.title)}${group.required ? '' : ' (Opt)'}`}
                 </span>
                 <span aria-hidden="true">→</span>
               </button>

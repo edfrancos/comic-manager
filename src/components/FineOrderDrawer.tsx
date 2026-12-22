@@ -1,32 +1,37 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { FineOrderGroup, Issue, Lane, ReadingBlock } from '../domain/types';
 import { LaneBadge } from './LaneBadge';
-import { getFineOrderRoleLabel, isStepRequired } from './labels';
+import { getFineOrderRoleLabel, getLaneCssKey, isStepRequired } from './labels';
 
-type DrawerStepFilter = 'all' | 'required' | 'core-event';
+type DrawerStepFilter = 'all' | 'unread' | 'required';
 
 export interface FineOrderDrawerProps {
   group: FineOrderGroup | null;
+  allGroups: readonly FineOrderGroup[];
   issueById: ReadonlyMap<string, Issue>;
   laneById: ReadonlyMap<string, Lane>;
   homeBlockByIssueId: ReadonlyMap<string, ReadingBlock>;
   readIssueSet: ReadonlySet<string>;
+  onSelectGroup: (groupId: string) => void;
   onToggleIssue: (issueId: string) => void;
   onMarkIssuesRead: (issueIds: readonly string[], label: string) => void;
   onClose: () => void;
 }
 
 /**
- * Level 3 Fine Issue-by-Issue Crossover Drawer:
- * - Supports all 8 fineOrderGroups (4 required + 4 optional clearly badged).
- * - Accessible modal dialog with focus trap, Escape dismissal, and opener focus restoration.
+ * Level 3 Issue-by-Issue Crossover Drawer:
+ * - Vertical colored timeline track rail with circular step nodes.
+ * - Highlights the first unread step with a "Next" pill and scrolls it into view on open.
+ * - Includes a "Switch Crossover" dropdown across all 8 crossover sequences.
  */
 export function FineOrderDrawer({
   group,
+  allGroups,
   issueById,
   laneById,
   homeBlockByIssueId,
   readIssueSet,
+  onSelectGroup,
   onToggleIssue,
   onMarkIssuesRead,
   onClose,
@@ -40,9 +45,12 @@ export function FineOrderDrawer({
   const setStepFilter = (value: DrawerStepFilter) => {
     setFilterState({ groupId: group?.id ?? null, value });
   };
+
   const titleId = useId();
+  const switchSelectId = useId();
   const drawerRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const nextStepRef = useRef<HTMLLIElement | null>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -53,7 +61,8 @@ export function FineOrderDrawer({
 
     const focusTimer = window.setTimeout(() => {
       closeBtnRef.current?.focus();
-    }, 0);
+      nextStepRef.current?.scrollIntoView({ behavior: 'auto', block: 'center' });
+    }, 30);
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -121,18 +130,26 @@ export function FineOrderDrawer({
       });
   }, [group, homeBlockByIssueId, issueById, laneById, readIssueSet]);
 
+  const sortedAllGroups = useMemo(() => {
+    return [...allGroups].sort((a, b) => {
+      if (a.required !== b.required) return a.required ? -1 : 1;
+      return a.title.localeCompare(b.title);
+    });
+  }, [allGroups]);
+
   if (!group) return null;
 
   const totalSteps = enrichedSteps.length;
   const readTotal = enrichedSteps.filter((s) => s.isRead).length;
+  const unreadCount = totalSteps - readTotal;
   const requiredSteps = enrichedSteps.filter((s) => s.required);
   const readRequired = requiredSteps.filter((s) => s.isRead).length;
-  const coreEventSteps = enrichedSteps.filter((s) => s.step.role === 'core-event');
   const percent = totalSteps === 0 ? 0 : Math.round((readTotal / totalSteps) * 100);
+  const firstUnreadStepNumber = enrichedSteps.find((s) => !s.isRead)?.step.stepNumber ?? null;
 
   const visibleSteps = enrichedSteps.filter((item) => {
+    if (stepFilter === 'unread') return !item.isRead;
     if (stepFilter === 'required') return item.required;
-    if (stepFilter === 'core-event') return item.step.role === 'core-event';
     return true;
   });
 
@@ -143,14 +160,14 @@ export function FineOrderDrawer({
   const fillClass =
     percent === 100
       ? 'progress__fill progress__fill--completed'
-      : 'progress__fill progress__fill--progress';
+      : 'progress__fill progress__fill--bendis';
 
   return (
     <div className="no-print">
       <button
         type="button"
         className="drawer-backdrop"
-        aria-label="Close fine crossover order drawer"
+        aria-label="Close issue-by-issue order drawer"
         tabIndex={-1}
         onClick={onClose}
       />
@@ -164,9 +181,9 @@ export function FineOrderDrawer({
       >
         <div className="drawer__header">
           <div className="drawer__title-row">
-            <div>
+            <div className="drawer__title-block">
               <div className="drawer__eyebrow-row">
-                <span className="eyebrow">Fine Crossover Order</span>
+                <span className="eyebrow">Issue-by-Issue Order</span>
                 <span className={group.required ? 'badge badge--required' : 'badge badge--optional'}>
                   {group.required ? 'Required' : 'Optional'}
                 </span>
@@ -187,12 +204,29 @@ export function FineOrderDrawer({
             </button>
           </div>
 
-          <p className="drawer__summary">{group.summary}</p>
+          <div className="drawer__switch">
+            <label htmlFor={switchSelectId} className="sr-only">
+              Switch Crossover
+            </label>
+            <select
+              id={switchSelectId}
+              className="select"
+              value={group.id}
+              onChange={(event) => onSelectGroup(event.target.value)}
+            >
+              {sortedAllGroups.map((g) => (
+                <option key={g.id} value={g.id}>
+                  {g.required ? '[Required] ' : '[Optional] '}
+                  {g.title}
+                </option>
+              ))}
+            </select>
+          </div>
 
           <div className="drawer__progress-meta">
             <span>
-              {readRequired} / {requiredSteps.length} required · {readTotal} / {totalSteps} total
-              read
+              {readTotal} / {totalSteps} total read
+              {requiredSteps.length > 0 && ` · ${readRequired}/${requiredSteps.length} required`}
             </span>
             <span>{percent}%</span>
           </div>
@@ -208,7 +242,7 @@ export function FineOrderDrawer({
             <div className={fillClass} style={{ width: `${percent}%` }} />
           </div>
 
-          <div className="segmented" role="group" aria-label="Filter crossover steps">
+          <div className="segmented" role="group" aria-label="Filter steps">
             <button
               type="button"
               className="segmented__btn"
@@ -216,6 +250,14 @@ export function FineOrderDrawer({
               onClick={() => setStepFilter('all')}
             >
               All ({totalSteps})
+            </button>
+            <button
+              type="button"
+              className="segmented__btn"
+              aria-pressed={stepFilter === 'unread'}
+              onClick={() => setStepFilter('unread')}
+            >
+              Unread ({unreadCount})
             </button>
             {requiredSteps.length > 0 && requiredSteps.length < totalSteps && (
               <button
@@ -227,78 +269,87 @@ export function FineOrderDrawer({
                 Required ({requiredSteps.length})
               </button>
             )}
-            {coreEventSteps.length > 0 && coreEventSteps.length < totalSteps && (
-              <button
-                type="button"
-                className="segmented__btn"
-                aria-pressed={stepFilter === 'core-event'}
-                onClick={() => setStepFilter('core-event')}
-              >
-                Main Event ({coreEventSteps.length})
-              </button>
-            )}
           </div>
         </div>
 
         <div className="drawer__body">
-          <ol aria-label={`Reading steps for ${group.title}`}>
-            {visibleSteps.map(({ step, issue, lane, extraLanes, required, isRead }) => {
-              const checkboxId = `fine-step-${group.id}-${step.stepNumber}`;
-              const displayLabel = issue?.displayLabel ?? step.issueId;
-              const roleLabel = getFineOrderRoleLabel(step.role);
+          {visibleSteps.length === 0 ? (
+            <div className="drawer__empty">
+              <p className="meta-text">Every step in this filter is already read.</p>
+            </div>
+          ) : (
+            <ol className="drawer-spine" aria-label={`Reading steps for ${group.title}`}>
+              {visibleSteps.map(({ step, issue, lane, extraLanes, required, isRead }) => {
+                const checkboxId = `fine-step-${group.id}-${step.stepNumber}`;
+                const displayLabel = issue?.displayLabel ?? step.issueId;
+                const roleLabel = getFineOrderRoleLabel(step.role);
+                const isNext = step.stepNumber === firstUnreadStepNumber;
+                const laneCssKey = lane ? getLaneCssKey(lane.colorToken) : 'origins';
 
-              return (
-                <li
-                  key={`${step.stepNumber}-${step.issueId}`}
-                  className={isRead ? 'crossover-step crossover-step--read' : 'crossover-step'}
-                >
-                  <span className="crossover-step__num">
-                    {String(step.stepNumber).padStart(2, '0')}
-                  </span>
-
-                  <label className="check-control" htmlFor={checkboxId}>
-                    <input
-                      id={checkboxId}
-                      type="checkbox"
-                      className="check-control__input"
-                      checked={isRead}
-                      onChange={() => onToggleIssue(step.issueId)}
+                return (
+                  <li
+                    key={`${step.stepNumber}-${step.issueId}`}
+                    ref={isNext ? nextStepRef : undefined}
+                    className={[
+                      'drawer-step',
+                      isRead ? 'drawer-step--read' : '',
+                      isNext ? 'drawer-step--next' : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
+                  >
+                    <span
+                      className={
+                        isRead
+                          ? 'drawer-step__dot drawer-step__dot--done'
+                          : `drawer-step__dot drawer-step__dot--${laneCssKey}`
+                      }
+                      aria-hidden="true"
                     />
-                    <span className="check-control__box" aria-hidden="true">
-                      {isRead ? '✓' : ''}
-                    </span>
-                  </label>
 
-                  <div className="crossover-step__content">
-                    <div className="crossover-step__top">
-                      <label className="crossover-step__label" htmlFor={checkboxId}>
-                        {displayLabel}
-                      </label>
-                      <span className={required ? 'badge badge--required' : 'badge badge--optional'}>
-                        {required ? 'Required' : 'Optional'}
+                    <label className="check-control" htmlFor={checkboxId}>
+                      <input
+                        id={checkboxId}
+                        type="checkbox"
+                        className="check-control__input"
+                        checked={isRead}
+                        onChange={() => onToggleIssue(step.issueId)}
+                      />
+                      <span className="check-control__box" aria-hidden="true">
+                        {isRead ? '✓' : ''}
                       </span>
-                    </div>
+                    </label>
 
-                    <div className="crossover-step__meta">
-                      <span className="badge badge--class">{roleLabel}</span>
-                      {lane && <LaneBadge lane={lane} compact />}
-                      {extraLanes.map((extra) => (
-                        <LaneBadge key={extra.id} lane={extra} compact prefix="Also" />
-                      ))}
-                    </div>
+                    <div className="drawer-step__content">
+                      <div className="drawer-step__top">
+                        <label className="drawer-step__label" htmlFor={checkboxId}>
+                          <span className="drawer-step__num">
+                            {String(step.stepNumber).padStart(2, '0')}
+                          </span>
+                          <span>{displayLabel}</span>
+                        </label>
+                        {isNext && <span className="badge drawer-step__next-pill">Next</span>}
+                      </div>
 
-                    {step.note && <p className="meta-text">{step.note}</p>}
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
+                      <div className="drawer-step__meta">
+                        {lane && <LaneBadge lane={lane} compact />}
+                        <span className="badge badge--class">{roleLabel}</span>
+                        {!required && <span className="badge badge--optional">Optional</span>}
+                        {extraLanes.map((extra) => (
+                          <LaneBadge key={extra.id} lane={extra} compact prefix="Also" />
+                        ))}
+                      </div>
+
+                      {step.note && <p className="meta-text">{step.note}</p>}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
         </div>
 
         <div className="drawer__footer">
-          <p className="drawer__footer-hint">
-            Synced live with Level 2 reading blocks and deduplicated global totals.
-          </p>
           <div className="drawer__footer-actions">
             <button
               type="button"
@@ -312,7 +363,7 @@ export function FineOrderDrawer({
               }
             >
               {targetBulkIds.length === 0
-                ? 'All Required Read'
+                ? 'All Read ✓'
                 : requiredSteps.length > 0
                   ? 'Mark Required Read'
                   : 'Mark All Read'}
@@ -322,7 +373,7 @@ export function FineOrderDrawer({
               className="btn btn--secondary btn--compact"
               onClick={onClose}
             >
-              Done / Close
+              Done
             </button>
           </div>
         </div>

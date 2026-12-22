@@ -8,7 +8,6 @@ import type {
   Lane,
   LaneProgress,
 } from '../domain/types';
-import { ConvergenceIcon } from './ConvergenceIcon';
 import { LaneBadge } from './LaneBadge';
 import { getClassificationLabel, getLaneCssKey } from './labels';
 
@@ -39,8 +38,7 @@ const CLASSIFICATION_ORDER: readonly IssueClassification[] = [
 ];
 
 /**
- * Accessible Progress Analytics modal displaying strictly deduplicated global,
- * lane, priority, classification, and 12-era progress bars.
+ * Plain-English reading progress Stats modal with clickable 12-era roadmap chart.
  */
 export function AnalyticsPanel({
   isOpen,
@@ -112,7 +110,7 @@ export function AnalyticsPanel({
       <button
         type="button"
         className="modal-backdrop"
-        aria-label="Close reading analytics"
+        aria-label="Close stats"
         tabIndex={-1}
         onClick={onClose}
       />
@@ -126,16 +124,16 @@ export function AnalyticsPanel({
       >
         <div className="modal__header">
           <div>
-            <span className="eyebrow">Reading Analytics</span>
+            <span className="eyebrow">Reading Progress</span>
             <h2 id={titleId} className="modal__title">
-              Progress Overview
+              Stats
             </h2>
           </div>
           <button
             ref={closeBtnRef}
             type="button"
             className="btn btn--ghost btn--icon"
-            aria-label="Close progress analytics"
+            aria-label="Close dialog"
             onClick={onClose}
           >
             <span aria-hidden="true">✕</span>
@@ -143,17 +141,17 @@ export function AnalyticsPanel({
         </div>
 
         <div className="modal__body">
-          <section className="analytics-section" aria-label="Global summary">
+          <section className="analytics-section" aria-label="Overall progress">
             <div className="analytics-global-row">
               <div>
-                <span className="eyebrow">Deduplicated Global Total</span>
+                <span className="eyebrow">Total Issues Read</span>
                 <div className="analytics-kpi font-mono tabular-nums">
                   {globalProgress.read} / {globalProgress.total}
                   <span className="analytics-kpi__pct"> ({globalProgress.percent}%)</span>
                 </div>
               </div>
               <div className="analytics-counts font-mono tabular-nums">
-                <span>{globalProgress.completedBlocks} completed blocks</span>
+                <span>{globalProgress.completedBlocks} completed</span>
                 <span>{globalProgress.inProgressBlocks} in progress</span>
                 <span>{globalProgress.skippedBlocks} skipped</span>
               </div>
@@ -161,7 +159,7 @@ export function AnalyticsPanel({
             <div
               className="progress__track"
               role="progressbar"
-              aria-label="Overall saga reading completion"
+              aria-label="Overall reading completion"
               aria-valuenow={globalProgress.percent}
               aria-valuemin={0}
               aria-valuemax={100}
@@ -170,25 +168,24 @@ export function AnalyticsPanel({
                 className={
                   globalProgress.percent === 100
                     ? 'progress__fill progress__fill--completed'
-                    : 'progress__fill progress__fill--progress'
+                    : 'progress__fill progress__fill--bendis'
                 }
                 style={{ width: `${globalProgress.percent}%` }}
               />
             </div>
             <p className="meta-text">
-              Cross-lane shared canonical issues count once in the global total and once within
-              each lane breakdown.
+              Shared issues count once in your total, even when they appear on more than one track.
             </p>
             {globalProgress.preservedUnknownCount > 0 && (
               <p className="meta-text">
-                {globalProgress.preservedUnknownCount} unrecognized legacy ID
-                {globalProgress.preservedUnknownCount === 1 ? '' : 's'} preserved for compatibility.
+                {globalProgress.preservedUnknownCount} saved entry
+                {globalProgress.preservedUnknownCount === 1 ? '' : 'ies'} kept for compatibility.
               </p>
             )}
           </section>
 
-          <section className="analytics-section" aria-label="Progress by lane">
-            <h3 className="eyebrow">By Reading Lane</h3>
+          <section className="analytics-section" aria-label="Progress by track">
+            <h3 className="eyebrow">By Storyline Track</h3>
             <div className="analytics-list">
               {sortedLanes.map((lane) => {
                 const lp = laneProgressById.get(lane.id);
@@ -199,8 +196,7 @@ export function AnalyticsPanel({
                     <div className="analytics-row__header">
                       <LaneBadge lane={lane} />
                       <span className="font-mono tabular-nums meta-text">
-                        {lp.read} / {lp.total} ({lp.percent}%) · {lp.completedBlocks}/
-                        {lp.totalBlocks} blocks
+                        {lp.read} / {lp.total} ({lp.percent}%)
                       </span>
                     </div>
                     <div
@@ -224,7 +220,7 @@ export function AnalyticsPanel({
 
           <div className="analytics-two-col">
             <section className="analytics-section" aria-label="Progress by priority">
-              <h3 className="eyebrow">By Priority Tier</h3>
+              <h3 className="eyebrow">By Priority</h3>
               <div className="analytics-list">
                 {PRIORITY_ORDER.map(({ key, label }) => {
                   const pp = globalProgress.byPriority[key];
@@ -233,7 +229,7 @@ export function AnalyticsPanel({
                       <div className="analytics-row__header">
                         <span className="analytics-row__label">{label}</span>
                         <span className="font-mono tabular-nums meta-text">
-                          {pp.read} / {pp.total} ({pp.percent}%)
+                          {pp.read} / {pp.total}
                         </span>
                       </div>
                       <div className="progress__track progress__track--thin" aria-hidden="true">
@@ -252,8 +248,8 @@ export function AnalyticsPanel({
               </div>
             </section>
 
-            <section className="analytics-section" aria-label="Progress by editorial classification">
-              <h3 className="eyebrow">By Classification</h3>
+            <section className="analytics-section" aria-label="Progress by type">
+              <h3 className="eyebrow">By Type</h3>
               <div className="analytics-list">
                 {CLASSIFICATION_ORDER.map((cls) => {
                   const cp = globalProgress.byClassification[cls];
@@ -262,7 +258,7 @@ export function AnalyticsPanel({
                       <div className="analytics-row__header">
                         <span className="analytics-row__label">{getClassificationLabel(cls)}</span>
                         <span className="font-mono tabular-nums meta-text">
-                          {cp.read} / {cp.total} ({cp.percent}%)
+                          {cp.read} / {cp.total}
                         </span>
                       </div>
                       <div className="progress__track progress__track--thin" aria-hidden="true">
@@ -283,7 +279,7 @@ export function AnalyticsPanel({
           </div>
 
           <section className="analytics-section" aria-label="Progress by era">
-            <h3 className="eyebrow">All {allEras.length} Eras (Click to Jump)</h3>
+            <h3 className="eyebrow">All {allEras.length} Eras</h3>
             <ul className="analytics-era-chart">
               {allEras.map((era) => {
                 const ep = eraProgressById.get(era.id);
@@ -309,7 +305,6 @@ export function AnalyticsPanel({
                       <span className="analytics-era-btn__title">
                         <span className="font-mono meta-text">{era.code}</span>
                         <span>{era.shortTitle}</span>
-                        {era.convergenceIds.length > 0 && <ConvergenceIcon size={12} />}
                       </span>
                       <span className="analytics-era-btn__bar-wrap" aria-hidden="true">
                         <span className="progress__track progress__track--thin">
@@ -317,14 +312,14 @@ export function AnalyticsPanel({
                             className={
                               pct === 100
                                 ? 'progress__fill progress__fill--completed'
-                                : 'progress__fill progress__fill--progress'
+                                : 'progress__fill progress__fill--bendis'
                             }
                             style={{ width: `${pct}%` }}
                           />
                         </span>
                       </span>
                       <span className="font-mono tabular-nums meta-text analytics-era-btn__nums">
-                        {read}/{total} ({pct}%)
+                        {read}/{total}
                       </span>
                     </button>
                   </li>
@@ -336,7 +331,7 @@ export function AnalyticsPanel({
 
         <div className="modal__footer">
           <button type="button" className="btn btn--secondary btn--compact" onClick={onClose}>
-            Close
+            Done
           </button>
         </div>
       </div>

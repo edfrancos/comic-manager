@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Comic Manager — Design Tokens (Editorial Dark Archive)
+   Comic Manager — Design Tokens (Infographic Comic Map / Obsidian Poster)
    Vanilla CSS Custom Properties Only (ADR-002; no TailwindCSS).
    Offline-safe system font fallbacks. Optional Google Fonts <link> for
    index.html (Barlow Condensed 600/700, Inter 400-700, JetBrains Mono 400/500):
@@ -20,90 +20,101 @@
   color-scheme: dark;
 
   /* ------------------------------------------------------------------------
-     1. Surfaces, Canvas & Borders (Warm Charcoal-Ink Archive)
+     1. Obsidian Poster Surfaces, Canvas & Borders
      ------------------------------------------------------------------------ */
-  --surface-canvas: #111214;
-  --surface-recessed: #16181c;
-  --surface-1: #181a1e;
-  --surface-2: #202329;
-  --surface-3: #262a32;
-  --surface-scrim: rgba(9, 10, 12, 0.76);
+  --surface-canvas: #0d1117;
+  --surface-recessed: #10151c;
+  --surface-1: #12171f;
+  --surface-2: #161d27;
+  --surface-3: #1e2735;
+  --surface-scrim: rgba(7, 10, 14, 0.78);
 
-  --border-hairline: #2e333e;
-  --border-subtle: #252932;
-  --border-control: #6b7385; /* WCAG 1.4.11 >= 3.0:1 across all 4 surfaces */
-  --focus-ring: #f2f0eb;
+  --border-hairline: rgba(220, 232, 248, 0.09);
+  --border-hairline-solid: #232c3b;
+  --border-subtle: rgba(220, 232, 248, 0.06);
+  --border-strong: #3a4659;
+  --border-control: #69778c; /* WCAG 1.4.11 >= 3.0:1 across canvas through #212B3A */
+  --focus-ring: #7ec4f8;     /* 7.97:1 - 10.04:1 across obsidian surfaces */
 
   /* ------------------------------------------------------------------------
-     2. Typography Inks (All WCAG 2.1 AA >= 4.5:1 across all 4 dark surfaces)
+     2. Typography Inks (WCAG 2.1 AA >= 4.5:1 on canvas through #1E2735)
      ------------------------------------------------------------------------ */
-  --ink-primary: #f2f0eb;   /* 12.63:1 - 16.46:1 */
-  --ink-secondary: #a6aab4; /*  6.19:1 -  8.06:1 */
-  --ink-tertiary: #8e94a0;  /*  4.72:1 -  6.15:1 */
-  --ink-inverse: #111214;
+  --ink-primary: #f4f6f8;   /* 13.88:1 - 17.47:1 */
+  --ink-secondary: #a4b0c2; /*  6.85:1 -  8.62:1 */
+  --ink-tertiary: #8b98ab;  /*  5.14:1 -  6.47:1 (use #A4B0C2+ on #2A3648 hover) */
+  --ink-inverse: #0d1117;
 
   /* ------------------------------------------------------------------------
-     3. Semantic Lane Encoding (Always paired with shape + text label)
+     3. Poster Track Colors (Solid vertical rail + circular node + soft badge)
         - Bendis / Avengers:     solid square  (■)
         - Hickman / Secret Wars: diamond 45deg (◆)
-        - Origins & Supporting:  circle        (●)
-     Note: Base crimson/cerulean are for non-text marks/stripes (>= 3.0:1);
-           always use -text tokens for small text labels (>= 4.5:1 AA).
+        - Origins & Extras:      circle        (●)
+     Base marks handle rails/nodes/bars (>= 3.0:1); use -text tokens for copy.
      ------------------------------------------------------------------------ */
-  --lane-bendis: #d94b43;
-  --lane-bendis-text: #f08c86;       /* 5.19:1+ on tinted badges, 6.03:1+ on surfaces */
-  --lane-bendis-bg: rgba(217, 75, 67, 0.14);
-  --lane-bendis-border: rgba(217, 75, 67, 0.36);
+  --lane-bendis: #e0463e;
+  --lane-bendis-text: #ff938d;       /* 6.24:1+ on tinted badges, 7.02:1+ on surfaces */
+  --lane-bendis-bg: rgba(224, 70, 62, 0.14);
+  --lane-bendis-border: rgba(224, 70, 62, 0.34);
 
-  --lane-hickman: #d4a13e;
-  --lane-hickman-text: #e3ba66;      /* 5.89:1+ on tinted badges, 7.87:1+ on surfaces */
-  --lane-hickman-bg: rgba(212, 161, 62, 0.14);
-  --lane-hickman-border: rgba(212, 161, 62, 0.36);
+  --lane-hickman: #e0a82e;
+  --lane-hickman-text: #f5cb69;      /* 7.53:1+ on tinted badges, 9.76:1+ on surfaces */
+  --lane-hickman-bg: rgba(224, 168, 46, 0.14);
+  --lane-hickman-border: rgba(224, 168, 46, 0.34);
 
-  --lane-origins: #4b92c4;
-  --lane-origins-text: #72b0dc;      /* 4.90:1+ on tinted badges, 6.14:1+ on surfaces */
-  --lane-origins-bg: rgba(75, 146, 196, 0.14);
-  --lane-origins-border: rgba(75, 146, 196, 0.36);
+  --lane-origins: #3b9ae1;
+  --lane-origins-text: #7ec4f8;      /* 6.47:1+ on tinted badges, 7.97:1+ on surfaces */
+  --lane-origins-bg: rgba(59, 154, 225, 0.14);
+  --lane-origins-border: rgba(59, 154, 225, 0.34);
 
   /* ------------------------------------------------------------------------
      4. Reading State Tokens (Always paired with icon + text label)
-        Orthogonal to lane hues: muted slate -> bone-chalk -> muted sage.
+        Orthogonal to track hues: slate -> slate-chalk -> completed emerald.
      ------------------------------------------------------------------------ */
-  --state-unread: #8e94a0;
-  --state-unread-text: #a6aab4;
+  --state-unread: #8b98ab;
+  --state-unread-text: #a4b0c2;
   --state-unread-bg: transparent;
 
-  --state-progress: #dfdad0;
-  --state-progress-text: #dfdad0;    /* 8.31:1 on tinted badge */
-  --state-progress-bg: rgba(223, 218, 208, 0.12);
-  --state-progress-border: rgba(223, 218, 208, 0.32);
+  --state-progress: #d9e2ec;
+  --state-progress-text: #d9e2ec;    /* 7.87:1+ on tinted badges, 11.48:1+ on surfaces */
+  --state-progress-bg: rgba(217, 226, 236, 0.14);
+  --state-progress-border: rgba(217, 226, 236, 0.34);
 
-  --state-completed: #4ea87c;
-  --state-completed-text: #6bc096;   /* 5.15:1+ on tinted badges, 6.58:1+ on surfaces */
-  --state-completed-bg: rgba(78, 168, 124, 0.14);
-  --state-completed-border: rgba(78, 168, 124, 0.36);
+  --state-completed: #34b37b;
+  --state-completed-text: #66daa5;   /* 6.89:1+ on tinted badges, 8.69:1+ on surfaces */
+  --state-completed-bg: rgba(52, 179, 123, 0.14);
+  --state-completed-border: rgba(52, 179, 123, 0.34);
 
-  --state-skipped: #8e94a0;
-  --state-skipped-text: #b2b7c2;     /* 6.31:1 on tinted badge */
-  --state-skipped-bg: rgba(142, 148, 160, 0.14);
-  --state-skipped-border: rgba(142, 148, 160, 0.32);
+  --state-skipped: #8b98ab;
+  --state-skipped-text: #a8b3c4;     /* 5.67:1+ on tinted badges, 7.09:1+ on surfaces */
+  --state-skipped-bg: rgba(139, 152, 171, 0.14);
+  --state-skipped-border: rgba(139, 152, 171, 0.32);
 
   /* ------------------------------------------------------------------------
-     5. Actions & Feedback Tokens
+     5. Actions & Feedback Tokens (Editorial Crimson CTA, Never Glaring White)
      ------------------------------------------------------------------------ */
-  --action-primary-bg: #f2f0eb;
-  --action-primary-hover: #dedad0;
-  --action-primary-ink: #111214;
+  --action-primary-bg: #c9342d;      /* 5.23:1 with #FFFFFF */
+  --action-primary-hover: #d13831;   /* 4.86:1 with #FFFFFF */
+  --action-primary-active: #b32b25;  /* 6.38:1 with #FFFFFF */
+  --action-primary-ink: #ffffff;
 
-  --danger-solid-bg: #b93a33;        /* 4.96:1 with #f2f0eb */
-  --danger-solid-hover: #a2312b;
-  --danger-text: #f08c86;
-  --danger-bg: rgba(217, 75, 67, 0.12);
-  --danger-border: rgba(217, 75, 67, 0.38);
+  --action-secondary-bg: #212b3a;    /* 13.17:1 with #F4F6F8 */
+  --action-secondary-hover: #2a3648; /* 11.27:1 with #F4F6F8 */
+  --action-secondary-ink: #f4f6f8;
 
-  --warning-text: #e3ba66;
-  --warning-bg: rgba(212, 161, 62, 0.12);
-  --warning-border: rgba(212, 161, 62, 0.38);
+  --action-completed-bg: rgba(52, 179, 123, 0.14);
+  --action-completed-hover: rgba(52, 179, 123, 0.22);
+  --action-completed-border: rgba(52, 179, 123, 0.34);
+  --action-completed-ink: #66daa5;   /* 6.74:1+ on hover tint */
+
+  --danger-solid-bg: #b93a33;        /* 5.65:1 with #FFFFFF */
+  --danger-solid-hover: #a12f29;     /* 7.11:1 with #FFFFFF */
+  --danger-text: #ff938d;
+  --danger-bg: rgba(224, 70, 62, 0.14);
+  --danger-border: rgba(224, 70, 62, 0.36);
+
+  --warning-text: #f5cb69;
+  --warning-bg: rgba(224, 168, 46, 0.14);
+  --warning-border: rgba(224, 168, 46, 0.36);
 
   /* ------------------------------------------------------------------------
      6. Print Reference Tokens (Applied cleanly inside @media print)
@@ -162,7 +173,7 @@
   --space-16: 4rem;    /* 64px */
 
   /* ------------------------------------------------------------------------
-     9. Layout Dimensions & Accessibility Targets
+     9. Layout Dimensions, Poster Timeline Tokens & Accessibility Targets
      ------------------------------------------------------------------------ */
   --touch-target-min: 44px;
   --container-max: 1440px;
@@ -176,17 +187,23 @@
   --drawer-width: 500px;
   --modal-max-width: 560px;
 
+  --track-width: 3px;
+  --node-size: 28px;
+  --node-size-sm: 14px;
+
   /* ------------------------------------------------------------------------
-     10. Radii & Elevation (Restrained Editorial — Zero Glow)
+     10. Radii & Elevation (Smooth Poster Cards, Subtle Depth — Zero Glow)
      ------------------------------------------------------------------------ */
   --radius-xs: 2px;
   --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
   --radius-full: 9999px;
 
   --shadow-none: none;
-  --shadow-overlay: 0 16px 40px rgba(0, 0, 0, 0.56);
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-overlay: 0 18px 44px rgba(0, 0, 0, 0.58);
 
   /* ------------------------------------------------------------------------
      11. Transitions & Motion

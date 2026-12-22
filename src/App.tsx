@@ -20,6 +20,7 @@ import {
   type BoardViewMode,
   type LinearOrderScope,
 } from './components/SwimlaneBoard';
+import { UpNextBanner } from './components/UpNextBanner';
 import { ProgressProvider, useProgress } from './state/ProgressContext';
 
 const DATASET = rawDataset as unknown as ChronologyDataset;
@@ -46,10 +47,6 @@ function isFilterActive(criteria: FilterCriteria): boolean {
   );
 }
 
-/**
- * Full 12-era interactive reading guide shell.
- * Pass optional enabledEraIds only if embedding a scoped slice in tests.
- */
 export interface AppShellProps {
   enabledEraIds?: readonly string[] | null;
 }
@@ -59,6 +56,7 @@ export function AppShell({ enabledEraIds = null }: AppShellProps) {
     dataset,
     progress,
     readIssueSet,
+    skippedBlockSet,
     globalProgress,
     eraProgressById,
     laneProgressById,
@@ -90,10 +88,10 @@ export function AppShell({ enabledEraIds = null }: AppShellProps) {
     dismissStorageWarnings,
   } = useProgress();
 
-  const [viewMode, setViewMode] = useState<BoardViewMode>('swimlanes');
+  // Default to plain-English vertical Reading Order with 1-tap switch to Parallel Map.
+  const [viewMode, setViewMode] = useState<BoardViewMode>('linear');
   const [linearScope, setLinearScope] = useState<LinearOrderScope>('era');
   const [mobileLaneFilter, setMobileLaneFilter] = useState<string>('all');
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchScope, setSearchScope] = useState<SearchScope>('all');
@@ -132,7 +130,6 @@ export function AppShell({ enabledEraIds = null }: AppShellProps) {
 
   const hasActiveFilters = isFilterActive(filters);
 
-  // Filter results computed via src/domain/filter.ts across all 12 eras and active era
   const allErasFilterResult = useMemo(
     () =>
       applyFilters(dataset, progress, {
@@ -260,22 +257,17 @@ export function AppShell({ enabledEraIds = null }: AppShellProps) {
     [setActiveEra],
   );
 
-  const handleJumpToActiveFocus = useCallback(() => {
+  const handleResumeFocusEra = useCallback(() => {
     if (!activeFocusEra) return;
     setFilters(EMPTY_FILTERS);
     setActiveEra(activeFocusEra.id);
     setMobileLaneFilter('all');
-    window.requestAnimationFrame(() => {
-      const heading = document.getElementById(`era-heading-${activeFocusEra.id}`);
-      heading?.scrollIntoView({ behavior: 'auto', block: 'start' });
-      heading?.focus({ preventScroll: true });
-    });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, [activeFocusEra, setActiveEra]);
 
   const handleJumpToBlock = useCallback(
     (blockId: string, eraId: string) => {
       if (!scopedEraIdSet.has(eraId)) return;
-      // Clear blocking filters if the target block is currently filtered out
       if (hasActiveFilters && filteredBlockIdSet && !filteredBlockIdSet.has(blockId)) {
         setFilters(EMPTY_FILTERS);
       }
@@ -328,14 +320,11 @@ export function AppShell({ enabledEraIds = null }: AppShellProps) {
       </a>
 
       <Header
-        title="Comic Manager"
-        subtitle={dataset.subtitle}
+        title="Marvel Reading Guide"
         globalProgress={globalProgress}
-        activeFocusEra={activeFocusEra}
         isSearchOpen={isSearchOpen}
         searchBarId={searchBarId}
         hasActiveFilters={hasActiveFilters}
-        onJumpToActiveFocus={handleJumpToActiveFocus}
         onToggleSearch={handleToggleSearch}
         onOpenAnalytics={handleOpenAnalytics}
         onOpenBackup={handleOpenBackup}
@@ -390,13 +379,26 @@ export function AppShell({ enabledEraIds = null }: AppShellProps) {
           fineOrderGroups={dataset.fineOrderGroups}
           readIssueSet={readIssueSet}
           matchingEraCounts={hasActiveFilters ? allErasFilterResult.matchingEraCounts : null}
-          isSidebarCollapsed={isSidebarCollapsed}
-          onToggleSidebarCollapsed={() => setIsSidebarCollapsed((prev) => !prev)}
           onSelectEra={handleSelectEra}
           onOpenFineOrder={handleOpenFineOrder}
         />
 
         <main id="main-content" className="app-main">
+          <UpNextBanner
+            activeFocusEra={activeFocusEra}
+            viewingEra={effectiveEra}
+            globalProgress={globalProgress}
+            linearOrder={linearOrder}
+            fineOrderGroupById={fineOrderGroupById}
+            issueById={issueById}
+            readIssueSet={readIssueSet}
+            skippedBlockSet={skippedBlockSet}
+            onToggleIssue={toggleIssue}
+            onOpenFineOrder={handleOpenFineOrder}
+            onResumeFocusEra={handleResumeFocusEra}
+            onOpenAnalytics={handleOpenAnalytics}
+          />
+
           <SwimlaneBoard
             era={effectiveEra}
             eraProgress={effectiveEraProgress}
@@ -404,7 +406,6 @@ export function AppShell({ enabledEraIds = null }: AppShellProps) {
             allBlocks={dataset.blocks}
             convergences={eraConvergences}
             fineOrderGroups={eraFineOrderGroups}
-            allFineOrderGroups={dataset.fineOrderGroups}
             sortedLanes={sortedLanes}
             linearOrder={linearOrder}
             viewMode={viewMode}
@@ -453,20 +454,21 @@ export function AppShell({ enabledEraIds = null }: AppShellProps) {
 
       <footer className="app-footer no-print">
         <div className="app-footer__inner">
-          <span>{dataset.title} · Zero-spoiler structural guide</span>
+          <span>Marvel Reading Guide · Zero spoilers</span>
           <span className="font-mono tabular-nums">
-            Dataset v{dataset.datasetVersion} · {allEras.length} eras · {globalProgress.total}{' '}
-            unique issues
+            {allEras.length} eras · {globalProgress.total} unique issues
           </span>
         </div>
       </footer>
 
       <FineOrderDrawer
         group={activeFineOrderGroup}
+        allGroups={dataset.fineOrderGroups}
         issueById={issueById}
         laneById={laneById}
         homeBlockByIssueId={homeBlockByIssueId}
         readIssueSet={readIssueSet}
+        onSelectGroup={setOpenFineOrderId}
         onToggleIssue={toggleIssue}
         onMarkIssuesRead={markIssuesRead}
         onClose={() => setOpenFineOrderId(null)}
@@ -497,12 +499,10 @@ export function AppShell({ enabledEraIds = null }: AppShellProps) {
         onClose={() => setIsBackupOpen(false)}
       />
 
-      {/* Screen-reader polite status announcer */}
       <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {liveAnnouncement}
       </div>
 
-      {/* Undoable toast notification */}
       {toast && (
         <div className="toast-region no-print" role="status" aria-live="polite">
           <div className="toast">

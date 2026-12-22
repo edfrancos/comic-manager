@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, type RefObject } from 'react';
 import type {
   BlockPriority,
   Era,
@@ -23,7 +23,7 @@ export interface SearchFilterBarProps {
   scopedResult: FilterResult;
   allErasResult: FilterResult;
   hasActiveFilters: boolean;
-  inputRef?: React.RefObject<HTMLInputElement | null>;
+  inputRef?: RefObject<HTMLInputElement | null>;
   onChangeCriteria: (patch: Partial<FilterCriteria>) => void;
   onChangeSearchScope: (scope: SearchScope) => void;
   onClearFilters: () => void;
@@ -32,9 +32,9 @@ export interface SearchFilterBarProps {
 }
 
 const STATUS_OPTIONS: readonly { value: FilterStatus; label: string }[] = [
-  { value: 'all', label: 'All statuses' },
+  { value: 'all', label: 'Any status' },
   { value: 'unread', label: 'Unread' },
-  { value: 'in-progress', label: 'In Progress' },
+  { value: 'in-progress', label: 'In progress' },
   { value: 'completed', label: 'Completed' },
   { value: 'skipped', label: 'Skipped' },
 ];
@@ -49,15 +49,14 @@ const CLASSIFICATION_OPTIONS: readonly (IssueClassification | 'all')[] = [
 ];
 
 const PRIORITY_OPTIONS: readonly { value: BlockPriority | 'all'; label: string }[] = [
-  { value: 'all', label: 'All priorities' },
+  { value: 'all', label: 'Any priority' },
   { value: 'essential', label: 'Essential' },
   { value: 'recommended', label: 'Recommended' },
   { value: 'optional', label: 'Optional' },
 ];
 
 /**
- * Expandable Search & Multi-Facet Filter Bar wired directly to src/domain/filter.ts.
- * Pushes main content down cleanly without floating overlap.
+ * Rounded Obsidian Search & Filter panel with plain-English labels and instant era-hit chips.
  */
 export function SearchFilterBar({
   id,
@@ -95,20 +94,20 @@ export function SearchFilterBar({
       id={id}
       className="filter-bar no-print"
       role="search"
-      aria-label="Search and filter reading guide"
+      aria-label="Search comics"
     >
       <div className="filter-bar__inner">
         <div className="filter-bar__top">
           <div className="filter-bar__search-field">
             <label htmlFor={searchInputId} className="sr-only">
-              Search series, issues, eras, blocks, or creators
+              Search series, issue, or era
             </label>
             <input
               ref={inputRef}
               id={searchInputId}
               type="search"
               className="input"
-              placeholder="Search series, issue #, era, creator..."
+              placeholder="Search series, issue, or era (e.g. Sentry, Avengers)"
               value={criteria.search ?? ''}
               onChange={(event) => onChangeCriteria({ search: event.target.value })}
             />
@@ -122,7 +121,7 @@ export function SearchFilterBar({
                 aria-pressed={searchScope === 'era'}
                 onClick={() => onChangeSearchScope('era')}
               >
-                Era {activeEra.code}
+                This Era
               </button>
               <button
                 type="button"
@@ -130,14 +129,14 @@ export function SearchFilterBar({
                 aria-pressed={searchScope === 'all'}
                 onClick={() => onChangeSearchScope('all')}
               >
-                All {allEras.length} Eras
+                All {allEras.length}
               </button>
             </div>
 
             <button
               type="button"
               className="btn btn--ghost btn--icon"
-              aria-label="Close search and filters"
+              aria-label="Close search"
               onClick={onClose}
             >
               <span aria-hidden="true">✕</span>
@@ -148,7 +147,7 @@ export function SearchFilterBar({
         <div className="filter-bar__grid">
           <div className="filter-bar__field">
             <label htmlFor={laneSelectId} className="eyebrow">
-              Lane
+              Track
             </label>
             <select
               id={laneSelectId}
@@ -156,7 +155,7 @@ export function SearchFilterBar({
               value={criteria.laneId ?? 'all'}
               onChange={(event) => onChangeCriteria({ laneId: event.target.value })}
             >
-              <option value="all">All lanes</option>
+              <option value="all">All tracks</option>
               {sortedLanes.map((lane) => (
                 <option key={lane.id} value={lane.id}>
                   {lane.title}
@@ -187,7 +186,7 @@ export function SearchFilterBar({
 
           <div className="filter-bar__field">
             <label htmlFor={classSelectId} className="eyebrow">
-              Classification
+              Type
             </label>
             <select
               id={classSelectId}
@@ -201,7 +200,7 @@ export function SearchFilterBar({
             >
               {CLASSIFICATION_OPTIONS.map((cls) => (
                 <option key={cls} value={cls}>
-                  {cls === 'all' ? 'All classifications' : getClassificationLabel(cls)}
+                  {cls === 'all' ? 'All types' : getClassificationLabel(cls)}
                 </option>
               ))}
             </select>
@@ -238,7 +237,7 @@ export function SearchFilterBar({
               aria-pressed={Boolean(criteria.sharedOnly)}
               onClick={() => onChangeCriteria({ sharedOnly: !criteria.sharedOnly })}
             >
-              Shared issues only
+              Shared issues
             </button>
             <button
               type="button"
@@ -252,7 +251,7 @@ export function SearchFilterBar({
                 onChangeCriteria({ fineCrossoverOnly: !criteria.fineCrossoverOnly })
               }
             >
-              Fine crossovers only
+              Crossovers only
             </button>
           </div>
 
@@ -260,7 +259,7 @@ export function SearchFilterBar({
             <span className="meta-text font-mono tabular-nums" role="status" aria-live="polite">
               {activeResult.totalMatchingBlocks} block
               {activeResult.totalMatchingBlocks === 1 ? '' : 's'} ·{' '}
-              {activeResult.totalMatchingIssues} unique issue
+              {activeResult.totalMatchingIssues} issue
               {activeResult.totalMatchingIssues === 1 ? '' : 's'}
             </span>
             <button
@@ -275,8 +274,8 @@ export function SearchFilterBar({
         </div>
 
         {hasActiveFilters && erasWithMatches.length > 0 && (
-          <div className="filter-bar__era-hits" aria-label="Matching blocks by era">
-            <span className="eyebrow">Matches by era:</span>
+          <div className="filter-bar__era-hits" aria-label="Matches by era">
+            <span className="eyebrow">Jump to matches</span>
             <div className="filter-bar__era-chips">
               {erasWithMatches.map(({ era, count }) => (
                 <button

@@ -7,19 +7,13 @@ import type {
   Issue,
   Lane,
   ReadingBlock,
-  SharedLaneRef,
 } from '../domain/types';
-import { ConvergenceIcon } from './ConvergenceIcon';
 import { LaneBadge } from './LaneBadge';
 import {
   getBlockPrintMarker,
-  getClassificationLabel,
   getIssuePrintMarker,
   getLaneCssKey,
   getLanePrintGlyph,
-  getStatusCssKey,
-  getStatusIcon,
-  getStatusLabel,
 } from './labels';
 
 export interface BlockCardProps {
@@ -45,9 +39,9 @@ export interface BlockCardProps {
 }
 
 /**
- * Depth-2 Reading Block Card adhering to Editorial Dark Archive rules:
- * - Zero nested bordered cards; interior sections separate via hairlines.
- * - Cross-lane shared references link to canonical home blocks without duplicating issue rows.
+ * Calm, 1-second scan comic reading block card (Obsidian Poster aesthetic):
+ * - Single track pill + special tag only (Prelude / Ultimate Core / Optional / Shared).
+ * - Right-aligned fraction, rounded 6px bar, 2-button primary row, plain-English links.
  */
 export function BlockCard({
   block,
@@ -75,57 +69,62 @@ export function BlockCard({
   const headingId = useId();
 
   const laneCssKey = getLaneCssKey(lane.colorToken);
-  const statusCssKey = getStatusCssKey(progress.status);
   const isCompleted = progress.status === 'completed';
   const isSkipped = progress.isSkipped;
 
   const ownedIssueIdSet = useMemo(() => new Set(block.issueIds), [block.issueIds]);
 
-  // Split sharedLaneRefs into owned (canonical issues living in this card) vs external (linked home card elsewhere).
-  const { ownedRefsByLane, ownedIssueRefLanes, externalRefs } = useMemo(() => {
-    const byLane = new Map<string, { lane: Lane; refs: SharedLaneRef[] }>();
+  const { ownedSharedNums, ownedIssueRefLanes, externalRefGroups } = useMemo(() => {
+    const sharedNums: string[] = [];
+    const seenNums = new Set<string>();
     const issueRefLanes = new Map<string, Lane[]>();
-    const external: Array<{ ref: SharedLaneRef; targetLane?: Lane; homeBlock?: ReadingBlock }> = [];
+    const externalByHome = new Map<
+      string,
+      { homeBlock?: ReadingBlock; targetLane?: Lane; issueIds: string[]; labels: string[]; allRead: boolean }
+    >();
 
     for (const ref of block.sharedLaneRefs ?? []) {
       const targetLane = laneById.get(ref.laneId);
+      const refIssue = issueById.get(ref.issueId);
       if (ownedIssueIdSet.has(ref.issueId)) {
+        if (refIssue && !seenNums.has(refIssue.issueNumber)) {
+          seenNums.add(refIssue.issueNumber);
+          sharedNums.push(`#${refIssue.issueNumber}`);
+        }
         if (targetLane) {
-          const existing = byLane.get(ref.laneId);
-          if (existing) {
-            existing.refs.push(ref);
-          } else {
-            byLane.set(ref.laneId, { lane: targetLane, refs: [ref] });
-          }
-
-          const lanesForIssue = issueRefLanes.get(ref.issueId) ?? [];
-          if (!lanesForIssue.some((l) => l.id === targetLane.id)) {
-            issueRefLanes.set(ref.issueId, [...lanesForIssue, targetLane]);
+          const existing = issueRefLanes.get(ref.issueId) ?? [];
+          if (!existing.some((l) => l.id === targetLane.id)) {
+            issueRefLanes.set(ref.issueId, [...existing, targetLane]);
           }
         }
       } else {
-        external.push({
-          ref,
-          targetLane,
-          homeBlock: homeBlockByIssueId.get(ref.issueId),
-        });
+        const homeBlock = homeBlockByIssueId.get(ref.issueId);
+        const key = homeBlock?.id ?? ref.issueId;
+        const label = refIssue ? `#${refIssue.issueNumber}` : ref.issueId;
+        const read = readIssueSet.has(ref.issueId);
+        const group = externalByHome.get(key);
+        if (group) {
+          group.issueIds.push(ref.issueId);
+          group.labels.push(label);
+          group.allRead = group.allRead && read;
+        } else {
+          externalByHome.set(key, {
+            homeBlock,
+            targetLane,
+            issueIds: [ref.issueId],
+            labels: [label],
+            allRead: read,
+          });
+        }
       }
     }
 
     return {
-      ownedRefsByLane: [...byLane.values()],
+      ownedSharedNums: sharedNums,
       ownedIssueRefLanes: issueRefLanes,
-      externalRefs: external,
+      externalRefGroups: [...externalByHome.values()],
     };
-  }, [block.sharedLaneRefs, homeBlockByIssueId, laneById, ownedIssueIdSet]);
-
-  const issueByIdLocal = useMemo(() => {
-    const map = new Map<string, Issue>();
-    for (const issue of issues) {
-      map.set(issue.id, issue);
-    }
-    return map;
-  }, [issues]);
+  }, [block.sharedLaneRefs, homeBlockByIssueId, issueById, laneById, ownedIssueIdSet, readIssueSet]);
 
   const prereqBlocks = useMemo(
     () =>
@@ -143,6 +142,16 @@ export function BlockCard({
     [blockById, neighbors.dependentBlockIds],
   );
 
+  // Show only one subtle special tag when meaningful.
+  const specialTag =
+    block.editorialClassification === 'essential-precursor'
+      ? 'Prelude'
+      : block.isUltimateCoreTrunk
+        ? 'Ultimate Core'
+        : block.priority === 'optional'
+          ? 'Optional'
+          : null;
+
   const cardClasses = [
     'block-card',
     `block-card--${laneCssKey}`,
@@ -156,10 +165,9 @@ export function BlockCard({
 
   const progressFillClass = isCompleted
     ? 'progress__fill progress__fill--completed'
-    : 'progress__fill progress__fill--progress';
+    : `progress__fill progress__fill--${laneCssKey}`;
 
   const blockPrintMarker = getBlockPrintMarker(progress.status);
-  const classLabel = getClassificationLabel(block.editorialClassification);
 
   return (
     <article
@@ -168,23 +176,29 @@ export function BlockCard({
       className={cardClasses}
       aria-labelledby={headingId}
     >
-      <div className="block-card__meta-row">
+      <div className="block-card__top">
         <div className="block-card__badges">
           <LaneBadge lane={lane} compact />
-          <span className="badge badge--class">{classLabel}</span>
-          {block.isUltimateCoreTrunk && (
-            <span className="badge badge--class">Bounded Trunk</span>
-          )}
-          {block.priority === 'optional' && (
-            <span className="badge badge--optional">Optional</span>
+          {specialTag && <span className="badge badge--class">{specialTag}</span>}
+          {ownedSharedNums.length > 0 && (
+            <span className="chip chip--xref block-card__shared-chip">
+              Shared · <span className="font-mono">{ownedSharedNums.join(', ')}</span>
+            </span>
           )}
         </div>
 
-        <span className={`badge badge--state-${statusCssKey}`}>
-          <span className="screen-only" aria-hidden="true">
-            {getStatusIcon(progress.status)}
-          </span>
-          <span>{getStatusLabel(progress.status)}</span>
+        <span
+          className={
+            isCompleted
+              ? 'block-card__fraction block-card__fraction--done'
+              : isSkipped
+                ? 'block-card__fraction block-card__fraction--skipped'
+                : 'block-card__fraction'
+          }
+        >
+          {isSkipped
+            ? 'Skipped'
+            : `${progress.read} / ${progress.total}${isCompleted ? ' ✓' : ''}`}
         </span>
       </div>
 
@@ -198,160 +212,68 @@ export function BlockCard({
         <div className="block-card__range">{block.displayRange}</div>
       </div>
 
-      {ownedRefsByLane.length > 0 && (
-        <div className="block-card__badges" aria-label="Shared cross-lane canonical issues">
-          {ownedRefsByLane.map(({ lane: refLane, refs }) => {
-            const refNums = refs
-              .map((r) => {
-                const found = issueByIdLocal.get(r.issueId);
-                return found ? `#${found.issueNumber}` : r.issueId;
-              })
-              .join(', ');
-            return (
-              <span key={refLane.id} className="chip chip--xref">
-                <ConvergenceIcon size={12} />
-                <span>
-                  Shared with {refLane.shortTitle} · <span className="font-mono">{refNums}</span>
-                </span>
-              </span>
-            );
-          })}
-        </div>
-      )}
-
-      {externalRefs.length > 0 && (
-        <div className="block-card__xref" aria-label="Linked canonical issues housed in another block">
-          <div className="block-card__xref-header">
-            <ConvergenceIcon size={12} />
-            <span>Referenced canonical issues (counted once in home block)</span>
-          </div>
-          <ul className="block-card__xref-list">
-            {externalRefs.map(({ ref, targetLane, homeBlock }) => {
-              const isRefRead = readIssueSet.has(ref.issueId);
-              const refIssue = issueById.get(ref.issueId);
-              const homeEra = homeBlock ? eraById.get(homeBlock.eraId) : undefined;
-              const canJump = Boolean(homeBlock && scopedEraIdSet.has(homeBlock.eraId));
-
-              return (
-                <li key={`${ref.issueId}-${ref.laneId}`} className="block-card__xref-item">
-                  <div className="block-card__xref-label">
-                    <span
-                      className={
-                        isRefRead
-                          ? 'block-card__xref-status block-card__xref-status--read'
-                          : 'block-card__xref-status'
-                      }
-                      aria-label={isRefRead ? 'Read' : 'Unread'}
-                    >
-                      {isRefRead ? '✓ Read' : '○ Unread'}
-                    </span>
-                    {refIssue && (
-                      <span className="block-card__xref-issue">{refIssue.displayLabel}</span>
-                    )}
-                    <span className="meta-text">
-                      <span className="print-only-inline" aria-hidden="true">
-                        → Listed under{' '}
-                      </span>
-                      {ref.label}
-                    </span>
-                    {targetLane && <LaneBadge lane={targetLane} compact />}
-                  </div>
-
-                  {canJump && homeBlock ? (
-                    <button
-                      type="button"
-                      className="block-card__xref-jump no-print"
-                      onClick={() => onJumpToBlock(homeBlock.id, homeBlock.eraId)}
-                    >
-                      <span>
-                        Go to {homeEra ? `Era ${homeEra.code}` : 'home card'}
-                      </span>
-                      <span aria-hidden="true">→</span>
-                    </button>
-                  ) : (
-                    homeBlock && (
-                      <span className="dep-static">
-                        In {homeEra ? `Era ${homeEra.code}` : 'another era'}
-                      </span>
-                    )
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
-
-      <div className="progress">
-        <div
-          className="progress__track"
-          role="progressbar"
-          aria-label={`Progress for ${block.title}`}
-          aria-valuenow={progress.percent}
-          aria-valuemin={0}
-          aria-valuemax={100}
-        >
-          <div className={progressFillClass} style={{ width: `${progress.percent}%` }} />
-        </div>
-        <span className="progress__label">
-          {progress.read} / {progress.total} read
-        </span>
+      <div
+        className="progress__track"
+        role="progressbar"
+        aria-label={`Progress for ${block.title}`}
+        aria-valuenow={progress.percent}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
+        <div className={progressFillClass} style={{ width: `${progress.percent}%` }} />
       </div>
 
       {block.rationale && <p className="block-card__rationale">{block.rationale}</p>}
 
-      {(prereqBlocks.length > 0 || dependentBlocks.length > 0) && (
-        <div className="block-card__deps no-print">
-          {prereqBlocks.length > 0 && (
-            <div className="block-card__dep-group">
-              <span className="block-card__dep-label">After:</span>
-              {prereqBlocks.map((depBlock) => {
-                const depEra = eraById.get(depBlock.eraId);
-                const inScope = scopedEraIdSet.has(depBlock.eraId);
-                return inScope ? (
-                  <button
-                    key={depBlock.id}
-                    type="button"
-                    className="dep-link"
-                    onClick={() => onJumpToBlock(depBlock.id, depBlock.eraId)}
-                  >
-                    {depBlock.title}
-                  </button>
-                ) : (
-                  <span key={depBlock.id} className="dep-static">
-                    {depBlock.title}
-                    {depEra ? ` (Era ${depEra.code})` : ''}
-                  </span>
-                );
-              })}
-            </div>
-          )}
+      {externalRefGroups.length > 0 && (
+        <ul className="block-card__xref-list" aria-label="Related issues read alongside this block">
+          {externalRefGroups.map((group) => {
+            const firstIssue = issueById.get(group.issueIds[0] ?? '');
+            const homeEra = group.homeBlock ? eraById.get(group.homeBlock.eraId) : undefined;
+            const eraSuffix =
+              homeEra && group.homeBlock && group.homeBlock.eraId !== block.eraId
+                ? ` · Era ${homeEra.code}`
+                : '';
+            const displayText = group.homeBlock
+              ? `${firstIssue?.seriesTitle ?? group.homeBlock.title} ${group.labels.join(', ')}`
+              : group.labels.join(', ');
+            const canJump = Boolean(group.homeBlock && scopedEraIdSet.has(group.homeBlock.eraId));
+            const readCount = group.issueIds.filter((id) => readIssueSet.has(id)).length;
+            const statusText = group.allRead
+              ? '(✓ Read)'
+              : readCount > 0
+                ? `(${readCount}/${group.issueIds.length} read)`
+                : '(Unread)';
 
-          {dependentBlocks.length > 0 && (
-            <div className="block-card__dep-group">
-              <span className="block-card__dep-label">Next:</span>
-              {dependentBlocks.map((depBlock) => {
-                const depEra = eraById.get(depBlock.eraId);
-                const inScope = scopedEraIdSet.has(depBlock.eraId);
-                return inScope ? (
-                  <button
-                    key={depBlock.id}
-                    type="button"
-                    className="dep-link"
-                    onClick={() => onJumpToBlock(depBlock.id, depBlock.eraId)}
+            return (
+              <li key={group.homeBlock?.id ?? displayText} className="block-card__xref-plain">
+                <span>
+                  Reads alongside: <strong>{displayText}</strong>{' '}
+                  <span
+                    className={
+                      group.allRead
+                        ? 'block-card__xref-status block-card__xref-status--read'
+                        : 'block-card__xref-status'
+                    }
                   >
-                    {depBlock.title}
-                  </button>
-                ) : (
-                  <span key={depBlock.id} className="dep-static">
-                    {depBlock.title}
-                    {depEra ? ` (Era ${depEra.code})` : ''}
+                    {statusText}
                   </span>
-                );
-              })}
-            </div>
-          )}
-        </div>
+                  {eraSuffix && <span className="meta-text">{eraSuffix}</span>}
+                </span>
+                {canJump && group.homeBlock && (
+                  <button
+                    type="button"
+                    className="block-card__xref-jump no-print"
+                    onClick={() => onJumpToBlock(group.homeBlock!.id, group.homeBlock!.eraId)}
+                  >
+                    <span>Jump</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       )}
 
       <div className="block-card__actions no-print">
@@ -368,24 +290,13 @@ export function BlockCard({
             type="button"
             className={
               isCompleted
-                ? 'btn btn--secondary btn--compact block-card__action-primary'
+                ? 'btn btn--completed btn--compact block-card__action-primary'
                 : 'btn btn--primary btn--compact block-card__action-primary'
             }
             aria-pressed={isCompleted}
             onClick={() => onSetBlockRead(block, !isCompleted)}
           >
-            {isCompleted ? 'Mark Unread' : 'Mark Block Read'}
-          </button>
-        )}
-
-        {block.isOptionalSkipAllowed && !isSkipped && (
-          <button
-            type="button"
-            className="btn btn--outline btn--compact"
-            aria-pressed={isSkipped}
-            onClick={() => onToggleSkip(block)}
-          >
-            Skip
+            {isCompleted ? '✓ Completed' : 'Mark All Read'}
           </button>
         )}
 
@@ -400,18 +311,83 @@ export function BlockCard({
           <span aria-hidden="true">{expanded ? '▴' : '▾'}</span>
         </button>
 
-        {fineOrderGroups.map((group) => (
+        {block.isOptionalSkipAllowed && !isCompleted && !isSkipped && (
           <button
-            key={group.id}
             type="button"
-            className="btn btn--secondary btn--compact block-card__crossover-btn"
-            onClick={() => onOpenFineOrder(group.id)}
+            className="btn btn--ghost btn--compact block-card__skip-btn"
+            aria-pressed={isSkipped}
+            onClick={() => onToggleSkip(block)}
           >
-            <span>Open Crossover Order</span>
-            <span aria-hidden="true">→</span>
+            Skip
           </button>
-        ))}
+        )}
       </div>
+
+      {(prereqBlocks.length > 0 || dependentBlocks.length > 0 || fineOrderGroups.length > 0) && (
+        <div className="block-card__footer no-print">
+          {prereqBlocks.length > 0 && (
+            <div className="block-card__conn-group">
+              <span className="block-card__dep-label">After</span>
+              {prereqBlocks.map((depBlock) => {
+                const inScope = scopedEraIdSet.has(depBlock.eraId);
+                return inScope ? (
+                  <button
+                    key={depBlock.id}
+                    type="button"
+                    className="conn-pill"
+                    onClick={() => onJumpToBlock(depBlock.id, depBlock.eraId)}
+                  >
+                    {depBlock.title}
+                  </button>
+                ) : (
+                  <span key={depBlock.id} className="conn-pill conn-pill--static">
+                    {depBlock.title}
+                  </span>
+                );
+              })}
+            </div>
+          )}
+
+          {dependentBlocks.length > 0 && (
+            <div className="block-card__conn-group">
+              <span className="block-card__dep-label">Next</span>
+              {dependentBlocks.map((depBlock) => {
+                const inScope = scopedEraIdSet.has(depBlock.eraId);
+                return inScope ? (
+                  <button
+                    key={depBlock.id}
+                    type="button"
+                    className="conn-pill"
+                    onClick={() => onJumpToBlock(depBlock.id, depBlock.eraId)}
+                  >
+                    {depBlock.title}
+                  </button>
+                ) : (
+                  <span key={depBlock.id} className="conn-pill conn-pill--static">
+                    {depBlock.title}
+                  </span>
+                );
+              })}
+            </div>
+          )}
+
+          {fineOrderGroups.length > 0 && (
+            <div className="block-card__conn-group">
+              {fineOrderGroups.map((group) => (
+                <button
+                  key={group.id}
+                  type="button"
+                  className="block-card__order-link"
+                  onClick={() => onOpenFineOrder(group.id)}
+                >
+                  <span>Crossover Order</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       <div
         id={checklistId}
@@ -473,7 +449,7 @@ export function BlockCard({
                           <span
                             key={extraLane.id}
                             className={`badge badge--lane-${extraCssKey}`}
-                            aria-label={`Also referenced in ${extraLane.title}`}
+                            aria-label={`Also in ${extraLane.title}`}
                           >
                             <span
                               className={`lane-shape lane-shape--${extraCssKey}`}
@@ -482,7 +458,7 @@ export function BlockCard({
                             <span className="print-only-inline" aria-hidden="true">
                               {getLanePrintGlyph(extraLane.shape)}
                             </span>
-                            <span>Also {extraLane.shortTitle}</span>
+                            <span>{extraLane.shortTitle}</span>
                           </span>
                         );
                       })}

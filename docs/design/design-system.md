@@ -1,6 +1,6 @@
-# Design System — Comic Manager (Editorial Dark Archive)
+# Design System — Comic Manager (Infographic Comic Map)
 
-> **Owner:** `ui-ux-information-designer` · **Status:** v1.0 · **CSS Strategy:** Vanilla CSS custom properties only (ADR-002; no TailwindCSS).
+> **Owner:** `ui-ux-information-designer` · **Status:** v2.0 (Obsidian Poster Redesign) · **CSS Strategy:** Vanilla CSS custom properties only (ADR-002; no TailwindCSS).
 > **Companion Stylesheets:** [`src/styles/tokens.css`](../../src/styles/tokens.css), [`src/styles/base.css`](../../src/styles/base.css), [`src/styles/print.css`](../../src/styles/print.css).
 > **Spoiler Policy:** Every label, badge, placeholder, tooltip, and ARIA string MUST stay strictly neutral and structural (see Section 8).
 
@@ -8,262 +8,149 @@
 
 ## 1. Visual Direction & Principles
 
-**Editorial Dark Archive** frames hundreds of comic issues across two intersecting creative eras (2004–2016) like a calm, impeccably indexed library dossier rather than a flashy entertainment dashboard.
+**Infographic Comic Map** pairs the clarity of a wall-poster chronological infographic with calm, deep-obsidian surfaces (`#0D1117` → `#1E2735`) and an **Up Next** reading-momentum cue. Crisp vertical track rails (`3px`), circular era/milestone nodes (`28px` / `14px`), smooth `12px` comic cards, and editorial crimson primary actions replace stark monochrome boxes.
 
-1. **Quiet Canvas, Legible Hierarchy** — Warm charcoal-ink surfaces (`#111214` → `#262A32`) separated by `1px` crisp hairlines (`#2E333E`) let typography, reading progress, and lane structure carry all visual weight.
-2. **Orthogonal Encodings** — **Lane identity** uses crimson, brass/gold, or steel cerulean paired with a distinct geometric shape and text label. **Reading state** uses an independent tonal/sage progression paired with an icon and text label. Neither axis ever relies on color alone.
-3. **Flat Archival Depth (Max 2 Nested Container Levels)** — Depth 0 is the page canvas (`#111214`); Depth 1 is a swimlane column, era section, or panel (`#181A1E`); Depth 2 is a reading block card (`#202329`). Inside a reading block card, issue rows, dependency lists, and notes use hairline dividers and flat spacing — **never** nested bordered sub-cards.
-4. **Mobile-First Comfort, Desktop Density** — Designed first for one-handed `360–390px` tracking with `>= 44px × 44px` tap targets, scaling cleanly via `min-width` queries to `1440px+` 3-column parallel swimlanes.
-5. **Archival Print Parity** — Every interactive screen state maps deterministically to a pure black-on-white `@media print` checklist (`[x]`, `[ ]`, `[–]`).
+1. **Poster Clarity, Deep Canvas** — Layered obsidian surfaces with subtle translucent hairlines (`rgba(220, 232, 248, 0.09)`) and quiet ambient card lift (`0 2px 10px rgba(0, 0, 0, 0.28)`). Zero neon glows, zero purple tints, zero grid mesh overlays.
+2. **Orthogonal Encodings** — **Track identity** pairs vivid-but-editorial crimson, amber-gold, or cerulean with a distinct geometric shape (`■`, `◆`, `●`) and text label. **Reading state** runs along an independent slate → slate-chalk → emerald scale with icon and text label.
+3. **Max 2 Nested Container Depths** — Depth 0 is the obsidian canvas (`#0D1117`); Depth 1 is the header, sidebar, or track column (`#12171F`); Depth 2 is a rounded comic block card (`#161D27`). Interior rows separate with hairline rules and spacing — never nested bordered sub-cards.
+4. **Actionable Restraint (No White Rectangle Glare)** — Primary CTAs use rich editorial crimson (`#C9342D` with `#FFFFFF` ink, `5.23:1`), secondary actions use cool slate (`#212B3A` with `#F4F6F8`), and completed block toggles use muted emerald tint (`rgba(52, 179, 123, 0.14)` with `#66DAA5`).
+5. **Archival Print Parity** — Every interactive screen state still exports cleanly via [`src/styles/print.css`](../../src/styles/print.css) as pure black-on-white `[x]` / `[ ]` / `[–]` checklists.
 
 ### Explicit Visual Prohibitions
 
-The following patterns are **prohibited** anywhere in `src/styles/` or UI components:
-
-- Purple-on-dark color schemes or violet/magenta accent glows.
-- Neon glowing borders, outer color halos, or colored `box-shadow` rings on cards/buttons.
-- Grid mesh, dot matrix, blueprint, or scanline background overlays.
-- Pulsing "biscuit" status pills, blinking dots, or idle attention-seeking animations.
-- Gradient text fills (`background-clip: text`) or saturated multi-stop button gradients.
+- Purple-on-dark palettes or violet/magenta glows.
+- Neon glowing borders or colored halo shadows.
+- Grid mesh, dot matrix, blueprint, or scanline overlays.
+- Pulsing "biscuit" status pills or idle looping animations.
+- Gradient text fills (`background-clip: text`) or glaring solid-white rectangle buttons.
 - Over-nested cards (3+ boxed container depths).
-- Color-only semantic indicators for lanes, states, or crossover requirement levels.
-- Opacity dimming of text that reduces contrast below WCAG 2.1 AA (`4.5:1`).
+- Color-only semantic indicators or `opacity` dimming that lowers text contrast below `4.5:1`.
 
 ---
 
 ## 2. Color System & Verified WCAG 2.1 Contrast
 
-All contrast ratios below are mathematically computed against sRGB relative luminance (WCAG 2.1 SC 1.4.3 text contrast `>= 4.5:1` normal / `>= 3.0:1` large text; SC 1.4.11 non-text UI contrast `>= 3.0:1`).
+All ratios are mathematically verified from sRGB relative luminance (`>= 4.5:1` AA normal text, `>= 3.0:1` non-text UI contrast SC 1.4.11).
 
-### 2.1 Surfaces, Canvas & Borders
+### 2.1 Obsidian Poster Surfaces & Borders
 
-| Token | Hex | Role |
+| Token | Value | Role |
 | :--- | :--- | :--- |
-| `--surface-canvas` | `#111214` | Primary page ground (warm charcoal-ink). |
-| `--surface-recessed` | `#16181C` | Subtle recessed ground for skipped blocks or code wells. |
-| `--surface-1` | `#181A1E` | Elevated layout surfaces (header, sticky sidebar, swimlane shell). |
-| `--surface-2` | `#202329` | Reading block cards, linear rows, filter drawer interior. |
-| `--surface-3` | `#262A32` | Hover states, active chips, form fields, elevated popovers. |
-| `--surface-scrim` | `rgba(9, 10, 12, 0.76)` | Modal / drawer backdrop scrim. |
-| `--border-hairline` | `#2E333E` | Structural dividers, card outlines, table/checklist rules. |
-| `--border-subtle` | `#252932` | Intra-card hairline separators between issue rows. |
-| `--border-control` | `#6B7385` | Interactive input/checkbox outlines (`>= 3.0:1` on all surfaces). |
-| `--focus-ring` | `#F2F0EB` | Keyboard focus ring (`2px solid`, `2px` offset). |
+| `--surface-canvas` | `#0D1117` | Page ground (deep obsidian poster canvas). |
+| `--surface-recessed` | `#10151C` | Skipped blocks, code wells, inset chip backgrounds. |
+| `--surface-1` | `#12171F` | Header, sticky sidebar, navigation rails, settled completed blocks. |
+| `--surface-2` | `#161D27` | Comic reading block cards, linear rows, drawer panels. |
+| `--surface-3` | `#1E2735` | Hover states, inputs, neutral pills, progress tracks. |
+| `--surface-scrim` | `rgba(7, 10, 14, 0.78)` | Modal / drawer backdrop scrim. |
+| `--border-hairline` | `rgba(220, 232, 248, 0.09)` | Quiet card/panel rules. |
+| `--border-hairline-solid` | `#232C3B` | Solid fallback equivalent for borders/track rules. |
+| `--border-subtle` | `rgba(220, 232, 248, 0.06)` | Intra-card checklist separators. |
+| `--border-strong` | `#3A4659` | Outline buttons, dashed optional borders, scrollbar thumbs. |
+| `--border-control` | `#69778C` | Form controls & checkbox outlines (`>= 3.0:1` on canvas through `#212B3A`). |
+| `--focus-ring` | `#7EC4F8` | Crisp cerulean keyboard focus ring (`2px solid`, `2px` offset). |
 
-**Control Border Verification (`--border-control: #6B7385`, SC 1.4.11 `>= 3.0:1`):**
-- vs `#111214`: `3.94:1` · vs `#181A1E`: `3.66:1` · vs `#202329`: `3.31:1` · vs `#262A32`: `3.03:1`.
+**Control Border & Focus Verification:**
+- `--border-control` (`#69778C`): `#0D1117` `4.16:1` · `#10151C` `4.03:1` · `#12171F` `3.95:1` · `#161D27` `3.73:1` · `#1E2735` `3.31:1` · `#212B3A` `3.14:1`.
+- `--focus-ring` (`#7EC4F8`): `#0D1117` `10.04:1` · `#161D27` `8.99:1` · `#1E2735` `7.97:1`.
 
 ### 2.2 Typography Inks
 
-| Token | Hex | vs `#111214` | vs `#181A1E` | vs `#202329` | vs `#262A32` | Role |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| `--ink-primary` | `#F2F0EB` | `16.46:1` | `15.30:1` | `13.82:1` | `12.63:1` | Headings, series titles, primary labels, active counters. |
-| `--ink-secondary` | `#A6AAB4` | `8.06:1` | `7.49:1` | `6.77:1` | `6.19:1` | Body copy, structural notes, secondary button labels. |
-| `--ink-tertiary` | `#8E94A0` | `6.15:1` | `5.72:1` | `5.17:1` | `4.72:1` | Metadata, issue years, muted timestamps, skipped titles. |
-| `--ink-inverse` | `#111214` | — | — | — | — | Ink on solid light/primary (`#F2F0EB`) or sage (`#4EA87C`) buttons. |
+| Token | Hex | vs `#0D1117` | vs `#12171F` | vs `#161D27` | vs `#1E2735` | vs `#212B3A` | Role |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| `--ink-primary` | `#F4F6F8` | `17.47:1` | `16.60:1` | `15.64:1` | `13.88:1` | `13.17:1` | Headings, series titles, active labels. |
+| `--ink-secondary` | `#A4B0C2` | `8.62:1` | `8.19:1` | `7.72:1` | `6.85:1` | `6.50:1` | Body notes, secondary UI copy. |
+| `--ink-tertiary` | `#8B98AB` | `6.47:1` | `6.14:1` | `5.79:1` | `5.14:1` | `4.88:1` | Metadata, issue years, skipped titles. |
+| `--ink-inverse` | `#0D1117` | — | — | — | — | — | Checkmark glyph inside solid emerald box. |
 
-### 2.3 Semantic Lane Encoding (Color + Shape + Label)
+*Note:* On secondary button hover (`#2A3648`), always pair with `--action-secondary-ink` (`#F4F6F8`, `11.27:1`) or `--ink-secondary` (`#A4B0C2`, `5.56:1`), never `--ink-tertiary` (`4.17:1`).
 
-Because `#D94B43` (crimson) sits at `3.45–4.18:1` on elevated dark surfaces, it is reserved strictly for **non-text graphic marks** (square icon, `3px` lane edge stripe, progress fills) where `>= 3.0:1` applies. **Text labels** always use the AA-verified `-text` token.
+### 2.3 Poster Track Encoding (Color + Shape + Label)
 
-| Lane | Shape | Mark Token | Text Token | Badge Bg (14% tint on `#202329`) | Badge Text Ratio | Neutral Label |
-| :--- | :---: | :--- | :--- | :--- | :---: | :--- |
-| **Bendis / Avengers** | `■` Solid square | `--lane-bendis: #D94B43` | `--lane-bendis-text: #F08C86` | `--lane-bendis-bg` (`rgba(217, 75, 67, 0.14)` → `#3A292D`) | `5.73:1` | `Bendis / Avengers` |
-| **Hickman / Secret Wars** | `◆` Diamond (45°) | `--lane-hickman: #D4A13E` | `--lane-hickman-text: #E3BA66` | `--lane-hickman-bg` (`rgba(212, 161, 62, 0.14)` → `#39352C`) | `6.68:1` | `Hickman / Secret Wars` |
-| **Origins & Supporting** | `●` Circle | `--lane-origins: #4B92C4` | `--lane-origins-text: #72B0DC` | `--lane-origins-bg` (`rgba(75, 146, 196, 0.14)` → `#26333F`) | `5.50:1` | `Origins & Supporting` |
+| Track | Shape | Mark Token (rails/nodes) | Text Token (AA) | 14% Tint on `#161D27` / `#1E2735` | Badge Text Ratio (`s2` / `s3`) |
+| :--- | :---: | :--- | :--- | :--- | :---: |
+| **Bendis / Avengers** | `■` Square | `--lane-bendis: #E0463E` | `--lane-bendis-text: #FF938D` | `#32232A` / `#392B36` | `6.96:1` / `6.24:1` |
+| **Hickman / Secret Wars** | `◆` Diamond | `--lane-hickman: #E0A82E` | `--lane-hickman-text: #F5CB69` | `#323028` / `#393934` | `8.58:1` / `7.53:1` |
+| **Origins & Extras** | `●` Circle | `--lane-origins: #3B9AE1` | `--lane-origins-text: #7EC4F8` | `#1B2F41` / `#22374D` | `7.28:1` / `6.47:1` |
 
-**Text Token Contrast Against All Dark Surfaces:**
-
-| Token | Hex | vs `#111214` | vs `#181A1E` | vs `#202329` | vs `#262A32` | vs `#262A32` Tinted Badge (16%) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| `--lane-bendis-text` | `#F08C86` | `7.85:1` | `7.30:1` | `6.60:1` | `6.03:1` | `5.19:1` |
-| `--lane-hickman-text` | `#E3BA66` | `10.25:1` | `9.53:1` | `8.61:1` | `7.87:1` | `5.89:1` |
-| `--lane-origins-text` | `#72B0DC` | `8.00:1` | `7.43:1` | `6.72:1` | `6.14:1` | `4.90:1` |
-
-**Shape Geometry Rule:** Render lane shapes as CSS geometric elements (`.lane-shape`, `10px × 10px` inline-block) with `aria-hidden="true"` directly alongside the text label (or concise `Bendis` / `Hickman` / `Origins` chip on narrow mobile headers where `aria-label` carries the full lane name). Do not rely on platform-dependent emoji squares/circles.
-
-- **Bendis / Avengers:** `width: 9px; height: 9px; border-radius: 1px; background: var(--lane-bendis);`
-- **Hickman / Secret Wars:** `width: 8px; height: 8px; border-radius: 1px; transform: rotate(45deg); background: var(--lane-hickman);`
-- **Origins & Supporting:** `width: 9px; height: 9px; border-radius: 50%; background: var(--lane-origins);`
-- **Convergence Bridge Marker:** Neutral warm off-white `⇄` (inline SVG two-arrow/node glyph in `--ink-primary`) so shared milestones never visually favor one lane. Avoid using a bare diamond for convergences (reserved for Hickman).
+*Surface Contrast of Text Tokens:* `#FF938D` `7.02–8.84:1` · `#F5CB69` `9.76–12.28:1` · `#7EC4F8` `7.97–10.04:1`. Base mark `#E0463E` (`3.66–4.61:1`) is restricted to non-text track rails, nodes, shapes, and progress fills.
 
 ### 2.4 Reading State Encoding (Color + Icon + Label)
 
-States use a quiet ink-to-sage progression kept visually orthogonal from lane hues (crimson / brass / cerulean).
+| State | Icon | Mark Token | Text Token | 14% Tint on `#161D27` / `#1E2735` | Text Ratio (`s2` / `s3`) | Print Marker |
+| :--- | :---: | :--- | :--- | :--- | :---: | :---: |
+| **Unread** | `○` | `--state-unread: #8B98AB` | `--state-unread-text: #A4B0C2` | transparent (`--border-strong`) | `7.72:1` / `6.85:1` | `[ ]` |
+| **In Progress** | `◐` | `--state-progress: #D9E2EC` | `--state-progress-text: #D9E2EC` | `#313943` / `#38414F` | `8.93:1` / `7.87:1` | `[ ]` `(x/y read)` |
+| **Completed** | `✓` | `--state-completed: #34B37B` | `--state-completed-text: #66DAA5` | `#1A3233` / `#213B3F` | `7.84:1` / `6.89:1` | `[x]` |
+| **Skipped** | `–` | `--state-skipped: #8B98AB` | `--state-skipped-text: #A8B3C4` | `#262E39` / `#2D3746` | `6.47:1` / `5.67:1` | `[–]` |
 
-| State | Icon | Mark / Fill Token | Text Token | Badge Bg (on `#202329`) | Text Ratio | Surface Treatment | Print Marker |
-| :--- | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
-| **Unread** | `○` Hollow circle | `--state-unread: #8E94A0` | `--ink-secondary: #A6AAB4` | transparent / `--border-hairline` outline | `6.77:1` | Standard `--surface-2`, empty progress track. | `[ ]` |
-| **In Progress** | `◐` Half-filled circle | `--state-progress: #DFDAD0` | `--state-progress-text: #DFDAD0` | `--state-progress-bg` (`rgba(223, 218, 208, 0.12)` → `#37393D`) | `8.31:1` | Standard `--surface-2`, `--state-progress` fill bar, live `x/y` counter. | `[ ]` `(x/y read)` |
-| **Completed** | `✓` Check circle | `--state-completed: #4EA87C` | `--state-completed-text: #6BC096` | `--state-completed-bg` (`rgba(78, 168, 124, 0.14)` → `#263635`) | `5.78:1` | Settled `--surface-1` tint, solid sage bar (`100%`), lane badge retained. | `[x]` |
-| **Skipped** | `–` En-dash circle | `--state-skipped: #8E94A0` | `--state-skipped-text: #B2B7C2` | `--state-skipped-bg` (`rgba(142, 148, 160, 0.14)` → `#2F333A`) | `6.31:1` | Recessed `--surface-recessed`, dashed `--border-hairline`, title in `--ink-tertiary` (NO `opacity` fade below AA). | `[–]` |
+### 2.5 Button & Feedback Tokens
 
-### 2.5 Editorial Utility & Destructive Tokens
+| Token | Background | Foreground | Ratio | Role |
+| :--- | :--- | :--- | :---: | :--- |
+| `--action-primary-*` | `#C9342D` (hover `#D13831`, active `#B32B25`) | `#FFFFFF` | `5.23:1` / `4.86:1` / `6.38:1` | Primary CTA (`Mark Block Read`, `Resume Up Next`, `Apply Import`). |
+| `--action-secondary-*` | `#212B3A` (hover `#2A3648`) | `#F4F6F8` | `13.17:1` / `11.27:1` | Secondary actions (`Show Issues`, `Backup`, `Filter`). |
+| `--action-completed-*` | `rgba(52, 179, 123, 0.14)` (hover `0.22`) | `#66DAA5` | `7.84:1` / `6.74:1` | Subtle emerald `✓ Completed` toggle button (`.btn--completed`). |
+| `--danger-solid-*` | `#B93A33` (hover `#A12F29`) | `#FFFFFF` | `5.65:1` / `7.11:1` | Destructive confirmation (`Clear All Progress`). |
+| `--danger-bg` / `--danger-text` | `rgba(224, 70, 62, 0.14)` | `#FF938D` | `6.96:1` (on `#161D27`) | Inline import/validation error alerts. |
+| `--warning-bg` / `--warning-text` | `rgba(224, 168, 46, 0.14)` | `#F5CB69` | `8.58:1` (on `#161D27`) | Non-blocking storage quota warning. |
 
-| Token | Value | Contrast Note | Role |
-| :--- | :--- | :--- | :--- |
-| `--action-primary-bg` | `#F2F0EB` | `#111214` text = `16.46:1` | Primary CTA (`Mark Block Read`, `Confirm Import`, `Continue Reading`). |
-| `--action-primary-hover` | `#DEDAD0` | `#111214` text = `13.46:1` | Primary hover state. |
-| `--danger-solid-bg` | `#B93A33` | `#F2F0EB` text = `4.96:1` | Destructive confirm (`Clear All Progress`). |
-| `--danger-solid-hover` | `#A2312B` | `#F2F0EB` text = `5.97:1` | Destructive hover. |
-| `--danger-text` | `#F08C86` | `6.60:1` on `#202329` | Inline validation errors, import parse warnings. |
-| `--danger-bg` | `rgba(217, 75, 67, 0.12)` | `5.73:1` w/ `#F08C86` | Error banner background. |
-
-### 2.6 Editorial Classification Tags (Neutral Taxonomy)
-
-All classification badges render in restrained neutral styling (`--surface-3` background, `--border-hairline` border, `--ink-secondary` uppercase micro-label) so lane colors stay scannable:
-
-`Core` · `Precursor` · `Tie-In` · `Crossover Chapter` · `Parallel Block` · `Origin Dossier` · `Bounded Trunk` · `Optional Extra`
-
-In Level 3 Fine Crossovers, requirement tags use explicit text + subtle stroke weight:
-- **`Required`**: `--ink-primary` text, solid `1px` `--border-control` outline.
-- **`Optional`**: `--ink-tertiary` text, dashed `1px` `--border-hairline` outline.
+*Note:* All `.btn svg` and `.chip svg` elements explicitly enforce `color: currentColor; flex: 0 0 auto;` so icons stay visible across hover, active, and crimson/emerald button fills.
 
 ---
 
-## 3. Typography
+## 3. Typography & Offline Fallbacks
 
-### 3.1 Font Families & Offline Safety
+Same crisp font hierarchy without remote blocking `@import`:
+- `--font-display`: `'Barlow Condensed', 'Oswald', 'Arial Narrow', 'Roboto Condensed', system-ui, sans-serif`
+- `--font-sans`: `'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif`
+- `--font-mono`: `'JetBrains Mono', 'Fira Code', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace` (`tabular-nums` on all counters & issue codes).
 
-Do **not** place a blocking remote `@import` inside `tokens.css`. Define crisp system fallbacks in CSS so offline/local builds render sharply on every OS. `frontend-engineer` may include non-blocking font `<link>` tags in `index.html`:
+Optional Google Fonts `<link>` snippet is documented in [`src/styles/tokens.css`](../../src/styles/tokens.css).
 
-```html
-<!-- Optional progressive enhancement in index.html -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-  rel="stylesheet"
-/>
-```
-
-| Role | Token | Font Stack |
-| :--- | :--- | :--- |
-| Display / Era Titles | `--font-display` | `'Barlow Condensed', 'Oswald', 'Arial Narrow', 'Roboto Condensed', system-ui, sans-serif` |
-| Body / UI | `--font-sans` | `'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif` |
-| Issue Codes / Counters | `--font-mono` | `'JetBrains Mono', 'Fira Code', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace` |
-
-Numeric counters, issue numbers, era indices, and progress fractions **always** enable `font-variant-numeric: tabular-nums;` so columns and percentages never jitter when checked off.
-
-### 3.2 Type Scale
-
-| Token | Size (`rem` / px) | Line Height | Weight | Tracking | Family | Usage |
-| :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| `--text-display` | `clamp(1.75rem, 3vw, 2.35rem)` (28–38px) | `1.08` | `700` | `-0.01em` | Display | Active Era `<h1>` / archival masthead. |
-| `--text-era` | `1.5rem` (24px) | `1.12` | `600` | `0.00em` | Display | Section/Era headers, drawer title. |
-| `--text-lane` | `1.125rem` (18px) | `1.2` | `600` | `0.04em` | Display | Uppercase swimlane column headers. |
-| `--text-title` | `1.0625rem` (17px) | `1.3` | `600` | `-0.01em` | Sans | Reading block series title. |
-| `--text-body` | `0.9375rem` (15px) | `1.5` | `400` | `0.00em` | Sans | Default UI body copy, neutral notes. |
-| `--text-ui` | `0.875rem` (14px) | `1.4` | `500` | `0.00em` | Sans | Buttons, nav items, filter controls, issue titles. |
-| `--text-meta` | `0.8125rem` (13px) | `1.35` | `400` | `0.00em` | Sans | Secondary dates, dependency hints, helper text. |
-| `--text-code` | `0.75rem` (12px) | `1.3` | `500` | `0.02em` | Mono | Issue ranges (`#1–19`), canonical IDs, counters (`25 / 420`). |
-| `--text-eyebrow` | `0.6875rem` (11px) | `1.25` | `600` | `0.08em` | Sans | Uppercase classification & state labels (never body prose). |
+Type ramp: `--text-display` (`clamp(1.75rem, 3vw, 2.35rem)`), `--text-era` (`1.5rem`), `--text-lane` (`1.125rem`), `--text-title` (`1.0625rem`), `--text-body` (`0.9375rem`), `--text-ui` (`0.875rem`), `--text-meta` (`0.8125rem`), `--text-code` (`0.75rem`), `--text-eyebrow` (`0.6875rem`).
 
 ---
 
-## 4. Spacing, Layout Grid & Breakpoints
+## 4. Poster Timeline Tokens, Spacing & Radii
 
-### 4.1 Spacing Scale (4px Base)
-
-| Token | Value | Typical Use |
-| :--- | :---: | :--- |
-| `--space-1` | `0.25rem` (4px) | Micro gap between shape and label, icon nudges. |
-| `--space-2` | `0.5rem` (8px) | Chip gaps, compact inline spacing. |
-| `--space-3` | `0.75rem` (12px) | Checklist row padding, card internal vertical rhythm. |
-| `--space-4` | `1rem` (16px) | Mobile page gutter, card padding, form field spacing. |
-| `--space-5` | `1.25rem` (20px) | Desktop card padding, modal horizontal spacing. |
-| `--space-6` | `1.5rem` (24px) | Swimlane column gap, section vertical separation. |
-| `--space-8` | `2rem` (32px) | Major era divider spacing, modal padding. |
-| `--space-10` | `2.5rem` (40px) | Wide layout section breathers. |
-| `--space-12` | `3rem` (48px) | Page footer / bottom clearance above mobile toast. |
-| `--space-16` | `4rem` (64px) | Maximum section separation / empty-state padding. |
-
-### 4.2 Layout Constants & Breakpoints
-
-CSS media queries cannot read custom properties; use these exact literal `min-width` values everywhere (mirrored as reference comments in `tokens.css`):
-
-| Breakpoint | Literal Query | Layout Change |
-| :--- | :--- | :--- |
-| Base (`360–390px`) | *(no query)* | Mobile-first single column, `16px` gutter, horizontal snap Era rail, lane filter tabs, stacked blocks, full-height bottom/side drawer. |
-| Large Phone | `@media (min-width: 640px)` | `20px` gutter, header progress metrics on single horizontal row, modal centered max-width `520px`. |
-| Tablet | `@media (min-width: 768px)` | `24px` gutter, card header actions inline, side-docked drawer (`480px`). |
-| Desktop | `@media (min-width: 1024px)` | Sticky left Era sidebar (`252px`), 3-column aligned Swimlane Grid (`minmax(0, 1fr)` × 3), horizontal Convergence Bridge spans, Era snap rail hidden. |
-| Wide Desktop | `@media (min-width: 1280px)` | Sidebar `268px`, `24px` lane gap, comfortable `20px` card padding. |
-| Reference Desktop | `@media (min-width: 1440px)` | Outer app shell clamped to `--container-max: 1440px`, centered with breathing margin. |
-
-**Overflow Rule:** Use `overflow-x: clip` (not `hidden`) on `html`/`body` so `position: sticky` continues working on the header and desktop Era sidebar while strictly keeping `document.documentElement.scrollWidth <= document.documentElement.clientWidth` at both `390×844` and `1440×900`. Horizontal scrolling is permitted **only** inside `.snap-rail` containers.
+- **Spacing Grid:** 4px base (`--space-1: 4px` through `--space-16: 64px`).
+- **Poster Geometry Tokens:** `--track-width: 3px` (vertical track spine & card left accent rail), `--node-size: 28px` (major era/milestone node badge), `--node-size-sm: 14px` (minor timeline dot).
+- **Radii:** `--radius-xs: 2px`, `--radius-sm: 4px` (checkboxes), `--radius-md: 8px` (buttons, inputs, alerts), `--radius-lg: 12px` (comic reading block cards, modals, drawers), `--radius-pill: 999px` (badges, chips, progress tracks), `--radius-full: 9999px` (circular nodes & track dots).
+- **Elevation:** `--shadow-none: none`, `--shadow-card: 0 2px 10px rgba(0, 0, 0, 0.28)` (quiet lift on cards), `--shadow-overlay: 0 18px 44px rgba(0, 0, 0, 0.58)` (drawers/modals/toasts only).
+- **Progress Bars:** `6px` height (`4px` thin variant in sidebar/rail), rounded pill track (`--surface-3`) and fill (`--state-progress` slate-chalk or `--state-completed` emerald).
 
 ---
 
-## 5. Elevation, Radii & Motion
+## 5. Breakpoints, Motion & Z-Index
 
-### 5.1 Elevation (Tonal + Hairline First)
-
-| Token | Value | Use |
-| :--- | :--- | :--- |
-| `--shadow-none` | `none` | Default for all cards, sections, headers, badges. |
-| `--shadow-overlay` | `0 16px 40px rgba(0, 0, 0, 0.56)` | Floating drawers, modals, and toasts only (paired with `1px solid var(--border-hairline)`). |
-
-### 5.2 Border Radii (Restrained Editorial)
-
-- `--radius-xs: 2px` — Lane square/diamond marks, progress bar tracks, keyboard `<kbd>` chips.
-- `--radius-sm: 4px` — Buttons, inputs, badges, classification tags, checkboxes.
-- `--radius-md: 6px` — Reading block cards, convergence bridge banners, swimlane panels.
-- `--radius-lg: 8px` — Modals, drawers, toast containers.
-- `--radius-full: 9999px` — Circle lane dot (`●`), pill state/filter chips only.
-
-### 5.3 Motion & Reduced Motion
-
-- `--ease-standard: cubic-bezier(0.2, 0, 0, 1)` — Decisive, zero-bounce archival motion.
-- `--duration-fast: 120ms` — Hover, active press, checkbox fill, color shift.
-- `--duration-base: 200ms` — Accordion expand, progress bar width transition, tab indicator.
-- `--duration-overlay: 240ms` — Drawer slide, modal fade/scale.
-- **No idle animations:** Zero pulsing, breathing, spinning (except real transient file-parse work), or looping keyframes.
-- **`@media (prefers-reduced-motion: reduce)`:** Collapse all transitions and animations to `0.01ms !important` and disable smooth scrolling.
+- **Breakpoints:** Base `360–639px` (ref `390×844`) · `640px` · `768px` · `1024px` (sticky sidebar + 3-column poster swimlanes) · `1280px` · `1440px` shell cap. Use `overflow-x: clip` on `html`/`body` to preserve `position: sticky` with zero horizontal overflow.
+- **Motion:** `--ease-standard: cubic-bezier(0.2, 0, 0, 1)` · `120ms` fast / `200ms` base / `240ms` overlay · zero idle animations · full `prefers-reduced-motion: reduce` collapse.
+- **Z-Index:** base `0` · sticky `20` · header `30` · backdrop `50` · drawer `60` · modal `70` · toast `80` · skip `100`.
 
 ---
 
-## 6. Z-Index Scale
+## 6. Accessibility Standards (WCAG 2.1 AA)
 
-| Token | Value | Layer |
-| :--- | :---: | :--- |
-| `--z-base` | `0` | Swimlanes, cards, convergence bridges. |
-| `--z-sticky` | `20` | Sticky Era rail/sidebar, sticky lane column headers. |
-| `--z-header` | `30` | Sticky top Header & Global Progress Strip. |
-| `--z-backdrop` | `50` | Drawer / modal dark scrim. |
-| `--z-drawer` | `60` | Level 3 Fine Crossover Drawer, Filter Drawer. |
-| `--z-modal` | `70` | Backup / Import / Export / Reset modal. |
-| `--z-toast` | `80` | Non-blocking polite toast notifications. |
-| `--z-skip` | `100` | Skip-to-content link when focused. |
+1. **Touch Targets:** Minimum `44px × 44px` on all mobile interactive controls (`.btn`, `.btn--icon`, `.chip--interactive`, `.chip--dep`, `.input`, `.select`, `.check-control`, era rail chips, segmented tabs).
+2. **Focus Rings:** `2px solid #7EC4F8` (`--focus-ring`) with `2px` offset on `:focus-visible`.
+3. **Landmarks & Keyboard:** Single `<h1>`, semantic `<header>`/`<nav>`/`<main>`/`<aside>`/`<section>`, `Escape` closes drawers/modals and restores focus, `aria-live="polite"` toasts, `role="alert"` invalid import errors, `role="alertdialog"` destructive resets.
+4. **Non-Color Encoding:** Shape + color + label on tracks; icon + color + label on states; solid vs. dashed border + text on Required vs. Optional crossover chapters.
 
 ---
 
-## 7. Accessibility Standards (WCAG 2.1 AA)
+## 7. Archival Print Reference
 
-1. **Touch Targets (`>= 44px × 44px`)** — All interactive mobile controls (era chips, lane tabs, block actions, issue checkboxes, icon buttons, drawer close, modal buttons, toast dismiss) enforce a minimum hit box of `44px × 44px`. Small visual icons (e.g., `20px` checkbox or `18px` close glyph) sit centered inside a transparent `44px` interactive wrapper.
-2. **Focus Visibility** — Every interactive element exposes `:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }`. Never suppress outlines without a higher-contrast replacement.
-3. **Semantic Landmarks & Headings** — Exactly one `<h1>` per active view (active Era title or app reading guide title). Landmarks: `<header>`, `<nav aria-label="Era navigation">`, `<main id="main-content">`, `<aside>` (desktop sidebar / drawers), `<section aria-labelledby="...">` per Era/Lane.
-4. **Keyboard & Dialogs** — `Escape` closes the top-most drawer or modal and returns focus to the triggering element. Modals trap focus (`role="dialog"`, `aria-modal="true"`; destructive resets use `role="alertdialog"`). Accordions use `aria-expanded` and `aria-controls`.
-5. **Live Announcements** — Progress updates after bulk actions and toasts announce via `aria-live="polite"`; invalid JSON import errors announce via `role="alert"`.
-6. **Non-Color Encoding** — Lane badges include geometric shape + text; state badges include icon + text; required/optional crossover badges include solid/dashed border + text; print checklist uses `[x]` / `[ ]` / `[–]`.
+[`src/styles/print.css`](../../src/styles/print.css) and [`docs/design/print-spec.md`](./print-spec.md) remain unchanged: pure `#FFFFFF` ground, `#111111` ink (`18.88:1`), zero chrome, live `[x]` / `[ ]` / `[–]` markers, `break-inside: avoid` rules.
 
 ---
 
 ## 8. Spoiler-Safe UI Copy Rules
 
-Every user-facing string — headings, helper copy, tooltips, badges, empty states, ARIA labels, and print headers — MUST describe **structure, publishing metadata, or reading order role**, never plot outcomes.
+Every user-facing string describes **structure, publishing metadata, or reading order role** — never narrative twists, character fates, hidden affiliations, or story endings.
 
-| Use (Neutral Structural Copy) | Avoid (Narrative / Spoiler Risk) |
+| Use (Neutral Copy) | Avoid (Spoiler Risk) |
 | :--- | :--- |
-| `"Recommended precursor"` | Naming a future conflict, reversal, or character outcome. |
-| `"Editorial tie-in adjacent to Secret Invasion"` | Explaining which characters are affected or why a reveal occurs. |
-| `"Series continuation"` | Summarizing team changes, hidden identities, or departures. |
-| `"Required crossover chapter"` | Describing battles, casualties, or plot resolutions. |
-| `"Bounded trunk block (Hickman core sequence)"` | Hinting at endings or dimensional outcomes of the finale. |
-| `"Optional extra · Can be skipped without breaking core order"` | Judging narrative quality via plot twists. |
-
----
-
-## 9. Archival Print Parity Reference
-
-See [`docs/design/print-spec.md`](./print-spec.md) and [`src/styles/print.css`](../../src/styles/print.css) for complete `@media print` rules: `#FFFFFF` canvas, `#111111` ink (`18.88:1`), `#4A4A4A` muted ink (`8.86:1`), zero UI chrome, single-column Era → Lane → Block → Issue flow, live `[x]` / `[ ]` / `[–]` markers, `break-inside: avoid`, and cross-lane duplicate prevention (`→ Listed under [primary block]`).
+| `"Up Next · Recommended next chapter in Era 04"` | Naming plot outcomes, character fates, or future reveals. |
+| `"Editorial tie-in adjacent to Secret Invasion"` | Explaining which twist affects a team or character. |
+| `"Series continuation"` | Summarizing team breakups or hidden reveals. |
+| `"Bounded trunk block (Hickman core sequence)"` | Hinting at final outcomes of the saga. |

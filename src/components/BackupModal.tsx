@@ -17,10 +17,7 @@ export interface BackupModalProps {
 }
 
 /**
- * Accessible Backup / Import / Export / Reset modal:
- * - Export downloads versioned JSON backup + optional copy to clipboard.
- * - Import supports both file upload and pasted JSON with preview validation.
- * - Reset/Clear use inline accessible role="alertdialog" confirmations (no window.confirm).
+ * Plain-English Backup & Reset modal (Export, Import preview, inline alertdialog reset).
  */
 export function BackupModal({
   isOpen,
@@ -125,7 +122,7 @@ export function BackupModal({
     anchor.click();
     anchor.remove();
     URL.revokeObjectURL(url);
-    setCopyMessage(`Downloaded ${filename}`);
+    setCopyMessage(`Saved ${filename}`);
   };
 
   const handleCopy = async () => {
@@ -133,12 +130,12 @@ export function BackupModal({
     try {
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
         await navigator.clipboard.writeText(jsonText);
-        setCopyMessage('Copied progress JSON to clipboard.');
+        setCopyMessage('Copied backup to clipboard.');
       } else {
-        setCopyMessage('Clipboard access unavailable; use Download JSON Backup instead.');
+        setCopyMessage('Clipboard unavailable; use Download Backup instead.');
       }
     } catch {
-      setCopyMessage('Clipboard copy blocked; use Download JSON Backup instead.');
+      setCopyMessage('Clipboard blocked; use Download Backup instead.');
     }
   };
 
@@ -152,7 +149,7 @@ export function BackupModal({
       setImportResult(onPreviewImportJson(content));
     };
     reader.onerror = () => {
-      setImportResult({ ok: false, error: 'Could not read selected file.' });
+      setImportResult({ ok: false, error: 'Could not read that file.' });
     };
     reader.readAsText(file);
   };
@@ -184,7 +181,7 @@ export function BackupModal({
       <button
         type="button"
         className="modal-backdrop"
-        aria-label="Close backup and reading data dialog"
+        aria-label="Close backup"
         tabIndex={-1}
         onClick={handleClose}
       />
@@ -198,16 +195,16 @@ export function BackupModal({
       >
         <div className="modal__header">
           <div>
-            <span className="eyebrow">Backup & Reading Data</span>
+            <span className="eyebrow">Save & Restore</span>
             <h2 id={titleId} className="modal__title">
-              Export, Import & Reset
+              Backup
             </h2>
           </div>
           <button
             ref={closeBtnRef}
             type="button"
             className="btn btn--ghost btn--icon"
-            aria-label="Close backup dialog"
+            aria-label="Close dialog"
             onClick={handleClose}
           >
             <span aria-hidden="true">✕</span>
@@ -216,18 +213,18 @@ export function BackupModal({
 
         <div className="modal__body">
           <p className="meta-text">
-            All reading progress persists locally in this browser (<span className="font-mono">localStorage</span>). No backend or account is used.
+            Your reading progress stays on this device. No account or sign-in is needed.
           </p>
 
-          <section className="backup-section" aria-label="Export progress backup">
-            <h3 className="eyebrow">Export</h3>
+          <section className="backup-section" aria-label="Save backup">
+            <h3 className="eyebrow">Save a Backup</h3>
             <p className="meta-text font-mono tabular-nums">
-              {globalProgress.read} unique issues read · {globalProgress.skippedBlocks} skipped
-              block{globalProgress.skippedBlocks === 1 ? '' : 's'} · Schema v1.0.0
+              {globalProgress.read} issues read · {globalProgress.skippedBlocks} block
+              {globalProgress.skippedBlocks === 1 ? '' : 's'} skipped
             </p>
             <div className="backup-actions">
               <button type="button" className="btn btn--primary btn--compact" onClick={handleDownload}>
-                Download JSON Backup
+                Download Backup
               </button>
               <button type="button" className="btn btn--secondary btn--compact" onClick={handleCopy}>
                 Copy JSON
@@ -240,11 +237,11 @@ export function BackupModal({
             )}
           </section>
 
-          <section className="backup-section" aria-label="Import progress backup">
-            <h3 className="eyebrow">Import (Validate Before Applying)</h3>
+          <section className="backup-section" aria-label="Restore backup">
+            <h3 className="eyebrow">Restore from Backup</h3>
             <div className="backup-file-row">
               <label htmlFor={fileInputId} className="meta-text">
-                Choose a <span className="font-mono">.json</span> backup file or paste JSON below:
+                Pick a <span className="font-mono">.json</span> backup file or paste it below:
               </label>
               <input
                 id={fileInputId}
@@ -256,7 +253,7 @@ export function BackupModal({
             </div>
 
             <label htmlFor={textareaId} className="sr-only">
-              Paste progress backup JSON
+              Paste backup JSON
             </label>
             <textarea
               id={textareaId}
@@ -276,15 +273,15 @@ export function BackupModal({
                 disabled={importText.trim().length === 0}
                 onClick={handleValidate}
               >
-                Validate Preview
+                Preview Backup
               </button>
             </div>
 
             {importResult && !importResult.ok && (
               <div className="alert alert--danger" role="alert">
                 <span>
-                  Import could not be validated: {importResult.error} Your current progress was not
-                  modified.
+                  That backup could not be read: {importResult.error} Your progress was not
+                  changed.
                 </span>
               </div>
             )}
@@ -292,12 +289,14 @@ export function BackupModal({
             {importResult && importResult.ok && (
               <div className="backup-preview" role="status" aria-live="polite">
                 <p className="meta-text font-mono tabular-nums">
-                  Ready to import: {importResult.progress.readIssueIds.length} read issues ·{' '}
-                  {importResult.progress.skippedBlockIds.length} skipped blocks ·{' '}
-                  {importResult.progress.preservedUnknownIds.length} unknown preserved
+                  {importResult.progress.readIssueIds.length} read issues ·{' '}
+                  {importResult.progress.skippedBlockIds.length} skipped blocks
+                  {importResult.progress.preservedUnknownIds.length > 0
+                    ? ` · ${importResult.progress.preservedUnknownIds.length} extra kept`
+                    : ''}
                 </p>
                 <p className="meta-text">
-                  Active era:{' '}
+                  Starting era:{' '}
                   {eraById.get(importResult.progress.activeEraId)?.title ??
                     importResult.progress.activeEraId}
                 </p>
@@ -316,22 +315,22 @@ export function BackupModal({
                     className="btn btn--primary btn--compact"
                     onClick={handleApplyImport}
                   >
-                    Apply Imported Data
+                    Restore Progress
                   </button>
                   <button
                     type="button"
                     className="btn btn--outline btn--compact"
                     onClick={() => setImportResult(null)}
                   >
-                    Cancel Preview
+                    Cancel
                   </button>
                 </div>
               </div>
             )}
           </section>
 
-          <section className="backup-section" aria-label="Reset progress controls">
-            <h3 className="eyebrow">Reset Controls</h3>
+          <section className="backup-section" aria-label="Reset progress">
+            <h3 className="eyebrow">Reset</h3>
             {pendingReset === null ? (
               <div className="backup-actions">
                 <button
@@ -339,14 +338,14 @@ export function BackupModal({
                   className="btn btn--secondary btn--compact"
                   onClick={() => setPendingReset('baseline')}
                 >
-                  Reset to Baseline ({baselineIssueCount} issues)
+                  Reset to Starter ({baselineIssueCount})
                 </button>
                 <button
                   type="button"
                   className="btn btn--danger-ghost btn--compact"
                   onClick={() => setPendingReset('clear')}
                 >
-                  Clear All Progress (0 issues)
+                  Clear All (0)
                 </button>
               </div>
             ) : (
@@ -355,16 +354,14 @@ export function BackupModal({
                 role="alertdialog"
                 aria-modal="false"
                 aria-label={
-                  pendingReset === 'baseline'
-                    ? 'Confirm reset to initial baseline'
-                    : 'Confirm clear all progress'
+                  pendingReset === 'baseline' ? 'Confirm reset to starter progress' : 'Confirm clear all progress'
                 }
               >
                 <div className="backup-confirm">
                   <p>
                     {pendingReset === 'baseline'
-                      ? `Replace your current ${globalProgress.read} read issue(s) with the initial ${baselineIssueCount}-issue baseline?`
-                      : `Clear all ${globalProgress.read} read issue(s) and ${globalProgress.skippedBlocks} skipped block(s) to 0?`}
+                      ? `Reset your ${globalProgress.read} read issue(s) back to the starting ${baselineIssueCount} issues?`
+                      : `Clear all ${globalProgress.read} read issue(s) and ${globalProgress.skippedBlocks} skipped block(s)?`}
                   </p>
                   <div className="backup-actions">
                     <button

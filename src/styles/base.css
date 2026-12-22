@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Comic Manager — Base Styles & Reusable Editorial Primitives
+   Comic Manager — Base Styles & Infographic Comic Map Primitives
    Mobile-first (360-390px) -> 1440px+, Vanilla CSS only, zero overflow.
    Requires tokens.css loaded first.
    ========================================================================== */
@@ -190,10 +190,10 @@ kbd {
   }
 }
 
-/* Subtle dark-editorial scrollbars */
+/* Subtle obsidian poster scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--border-hairline) transparent;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 ::-webkit-scrollbar {
@@ -206,8 +206,8 @@ kbd {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: var(--border-hairline);
-  border-radius: var(--radius-full);
+  background-color: var(--border-strong);
+  border-radius: var(--radius-pill);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -248,7 +248,7 @@ kbd {
   font-size: var(--text-ui);
   font-weight: var(--weight-semibold);
   text-decoration: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   transform: translateY(-200%);
   transition: transform var(--duration-fast) var(--ease-standard);
 }
@@ -298,7 +298,7 @@ kbd {
 }
 
 /* --------------------------------------------------------------------------
-   7. Buttons (>= 44x44px touch targets on mobile/touch)
+   7. Buttons (Smooth 8px corners, >= 44x44px mobile targets, crisp icon ink)
    -------------------------------------------------------------------------- */
 .btn {
   display: inline-flex;
@@ -307,7 +307,7 @@ kbd {
   gap: var(--space-2);
   min-height: var(--touch-target-min);
   padding: 0 var(--space-4);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   border: 1px solid transparent;
   font-size: var(--text-ui);
   font-weight: var(--weight-medium);
@@ -320,6 +320,11 @@ kbd {
     color var(--duration-fast) var(--ease-standard);
 }
 
+.btn svg {
+  color: currentColor;
+  flex: 0 0 auto;
+}
+
 .btn--primary {
   background-color: var(--action-primary-bg);
   color: var(--action-primary-ink);
@@ -328,17 +333,37 @@ kbd {
 
 .btn--primary:hover:not(:disabled) {
   background-color: var(--action-primary-hover);
+  color: var(--action-primary-ink);
+}
+
+.btn--primary:active:not(:disabled) {
+  background-color: var(--action-primary-active);
+  color: var(--action-primary-ink);
 }
 
 .btn--secondary {
-  background-color: var(--surface-3);
+  background-color: var(--action-secondary-bg);
   border-color: var(--border-hairline);
-  color: var(--ink-primary);
+  color: var(--action-secondary-ink);
 }
 
 .btn--secondary:hover:not(:disabled) {
-  background-color: #2f343e;
-  border-color: var(--border-control);
+  background-color: var(--action-secondary-hover);
+  border-color: var(--border-strong);
+  color: var(--action-secondary-ink);
+}
+
+.btn--completed {
+  background-color: var(--action-completed-bg);
+  border-color: var(--action-completed-border);
+  color: var(--action-completed-ink);
+  font-weight: var(--weight-semibold);
+}
+
+.btn--completed:hover:not(:disabled) {
+  background-color: var(--action-completed-hover);
+  border-color: var(--state-completed);
+  color: var(--action-completed-ink);
 }
 
 .btn--ghost {
@@ -354,23 +379,25 @@ kbd {
 
 .btn--outline {
   background-color: transparent;
-  border-color: var(--border-hairline);
-  color: var(--ink-secondary);
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
 }
 
 .btn--outline:hover:not(:disabled) {
+  background-color: var(--action-secondary-bg);
   border-color: var(--border-control);
   color: var(--ink-primary);
 }
 
 .btn--danger {
   background-color: var(--danger-solid-bg);
-  color: var(--ink-primary);
+  color: var(--action-primary-ink);
   font-weight: var(--weight-semibold);
 }
 
 .btn--danger:hover:not(:disabled) {
   background-color: var(--danger-solid-hover);
+  color: var(--action-primary-ink);
 }
 
 .btn--danger-ghost {
@@ -381,6 +408,7 @@ kbd {
 
 .btn--danger-ghost:hover:not(:disabled) {
   background-color: var(--danger-bg);
+  color: var(--danger-text);
 }
 
 .btn--icon {
@@ -415,7 +443,7 @@ kbd {
   padding: var(--space-2) var(--space-3);
   background-color: var(--surface-3);
   border: 1px solid var(--border-control);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   color: var(--ink-primary);
   font-size: var(--text-ui);
   transition: border-color var(--duration-fast) var(--ease-standard);
@@ -447,7 +475,7 @@ kbd {
 }
 
 /* --------------------------------------------------------------------------
-   9. Geometric Lane Shapes (Always rendered alongside text labels)
+   9. Geometric Track Shapes (Always rendered alongside text labels)
    -------------------------------------------------------------------------- */
 .lane-shape {
   display: inline-block;
@@ -458,7 +486,7 @@ kbd {
 .lane-shape--bendis {
   width: 9px;
   height: 9px;
-  border-radius: 1px;
+  border-radius: 2px;
   background-color: var(--lane-bendis);
 }
 
@@ -479,15 +507,15 @@ kbd {
 }
 
 /* --------------------------------------------------------------------------
-   10. Badges (Lanes, Reading States, Classifications, Crossover Roles)
+   10. Pill Badges (Tracks, Reading States, Classifications, Crossover Roles)
    -------------------------------------------------------------------------- */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 24px;
-  padding: 2px var(--space-2);
-  border-radius: var(--radius-sm);
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border-hairline);
   background-color: var(--surface-3);
   color: var(--ink-secondary);
@@ -518,7 +546,7 @@ kbd {
 
 .badge--state-unread {
   background-color: var(--state-unread-bg);
-  border-color: var(--border-hairline);
+  border-color: var(--border-strong);
   color: var(--state-unread-text);
 }
 
@@ -560,21 +588,21 @@ kbd {
 .badge--optional {
   background-color: transparent;
   border-style: dashed;
-  border-color: var(--border-hairline);
+  border-color: var(--border-strong);
   color: var(--ink-tertiary);
   text-transform: uppercase;
   letter-spacing: var(--tracking-eyebrow);
 }
 
 /* --------------------------------------------------------------------------
-   11. Chips (Dependencies, Cross-Lane Refs, Filter Toggles)
+   11. Pill Chips (Dependencies, Cross-Lane Refs, Filter Toggles)
    -------------------------------------------------------------------------- */
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px var(--space-2);
-  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border-hairline);
   background-color: var(--surface-1);
   color: var(--ink-secondary);
@@ -584,10 +612,15 @@ kbd {
   max-width: 100%;
 }
 
+.chip svg {
+  color: currentColor;
+  flex: 0 0 auto;
+}
+
 .chip--interactive {
   min-height: var(--touch-target-min);
   padding: 0 var(--space-3);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-pill);
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-standard),
@@ -608,10 +641,16 @@ kbd {
   font-weight: var(--weight-semibold);
 }
 
+.chip--active:hover {
+  background-color: var(--action-primary-hover);
+  border-color: var(--action-primary-hover);
+  color: var(--action-primary-ink);
+}
+
 .chip--xref {
   background-color: var(--surface-recessed);
   border-style: dashed;
-  border-color: var(--border-hairline);
+  border-color: var(--border-strong);
   color: var(--ink-secondary);
 }
 
@@ -639,7 +678,7 @@ kbd {
 }
 
 /* --------------------------------------------------------------------------
-   12. Progress Bars (Orthogonal State Fill or Subtle Lane Fill)
+   12. Progress Bars (6px rounded pill track)
    -------------------------------------------------------------------------- */
 .progress {
   display: flex;
@@ -651,21 +690,21 @@ kbd {
 .progress__track {
   position: relative;
   flex: 1 1 auto;
-  height: 5px;
-  background-color: var(--border-hairline);
-  border-radius: var(--radius-xs);
+  height: 6px;
+  background-color: var(--surface-3);
+  border-radius: var(--radius-pill);
   overflow: hidden;
 }
 
 .progress__track--thin {
-  height: 3px;
+  height: 4px;
 }
 
 .progress__fill {
   height: 100%;
   width: 0%;
   background-color: var(--state-progress);
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-pill);
   transition:
     width var(--duration-base) var(--ease-standard),
     background-color var(--duration-fast) var(--ease-standard);
@@ -774,7 +813,7 @@ kbd {
   justify-content: space-between;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border-hairline);
   background-color: var(--surface-2);
   color: var(--ink-primary);
@@ -794,18 +833,19 @@ kbd {
 }
 
 /* --------------------------------------------------------------------------
-   15. Reading-Block & Lane Structural Baseline (Max 2 Nested Depths)
-       Depth 0: --surface-canvas
-       Depth 1: Swimlane / Era panel (--surface-1)
-       Depth 2: Reading block card (--surface-2)
+   15. Reading-Block Poster Card Baseline (Smooth 12px, Subtle Lift)
+       Depth 0: --surface-canvas (#0D1117)
+       Depth 1: Header / Sidebar / Track rails (--surface-1)
+       Depth 2: Comic reading block card (--surface-2)
    -------------------------------------------------------------------------- */
 .block-card {
   position: relative;
   background-color: var(--surface-2);
   border: 1px solid var(--border-hairline);
-  border-left-width: 3px;
-  border-radius: var(--radius-md);
+  border-left-width: var(--track-width);
+  border-radius: var(--radius-lg);
   padding: var(--space-4);
+  box-shadow: var(--shadow-card);
   min-width: 0;
 }
 
@@ -830,6 +870,7 @@ kbd {
   border-style: dashed;
   border-left-style: solid;
   border-left-color: var(--state-skipped);
+  box-shadow: var(--shadow-none);
 }
 
 .block-card--skipped .block-card__title {
@@ -854,7 +895,7 @@ kbd {
   }
 }
 
-/* Highlight flash when following dependency/continue jump links */
+/* Highlight ring when following dependency/continue jump links */
 .jump-target:focus,
 .jump-target--active {
   outline: 2px solid var(--focus-ring);

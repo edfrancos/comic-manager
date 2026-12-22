@@ -1,0 +1,402 @@
+/* ==========================================================================
+   Comic Manager — Archival Print / PDF Stylesheet
+   Implements docs/design/print-spec.md.
+   Black-on-white, zero UI chrome, live [x] / [ ] / [–] reading status markers.
+   ========================================================================== */
+
+@page {
+  size: auto;
+  margin: 14mm 12mm 16mm 12mm;
+}
+
+@media print {
+  /* ------------------------------------------------------------------------
+     1. Force Pure Light Archival Ground & High-Contrast Ink
+     ------------------------------------------------------------------------ */
+  :root {
+    color-scheme: light;
+    --surface-canvas: #ffffff;
+    --surface-recessed: #ffffff;
+    --surface-1: #ffffff;
+    --surface-2: #ffffff;
+    --surface-3: #ffffff;
+    --ink-primary: #111111;
+    --ink-secondary: #4a4a4a;
+    --ink-tertiary: #4a4a4a;
+    --border-hairline: #999999;
+    --border-subtle: #cccccc;
+    --border-control: #333333;
+  }
+
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html,
+  body {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 9pt !important;
+    line-height: 1.35 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Strip All Interactive UI Chrome
+     ------------------------------------------------------------------------ */
+  .no-print,
+  [data-print="hide"],
+  .skip-link,
+  .screen-only,
+  .app-header__actions,
+  .era-rail,
+  .era-sidebar,
+  .view-toggle,
+  .lane-tabs,
+  .filter-bar,
+  .search-bar,
+  [role="search"],
+  .modal,
+  .modal-backdrop,
+  .drawer,
+  .drawer-backdrop,
+  .backdrop,
+  .toast-region,
+  .block-card__actions,
+  .check-control,
+  input[type="checkbox"],
+  input[type="search"],
+  select,
+  textarea,
+  nav,
+  aside.sidebar {
+    display: none !important;
+  }
+
+  /* Keep primary reading links readable without appending raw URLs */
+  a {
+    color: #111111 !important;
+    text-decoration: none !important;
+  }
+
+  a[href]::after {
+    content: none !important;
+  }
+
+  /* Reset sticky/fixed positioning and scrollable clipping */
+  header,
+  main,
+  section,
+  article,
+  aside,
+  .app-shell,
+  .swimlane-grid,
+  .era-section,
+  .lane-column,
+  .checklist-panel {
+    position: static !important;
+    max-height: none !important;
+    max-width: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  /* Expand collapsed issue checklists when marked printable */
+  .checklist-panel[hidden],
+  [data-print-expand="true"][hidden] {
+    display: block !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Reveal Print-Only Archival Masthead, Legend & Status Markers
+     ------------------------------------------------------------------------ */
+  .print-only {
+    display: block !important;
+  }
+
+  .print-only-inline,
+  .print-marker {
+    display: inline !important;
+    font-family: var(--font-mono) !important;
+    font-size: 8pt !important;
+    font-weight: 500 !important;
+    color: #111111 !important;
+    font-variant-numeric: tabular-nums;
+    white-space: pre;
+    margin-right: 4pt;
+  }
+
+  /* Fallback CSS markers when a printable element supplies data-print-status
+     without rendering a dedicated .print-marker child (never use both). */
+  [data-print-status="completed"]::before {
+    content: "[x] ";
+    font-family: var(--font-mono);
+    font-size: 8pt;
+    color: #111111;
+    white-space: pre;
+  }
+
+  [data-print-status="unread"]::before,
+  [data-print-status="in-progress"]::before {
+    content: "[ ] ";
+    font-family: var(--font-mono);
+    font-size: 8pt;
+    color: #111111;
+    white-space: pre;
+  }
+
+  [data-print-status="skipped"]::before {
+    content: "[–] ";
+    font-family: var(--font-mono);
+    font-size: 8pt;
+    color: #4a4a4a;
+    white-space: pre;
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Archival Masthead & Typography Scale (pt)
+     ------------------------------------------------------------------------ */
+  .print-masthead {
+    display: block !important;
+    margin: 0 0 10pt 0 !important;
+    padding: 0 0 8pt 0 !important;
+    border-bottom: 1.5pt solid #111111 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-masthead__title {
+    font-family: var(--font-display) !important;
+    font-size: 18pt !important;
+    font-weight: 700 !important;
+    line-height: 1.05 !important;
+    letter-spacing: 0.02em !important;
+    text-transform: uppercase !important;
+    color: #111111 !important;
+    margin: 0 0 3pt 0 !important;
+  }
+
+  .print-masthead__meta {
+    font-family: var(--font-mono) !important;
+    font-size: 7.5pt !important;
+    color: #4a4a4a !important;
+    font-variant-numeric: tabular-nums;
+    margin: 2pt 0 !important;
+  }
+
+  .print-legend {
+    font-family: var(--font-mono) !important;
+    font-size: 7.5pt !important;
+    color: #111111 !important;
+    margin-top: 4pt !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  .era-section__header,
+  .lane-section__header,
+  .crossover-section__header {
+    color: #111111 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .era-section {
+    display: block !important;
+    margin: 0 0 12pt 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .era-section__header {
+    font-family: var(--font-display) !important;
+    font-size: 13pt !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    margin: 12pt 0 6pt 0 !important;
+    padding-bottom: 2.5pt !important;
+    border-bottom: 1pt solid #111111 !important;
+  }
+
+  /* Stack swimlanes cleanly in a single print column for Letter & A4 parity */
+  .swimlane-grid {
+    display: block !important;
+  }
+
+  .lane-column,
+  .lane-section {
+    display: block !important;
+    margin: 0 0 8pt 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .lane-section__header {
+    font-family: var(--font-sans) !important;
+    font-size: 8.5pt !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: #111111 !important;
+    margin: 6pt 0 4pt 0 !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Reading Blocks, Badges, Crossovers & Pagination Safety
+     ------------------------------------------------------------------------ */
+  .block-card,
+  .reading-block {
+    display: block !important;
+    margin: 0 0 6pt 0 !important;
+    padding: 6pt 8pt !important;
+    border: 0.75pt solid #333333 !important;
+    border-radius: 0 !important;
+    color: #111111 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .block-card--long,
+  .reading-block--long {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .block-card--skipped,
+  .reading-block--skipped {
+    border-style: dashed !important;
+    border-color: #666666 !important;
+    color: #4a4a4a !important;
+  }
+
+  .block-card--skipped .block-card__title {
+    color: #4a4a4a !important;
+    text-decoration: line-through !important;
+  }
+
+  .block-card__title {
+    font-size: 9.5pt !important;
+    font-weight: 600 !important;
+    color: #111111 !important;
+  }
+
+  .badge,
+  .chip {
+    display: inline-block !important;
+    min-height: 0 !important;
+    padding: 0.5pt 3pt !important;
+    border: 0.5pt solid #4a4a4a !important;
+    border-radius: 0 !important;
+    color: #111111 !important;
+    font-size: 6.75pt !important;
+    line-height: 1.25 !important;
+    margin-right: 3pt !important;
+  }
+
+  .badge--optional {
+    border-style: dashed !important;
+    color: #4a4a4a !important;
+  }
+
+  .lane-shape {
+    display: none !important; /* Plain B&W label/prefix handles monochrome clarity */
+  }
+
+  .progress__track {
+    display: none !important; /* Numeric x/y fractions communicate live state in print */
+  }
+
+  .progress__label,
+  .meta-text,
+  .eyebrow {
+    color: #4a4a4a !important;
+    font-size: 7.5pt !important;
+  }
+
+  .convergence-banner,
+  .crossover-block {
+    display: block !important;
+    margin: 6pt 0 !important;
+    padding: 5pt 8pt !important;
+    border: 1pt solid #111111 !important;
+    border-radius: 0 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .issue-checklist,
+  .crossover-list {
+    margin: 4pt 0 0 0 !important;
+    padding: 3pt 0 0 0 !important;
+    border-top: 0.5pt solid #999999 !important;
+  }
+
+  .issue-checklist--compact {
+    column-count: 2;
+    column-gap: 12pt;
+  }
+
+  .issue-row,
+  .crossover-step {
+    display: block !important;
+    font-size: 8pt !important;
+    line-height: 1.35 !important;
+    padding: 1.5pt 0 !important;
+    border-top: 0.5pt solid #dddddd !important;
+    color: #111111 !important;
+    font-variant-numeric: tabular-nums;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .issue-row:first-child,
+  .crossover-step:first-child {
+    border-top: 0 !important;
+  }
+
+  .issue-row--skipped,
+  .crossover-step--skipped {
+    color: #4a4a4a !important;
+    text-decoration: line-through !important;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-footer {
+    margin-top: 12pt !important;
+    padding-top: 4pt !important;
+    border-top: 0.5pt solid #999999 !important;
+    font-family: var(--font-mono) !important;
+    font-size: 7pt !important;
+    color: #4a4a4a !important;
+  }
+}

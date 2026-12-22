@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Comic Manager — Design Tokens (Editorial Dark Archive)
+   Vanilla CSS Custom Properties Only (ADR-002; no TailwindCSS).
+   Offline-safe system font fallbacks. Optional Google Fonts <link> for
+   index.html (Barlow Condensed 600/700, Inter 400-700, JetBrains Mono 400/500):
+     <link rel="preconnect" href="https://fonts.googleapis.com" />
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+   Breakpoint Reference (CSS media queries require literal px values):
+     Base (mobile-first): 360px - 639px (reference: 390x844)
+     Large phone:         @media (min-width: 640px)
+     Tablet:              @media (min-width: 768px)
+     Desktop swimlanes:   @media (min-width: 1024px)
+     Wide desktop:        @media (min-width: 1280px)
+     Reference shell cap: @media (min-width: 1440px)
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ------------------------------------------------------------------------
+     1. Surfaces, Canvas & Borders (Warm Charcoal-Ink Archive)
+     ------------------------------------------------------------------------ */
+  --surface-canvas: #111214;
+  --surface-recessed: #16181c;
+  --surface-1: #181a1e;
+  --surface-2: #202329;
+  --surface-3: #262a32;
+  --surface-scrim: rgba(9, 10, 12, 0.76);
+
+  --border-hairline: #2e333e;
+  --border-subtle: #252932;
+  --border-control: #6b7385; /* WCAG 1.4.11 >= 3.0:1 across all 4 surfaces */
+  --focus-ring: #f2f0eb;
+
+  /* ------------------------------------------------------------------------
+     2. Typography Inks (All WCAG 2.1 AA >= 4.5:1 across all 4 dark surfaces)
+     ------------------------------------------------------------------------ */
+  --ink-primary: #f2f0eb;   /* 12.63:1 - 16.46:1 */
+  --ink-secondary: #a6aab4; /*  6.19:1 -  8.06:1 */
+  --ink-tertiary: #8e94a0;  /*  4.72:1 -  6.15:1 */
+  --ink-inverse: #111214;
+
+  /* ------------------------------------------------------------------------
+     3. Semantic Lane Encoding (Always paired with shape + text label)
+        - Bendis / Avengers:     solid square  (■)
+        - Hickman / Secret Wars: diamond 45deg (◆)
+        - Origins & Supporting:  circle        (●)
+     Note: Base crimson/cerulean are for non-text marks/stripes (>= 3.0:1);
+           always use -text tokens for small text labels (>= 4.5:1 AA).
+     ------------------------------------------------------------------------ */
+  --lane-bendis: #d94b43;
+  --lane-bendis-text: #f08c86;       /* 5.19:1+ on tinted badges, 6.03:1+ on surfaces */
+  --lane-bendis-bg: rgba(217, 75, 67, 0.14);
+  --lane-bendis-border: rgba(217, 75, 67, 0.36);
+
+  --lane-hickman: #d4a13e;
+  --lane-hickman-text: #e3ba66;      /* 5.89:1+ on tinted badges, 7.87:1+ on surfaces */
+  --lane-hickman-bg: rgba(212, 161, 62, 0.14);
+  --lane-hickman-border: rgba(212, 161, 62, 0.36);
+
+  --lane-origins: #4b92c4;
+  --lane-origins-text: #72b0dc;      /* 4.90:1+ on tinted badges, 6.14:1+ on surfaces */
+  --lane-origins-bg: rgba(75, 146, 196, 0.14);
+  --lane-origins-border: rgba(75, 146, 196, 0.36);
+
+  /* ------------------------------------------------------------------------
+     4. Reading State Tokens (Always paired with icon + text label)
+        Orthogonal to lane hues: muted slate -> bone-chalk -> muted sage.
+     ------------------------------------------------------------------------ */
+  --state-unread: #8e94a0;
+  --state-unread-text: #a6aab4;
+  --state-unread-bg: transparent;
+
+  --state-progress: #dfdad0;
+  --state-progress-text: #dfdad0;    /* 8.31:1 on tinted badge */
+  --state-progress-bg: rgba(223, 218, 208, 0.12);
+  --state-progress-border: rgba(223, 218, 208, 0.32);
+
+  --state-completed: #4ea87c;
+  --state-completed-text: #6bc096;   /* 5.15:1+ on tinted badges, 6.58:1+ on surfaces */
+  --state-completed-bg: rgba(78, 168, 124, 0.14);
+  --state-completed-border: rgba(78, 168, 124, 0.36);
+
+  --state-skipped: #8e94a0;
+  --state-skipped-text: #b2b7c2;     /* 6.31:1 on tinted badge */
+  --state-skipped-bg: rgba(142, 148, 160, 0.14);
+  --state-skipped-border: rgba(142, 148, 160, 0.32);
+
+  /* ------------------------------------------------------------------------
+     5. Actions & Feedback Tokens
+     ------------------------------------------------------------------------ */
+  --action-primary-bg: #f2f0eb;
+  --action-primary-hover: #dedad0;
+  --action-primary-ink: #111214;
+
+  --danger-solid-bg: #b93a33;        /* 4.96:1 with #f2f0eb */
+  --danger-solid-hover: #a2312b;
+  --danger-text: #f08c86;
+  --danger-bg: rgba(217, 75, 67, 0.12);
+  --danger-border: rgba(217, 75, 67, 0.38);
+
+  --warning-text: #e3ba66;
+  --warning-bg: rgba(212, 161, 62, 0.12);
+  --warning-border: rgba(212, 161, 62, 0.38);
+
+  /* ------------------------------------------------------------------------
+     6. Print Reference Tokens (Applied cleanly inside @media print)
+     ------------------------------------------------------------------------ */
+  --print-bg: #ffffff;
+  --print-ink: #111111;
+  --print-muted: #4a4a4a;
+  --print-border: #333333;
+  --print-rule: #999999;
+
+  /* ------------------------------------------------------------------------
+     7. Typography Families & Scale
+     ------------------------------------------------------------------------ */
+  --font-display: "Barlow Condensed", "Oswald", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  --text-display: clamp(1.75rem, 3vw, 2.35rem);
+  --text-era: 1.5rem;
+  --text-lane: 1.125rem;
+  --text-title: 1.0625rem;
+  --text-body: 0.9375rem;
+  --text-ui: 0.875rem;
+  --text-meta: 0.8125rem;
+  --text-code: 0.75rem;
+  --text-eyebrow: 0.6875rem;
+
+  --leading-tight: 1.08;
+  --leading-snug: 1.25;
+  --leading-ui: 1.4;
+  --leading-body: 1.5;
+
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+  --tracking-eyebrow: 0.08em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ------------------------------------------------------------------------
+     8. Spacing Scale (4px Base Grid)
+     ------------------------------------------------------------------------ */
+  --space-0: 0;
+  --space-1: 0.25rem;  /*  4px */
+  --space-2: 0.5rem;   /*  8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+
+  /* ------------------------------------------------------------------------
+     9. Layout Dimensions & Accessibility Targets
+     ------------------------------------------------------------------------ */
+  --touch-target-min: 44px;
+  --container-max: 1440px;
+  --linear-max: 780px;
+  --measure-prose: 65ch;
+  --gutter-mobile: var(--space-4);
+  --gutter-tablet: var(--space-6);
+  --header-height: 6.5rem;
+  --sidebar-width: 252px;
+  --sidebar-width-wide: 268px;
+  --drawer-width: 500px;
+  --modal-max-width: 560px;
+
+  /* ------------------------------------------------------------------------
+     10. Radii & Elevation (Restrained Editorial — Zero Glow)
+     ------------------------------------------------------------------------ */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  --shadow-none: none;
+  --shadow-overlay: 0 16px 40px rgba(0, 0, 0, 0.56);
+
+  /* ------------------------------------------------------------------------
+     11. Transitions & Motion
+     ------------------------------------------------------------------------ */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-overlay: 240ms;
+
+  /* ------------------------------------------------------------------------
+     12. Z-Index Layers
+     ------------------------------------------------------------------------ */
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-backdrop: 50;
+  --z-drawer: 60;
+  --z-modal: 70;
+  --z-toast: 80;
+  --z-skip: 100;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-overlay: 0.01ms;
+  }
+}

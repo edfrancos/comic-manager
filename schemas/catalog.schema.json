@@ -74,7 +74,7 @@
           ]
         },
         "volumeLabel": {
-          "type": "string"
+          "type": ["string", "null"]
         },
         "primaryCreators": {
           "type": "array",
@@ -93,6 +93,26 @@
         }
       }
     },
+    "guideAppearance": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["guideId", "section", "rawEntry"],
+      "properties": {
+        "guideId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section": {
+          "type": "string"
+        },
+        "rawEntry": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
     "catalogIssue": {
       "type": "object",
       "additionalProperties": true,
@@ -108,7 +128,7 @@
           "type": "string"
         },
         "volumeLabel": {
-          "type": "string"
+          "type": ["string", "null"]
         },
         "issueNumber": {
           "type": "string",
@@ -125,16 +145,78 @@
           "minimum": 1939,
           "maximum": 2100
         },
+        "publicationYear": {
+          "type": "integer",
+          "minimum": 1939,
+          "maximum": 2100
+        },
         "format": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "ongoing",
+            "limited",
+            "one-shot",
+            "annual",
+            "special",
+            "giant-size",
+            "fcbd"
+          ]
         },
         "subtitle": {
-          "type": "string"
+          "type": ["string", "null"]
         },
         "creators": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": true,
+              "properties": {
+                "writers": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "artists": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "classification": {
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "core-series",
+            "necessary-tie-in",
+            "volume-completion-candidate",
+            "pre-approved-addition",
+            "core",
+            "essential-precursor",
+            "volume-completion",
+            "optional"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "minLength": 1,
+          "examples": ["verified", "tentative", "inferred"]
+        },
+        "guideAppearances": {
           "type": "array",
           "items": {
-            "type": "string"
+            "$ref": "#/$defs/guideAppearance"
           }
         },
         "notes": {

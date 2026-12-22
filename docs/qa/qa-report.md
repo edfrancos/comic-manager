@@ -1,8 +1,9 @@
-# Phase 7 Independent QA Verification Report
+# Infographic Comic Map & Up Next — QA Verification Report
 
 **Project:** Comic Manager (`edfrancos/comic-manager`)
 **Agent:** `qa-engineer`
 **Date:** 2026-12-22
+**Design Pass:** Infographic Comic Map + Clear "Up Next" Guide (Obsidian Poster palette `#0D1117`, crimson primary buttons `#C9342D`, vertical timeline spines, plain-English copy)
 **Target Build:** `dist/` served via `vite preview --port 4173 --strictPort --host 127.0.0.1`
 **Browser:** Preinstalled Google Chrome (`/usr/bin/google-chrome`)
 **Status:** APPROVED
@@ -13,15 +14,18 @@
 
 | Check | Command | Result | Details |
 | :--- | :--- | :--- | :--- |
-| Unit & Dataset Integrity | `npm run test:unit` | **PASS** | 5/5 test files, **46/46 tests passed** (2.47s) |
-| Playwright E2E, Responsive, `axe-core`, Print | `npm run test:e2e` | **PASS** | **9/9 tests passed** (39.6s) — 0 failures, 0 flaky retries |
+| Unit & Dataset Integrity | `npm run test:unit` | **PASS** | 5/5 test files, **46/46 tests passed** (2.48s) |
+| Playwright E2E, Responsive, `axe-core`, Print | `npm run test:e2e` | **PASS** | **9/9 tests passed** (41.7s) — 0 failures, 0 flaky retries |
 | Test Lint | `npx eslint tests` | **PASS** | 0 errors, 0 warnings (`EXIT 0`) |
 | TypeScript Typecheck | `npx tsc --noEmit` | **PASS** | 0 errors (`EXIT 0`) |
-| `axe-core` WCAG Audit | Inside Playwright (`v4.14.1`) | **PASS** | **0 violations** across all 6 desktop & mobile states (0 critical, 0 serious, 0 moderate, 0 minor) |
-| Overflow & Touch Targets | Desktop `1440×900`, Mobile `390×844` | **PASS** | **0 horizontal overflow**, **0 primary mobile controls below `44×44px`** |
-| Leftover Preview Processes | `ps -ef \| grep '[v]ite preview'` | **PASS** | Zero leftover preview processes |
+| `axe-core` WCAG & Contrast Audit | Inside Playwright (`v4.14.1`) | **PASS** | **0 critical, 0 serious, 0 contrast violations** across all 8 audited states (1 non-blocking `moderate` `heading-order` advisory on `mobile-era-04`, logged in Section 4) |
+| Horizontal Overflow | Desktop `1440×900`, Mobile `390×844` | **PASS** | **0 overflow** across all audited views, drawers, modals, and panels |
+| Mobile Tap Targets | Mobile `390×844` (`>= 44×44px`) | **PASS** | **`below44=0`** (`details=[]`) |
+| Archival `@media print` View | `page.emulateMedia({ media: 'print' })` | **PASS** | All `.no-print` elements (including `.up-next.no-print` and `.era-section.no-print`) hidden; pure B&W 12-era + 4 required crossover checklist with live `[x]` markers |
 
-All previously filed defects (**QA-001**, **QA-002**, **QA-003**) have been fixed by their owning agents and verified resolved on the rebuilt production bundle. **Release approved.**
+Zero critical and zero major defects found. **Release approved.**
+
+*(Environment note: A pre-existing `vite preview --host 127.0.0.1 --port 4179 --strictPort` process [PID 63766] triggered Vite 8's `vite:command-lock` on default `npm run test:e2e`. Without modifying `playwright.config.ts` or terminating PID 63766, Playwright ran cleanly against a temporary `127.0.0.1:4173` preview server launched with `--bypass-lock` and reaped cleanly on exit.)*
 
 ---
 
@@ -29,50 +33,50 @@ All previously filed defects (**QA-001**, **QA-002**, **QA-003**) have been fixe
 
 ### 2.1 Vitest Unit & Data Integrity (`tests/unit/`) — 46 / 46 Passed
 
-| Suite | Passed | Key Assertions Verified |
+| Suite | Passed | Scope |
 | :--- | :--- | :--- |
-| `tests/unit/dataset-integrity.test.ts` | 10 / 10 | Ajv2020 + `ajv-formats` schema validation (0 errors); exact counts (12 eras `00`–`11`, 3 lanes, 77 series, 713 unique issues, 72 blocks, 8 `fineOrderGroups` [4 req / 4 opt], 5 convergences); 1:1 `id-registry.json` parity; 0 dangling refs; singleton cross-lane issues; verified errata & gaps (`avengers-2010-29`, `dark-reign-the-list-avengers-2009-1`, `ultimate-fallout-2011-1`, no `world-war-hulk-2007-2-pt-5`); bounded Ultimate trunk (4 series, 26 issues max); exact 25-issue baseline (11 Era 03, 14 Era 04, 0 elsewhere); 100% traceability coverage (713/713); 0 wiki markup artifacts & 0 duplicate creators |
-| `tests/unit/dag.test.ts` | 12 / 12 | Zero cycles on canonical dataset; detects synthetic 2-node, 3-node, and self-loop cycles; deterministic 72-block topological sort satisfying all 96 edges; exact neighbors & parallel-edge deduplication; ordered era convergences |
-| `tests/unit/progress.test.ts` | 7 / 7 | Exact `25 / 713` baseline; shared-issue non-double-counting (`mighty-avengers-2007-13`, `secret-war-2004-1..5`); duplicate/unknown ID guard; `unread -> in-progress -> completed -> skipped` transitions; non-destructive skip; era/lane/priority/classification rollup bounds & sums |
-| `tests/unit/storage-migration.test.ts` | 9 / 9 | `StorageLike` + `jsdom` `localStorage` round-trip; corrupt JSON & unknown-shape recovery; `QuotaExceededError` & `SecurityError` handling; legacy v0 key/array/object migration; chained `idAliases` & cycle guard; promotion out of `preservedUnknownIds`; lossless export/clear/import round-trip; invalid JSON/schema rejection |
-| `tests/unit/filter.test.ts` | 8 / 8 | Unfiltered 72/713 baseline; `"Sentry"` search & multi-token narrowing; `lane-hickman`, `status`, `editorialClassification` (`essential-precursor` incl. `block-new-avengers-11-15` narrowed to `giant-size-spider-woman-2005-1`), `sharedOnly`, `fineCrossoverOnly`, combined facets, empty state, and era scoping |
+| `tests/unit/dataset-integrity.test.ts` | 10 / 10 | Ajv2020 schema validation (0 errors), exact counts (12 eras, 3 lanes, 77 series, 713 unique issues, 72 blocks, 8 fine orders [4 req / 4 opt], 5 convergences), `id-registry.json` parity, 0 dangling refs, singleton cross-lane issues, errata & gap fixes, bounded Ultimate trunk (4 series / 26 issues), exact 25-issue baseline, 100% traceability (713/713), 0 wiki markup / duplicate creators |
+| `tests/unit/dag.test.ts` | 12 / 12 | Zero cycles on canonical dataset; 2-node, 3-node & self-loop cycle detection; deterministic 72-block topological order satisfying all 96 edges; neighbor deduplication; ordered era convergences |
+| `tests/unit/progress.test.ts` | 7 / 7 | Exact `25/713` baseline; shared-issue non-double-counting (`mighty-avengers-2007-13`, `secret-war-2004-1..5`); duplicate/unknown ID guards; status transitions; non-destructive skip; rollup sum/bound consistency |
+| `tests/unit/storage-migration.test.ts` | 9 / 9 | Save/load round-trip, corrupt JSON recovery, `QuotaExceededError` & `SecurityError` handling, legacy v0 migration, chained `idAliases` + cycle guard, `preservedUnknownIds` promotion, lossless export/clear/import round-trip, invalid import rejection |
+| `tests/unit/filter.test.ts` | 8 / 8 | Unfiltered baseline, `"Sentry"` search & multi-token narrowing, track/status/classification (`essential-precursor` incl. `giant-size-spider-woman-2005-1`), `sharedOnly`, `fineCrossoverOnly`, combined facets, empty state, era scoping |
 
-### 2.2 Playwright E2E Suite (`tests/e2e/app.spec.ts`) — 9 / 9 Passed (39.6s)
+### 2.2 Playwright E2E Suite (`tests/e2e/app.spec.ts`) — 9 / 9 Passed (41.7s)
 
-*(Note: `tests/e2e/vertical-slice.spec.ts` was removed cleanly as `app.spec.ts` fully subsumes it. In the re-verification pass, the Active Focus button locator in tests 1 & 2 was updated from the retired `aria-label` regex to `/Active Focus: Secret Invasion.*Era 04/i` to match the WCAG SC 2.5.3 fix.)*
-
-| Test | Status | Notes |
+| Test | Status | Verification Highlights |
 | :--- | :--- | :--- |
-| 1. Initial `25/713` baseline & all 12 eras (`00`–`11`) + Ultimate `Bounded Trunk` | **PASS** (3.4s) | Verified exact counts for all 12 eras (`00: 0/20`, `01: 0/50`, `02: 0/35`, `03: 11/48`, `04: 14/46`, `05: 0/70`, `06: 0/67`, `07: 0/70`, `08: 0/91`, `09: 0/71`, `10: 0/135`, `11: 0/10`), 4 `Bounded Trunk` badges in Era 09, Active Focus jump to Era 04 |
-| 2. Level 1–3 sync, linear scopes (`Era` / `All 12 Eras`), all 8 fine orders, shared-issue dedup | **PASS** (5.9s) | 8 fine orders (4 Req / 4 Opt); linear shows 6 (Era 04) / 72 (All 12 Eras); `Mighty Avengers (2007) #13` off drops global `25 -> 24`, Era 04 `14 -> 13`, Fine Order `8 -> 7`, block `8 -> 7` (restore returns `25/713`); `Infinity` Req badge + live sync; `Secret War (2004)` `Shared with Bendis` |
-| 3. Persistence across full `page.reload()` | **PASS** (1.7s) | Both toggled issue (`26 / 713`) and active era (`era-05-dark-reign`) persisted cleanly via `localStorage` |
-| 4. Global `"Sentry"` search, jump chips, lane/status facets & empty state | **PASS** (2.5s) | Global `Sentry` matches + Era 00 jump chip; `lane-hickman` + `completed` = exact `2 blocks · 14 unique issues`; zero-match empty state + `Clear Filters` recovery |
-| 5. Lossless JSON export -> invalid import guard -> clear -> import -> reset | **PASS** (3.4s) | Downloaded JSON verified (`schemaVersion: "1.0.0"`, 26 `readIssueIds`); invalid JSON renders `role="alert"` without wiping `26/713`; Clear All via `role="alertdialog"` -> `0/713`; file import restores `26/713`; Reset to Baseline -> `25/713` |
-| 6a. Desktop (`1440×900`) horizontal overflow | **PASS** (3.7s) | Zero overflow across Era 04 (swimlanes + linear + All 12 Eras), Era 00, Era 09, Search panel, Analytics modal, Backup modal |
-| 6b. Mobile (`390×844`) horizontal overflow & `>= 44px` tap targets | **PASS** (2.5s) | **Zero overflow** across Era 04, Era 05, Fine Order drawer, Search panel, Analytics modal, Backup modal. **`below44=0`** (`details=[]`) |
-| 7. `axe-core` WCAG audit (desktop & mobile) + single `<h1>` + `Escape` dismissal | **PASS** (12.8s) | Single `<h1>`, `Escape` closes all dialogs/drawers, **0 total `axe-core` violations** across all 6 audited states |
-| 8. Archival `@media print` / PDF view | **PASS** (1.3s) | All `.no-print` chrome including `.era-section.no-print` compute `display: none`; `.print-only` visible, pure B&W ink, all 12 eras + 4 required fine orders + live `[x]` markers verified |
+| 1. `25/713` baseline, `UpNextBanner` progression, all 12 eras | **PASS** (5.4s) | `<h1>` renders `Marvel Reading Guide` (desktop) / `Marvel Guide` (mobile); default view is `Reading Order` (`aria-pressed="true"`); `UpNextBanner` opens at **`New Avengers (2004) #38` (Step 1 of 34)**; clicking `Mark #38 Read` updates global `25 -> 26 / 713` and advances to **`#39` (Step 2 of 34)**; clicking `Mark #39 Read` updates `26 -> 27 / 713` and **skips already-read `Mighty Avengers #12` directly to `#40` (Step 4 of 34)**; Reset to Starter restores `25/713`; all 12 eras (`00`–`11`) match exact baselines; Era 09 shows 4 `Ultimate Core` badges; Era 00 shows slim `Resume Secret Invasion` bar returning cleanly to Era 04 |
+| 2. Levels 1–3 sync, `Reading Order` / `Parallel Map`, 8 crossovers, shared-issue dedup | **PASS** (5.7s) | Sidebar `All Crossovers (8)` `<details>` expands to 8 buttons; `Reading Order` (`This Era` = 6, `All 12 Eras` = 72) <-> `Parallel Map` (adaptive columns, zero empty columns); `Issue-by-Issue (34)` drawer displays `8 / 34 total read` and `Switch Crossover` `<select>` with all 8 crossovers; toggling shared `Mighty Avengers (2007) #13` off drops global `25 -> 24`, Era 04 `14 -> 13`, drawer `8 -> 7`, block `8 -> 7` (toggle on restores `25/713` & `8 / 8 ✓`); switching to `Infinity` displays `Required` badge, `Mark Required Read` button, and live sync; `Secret War (2004)` shows `Shared` chip |
+| 3. Persistence across full `page.reload()` | **PASS** (1.9s) | Toggled issue (`26/713`) and active era (`era-05-dark-reign`) survive reload via `localStorage` |
+| 4. Global `"Sentry"` search, jump chips, facets, empty state | **PASS** (2.9s) | `All 12` search for `"Sentry"` shows Era 00 jump chip; `Track = Hickman` + `Status = Completed` returns exact `2 blocks · 14 issues`; zero-match query renders empty state + `Clear Filters` recovery |
+| 5. Lossless JSON export -> invalid import guard -> clear -> import -> reset | **PASS** (3.6s) | Downloaded backup JSON verified (`schemaVersion: "1.0.0"`, 26 `readIssueIds`); invalid paste triggers `role="alert"` without wiping live progress; `Clear All` (`role="alertdialog"`) -> `0/713`; file import + `Restore Progress` -> `26/713`; `Reset to Starter` -> `25/713` |
+| 6a. Desktop (`1440×900`) horizontal overflow | **PASS** (3.4s) | Zero overflow across Era 04 Reading Order, All 12 Eras Reading Order, Era 04 Parallel Map, Era 00, Era 09, Search panel, Stats modal, Backup modal |
+| 6b. Mobile (`390×844`) horizontal overflow & `>= 44px` tap targets | **PASS** (2.7s) | Visually shows `Marvel Guide`; **zero overflow** across Reading Order, Parallel Map, Era 00 slim Resume bar, Issue-by-Issue drawer, Search panel, Stats modal, Backup modal; **`below44=0`** |
+| 7. `axe-core` WCAG + contrast audit (desktop & mobile) | **PASS** (13.3s) | Single `<h1>`, `Escape` dismisses all dialogs/drawers, **0 critical / 0 serious / 0 contrast violations** across all 8 Obsidian Poster states |
+| 8. Archival `@media print` / PDF view | **PASS** (1.1s) | All `.no-print` chrome hidden (`display: none`), `.print-only` visible, pure white/dark ink, 13 sections (12 eras + Required Fine Crossovers), live `[x]` markers for newly read `#38` and baseline `#13` / `S.H.I.E.L.D. #1` |
 
 ---
 
-## 3. Detailed Verification Telemetry
+## 3. Detailed Telemetry
 
-### 3.1 `axe-core` Results (v4.14.1)
+### 3.1 `axe-core` Results — Obsidian Poster Palette (`#0D1117` + `#C9342D` Crimson Buttons)
 
-| State | Viewport | Total Violations | Critical | Serious |
-| :--- | :--- | ---: | ---: | ---: |
-| `desktop-era-04` | `1440×900` | 0 | 0 | 0 |
-| `desktop-search-open` | `1440×900` | 0 | 0 | 0 |
-| `desktop-fine-order-drawer` | `1440×900` | 0 | 0 | 0 |
-| `desktop-analytics-modal` | `1440×900` | 0 | 0 | 0 |
-| `desktop-backup-modal` | `1440×900` | 0 | 0 | 0 |
-| `mobile-era-04` | `390×844` | 0 | 0 | 0 |
+| State | Viewport | Total Violations | Critical | Serious | Contrast Violations | Notes |
+| :--- | :--- | ---: | ---: | ---: | ---: | :--- |
+| `desktop-era-04-reading-order` | `1440×900` | 0 | 0 | 0 | 0 | Clean |
+| `desktop-era-04-parallel-map` | `1440×900` | 0 | 0 | 0 | 0 | Clean |
+| `desktop-search-open` | `1440×900` | 0 | 0 | 0 | 0 | Clean |
+| `desktop-crossover-drawer` | `1440×900` | 0 | 0 | 0 | 0 | Clean |
+| `desktop-stats-modal` | `1440×900` | 0 | 0 | 0 | 0 | Clean |
+| `desktop-backup-modal` | `1440×900` | 0 | 0 | 0 | 0 | Clean |
+| `desktop-era-00-slim-bar` | `1440×900` | 0 | 0 | 0 | 0 | Clean |
+| `mobile-era-04` | `390×844` | 1 | 0 | 0 | 0 | `heading-order` (`moderate`, non-blocking — see QA-004 below) |
 
 ### 3.2 Horizontal Overflow & Mobile Tap-Target Audit
 
-- **Desktop (`1440×900`)**: `scrollWidth <= clientWidth` across all 8 audited views/modals (**PASS**).
-- **Mobile (`390×844`)**: `scrollWidth <= clientWidth` across all 6 audited views/modals (**PASS**).
-- **Mobile Tap Targets (`>= 44×44px`)**: **`below44=0`** across header actions, Active Focus button, era rail chips, era toolbar segmented toggles, lane tabs, and block card actions (**PASS**).
+- **Desktop (`1440×900`)**: `scrollWidth <= clientWidth` across all 8 audited states (**PASS**).
+- **Mobile (`390×844`)**: `scrollWidth <= clientWidth` across all 7 audited states (**PASS**).
+- **Mobile Tap Targets (`>= 44×44px`)**: **`below44=0`** (`details=[]`) across `.app-header__action-btn`, `.up-next button`, `.up-next-slim button`, `.era-rail__pill`, `.era-toolbar button`, `.lane-tab`, and `.block-card__actions button` (**PASS**).
 
 ### 3.3 Archival `@media print` Metrics
 
@@ -80,6 +84,7 @@ All previously filed defects (**QA-001**, **QA-002**, **QA-003**) have been fixe
 - `.era-sidebar.no-print`: `display: none` (**PASS**)
 - `.era-rail.no-print`: `display: none` (**PASS**)
 - `.era-section.no-print`: `display: none` (**PASS**)
+- `.up-next.no-print`: `display: none` (**PASS**)
 - `.app-footer.no-print`: `display: none` (**PASS**)
 - `.print-only`: `display: block` (**PASS**)
 - `body` computed colors: background `rgb(255, 255, 255)`, ink `rgb(17, 17, 17)` (**PASS**)
@@ -89,10 +94,11 @@ All previously filed defects (**QA-001**, **QA-002**, **QA-003**) have been fixe
 
 ---
 
-## 4. Defect Resolution Log
+## 4. Prior Defect Resolution & Non-Blocking Advisories
 
-| ID | Severity | Owner | Summary | Fix Verified | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **QA-001** | Major | `ui-ux-information-designer` | `.era-section` override kept `.era-section.no-print` visible (`display: block`) under `@media print` | [print.css](file:///home/antigravity/edfrancos/Comic-Manager-/src/styles/print.css) guarded print display rules against `.no-print` / `[data-print="hide"]` / `.screen-only`; test #8 verified `display: none` | **RESOLVED** |
-| **QA-002** | Major / Serious | `frontend-engineer` | WCAG 2.1 SC 2.5.3 `label-content-name-mismatch` on `.app-header__focus-btn` | [Header.tsx](file:///home/antigravity/edfrancos/Comic-Manager-/src/components/Header.tsx#L144-L157) removed overriding `aria-label` and appended `<span className="sr-only"> (Era {activeFocusEra.code})</span>`; test #7 verified `0` violations across all 6 states | **RESOLVED** |
-| **QA-003** | Major | `ui-ux-information-designer` / `frontend-engineer` | Mobile `.segmented__btn` tap targets measured `38px` tall (`< 44px`) | [app.css](file:///home/antigravity/edfrancos/Comic-Manager-/src/styles/app.css#L628-L634) updated `.segmented__btn` to `min-height: var(--touch-target-min)` (`44px`); test #6b verified `below44=0` and zero overflow | **RESOLVED** |
+| ID | Severity | Owner | Summary | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **QA-001** | Major | `ui-ux-information-designer` | `.era-section.no-print` visible under `@media print` | **RESOLVED** (still verified `display: none` post-redesign) |
+| **QA-002** | Major / Serious | `frontend-engineer` | WCAG 2.1 SC 2.5.3 `label-content-name-mismatch` on header focus CTA | **RESOLVED** (0 severe `axe-core` violations post-redesign) |
+| **QA-003** | Major | `ui-ux-information-designer` / `frontend-engineer` | Mobile `.segmented__btn` tap targets `38px < 44px` | **RESOLVED** (`below44=0` post-redesign) |
+| **QA-004** | Moderate (non-blocking) | `frontend-engineer` | `axe-core` `heading-order` on `mobile-era-04` (`#_r_7_` — `BlockCard` uses `<h4>` directly beneath Era `<h2>` in default `Reading Order` mode where no `<h3>` track column heading is rendered). Consider passing `headingLevel={3}` in linear mode or adding an `sr-only` `<h3>`. | **OPEN (Advisory)** |

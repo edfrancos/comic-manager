@@ -93,3 +93,28 @@ Read every line of every UI and entry-point file in the workspace (100% inspecti
 
 **Status:** APPROVED  
 All editorial integrity, completeness, single-identity, bounded-scope, baseline, research-isolation, bundle-hygiene, and semantic zero-spoiler requirements are satisfied with zero open defects.
+
+---
+
+## Redesign Re-Verification Addendum (`2026-12-22`)
+
+Independently re-verified the **Infographic Comic Map + Clear "Up Next" Guide** redesign (Obsidian Poster palette + plain-English copy) across all new and updated files:
+
+- **Blocking hooks re-run (all exit `0`):**
+  - `node hooks/spoiler-review.mjs` -> `OK: 0 spoiler or research-leak violations across 29 scanned file(s).`
+  - `node hooks/dataset-validation.mjs` -> `OK` (`12` eras, `3` lanes, `77` series, `713` unique issues, `72` blocks, `26/26` Ultimate core issues; same `2` intentional EDR-02 `sharedLaneRefs` warnings).
+  - `node hooks/chronology-validation.mjs` -> `OK` (`96` dependencies, `5` convergences, `8` fine-order groups, `0` cycles).
+  - `node hooks/progress-compatibility.mjs` -> `OK` (exact `25`-issue baseline).
+- **Dataset & research immutability:** `git diff bf46cc8 -- data/ research/` returned **`0` lines**.
+- **Line-by-line audit of new/updated UI copy (`0` spoilers):**
+  - `src/components/UpNextBanner.tsx` (new, read in full): Strictly uses issue `displayLabel`, `issueNumber`, step counts, block titles, and neutral controls (`"Up Next · ..."`, `"Reading ... · Next: ..."`, `"Resume ..."`, `"Mark #N Read"`, `"Issue-by-Issue Order"`, `"All N issues completed"`, `"View Stats"`).
+  - All `472` added/changed copy lines across `src/App.tsx`, `AnalyticsPanel.tsx`, `BackupModal.tsx`, `BlockCard.tsx`, `ConvergenceBanner.tsx`, `EraNav.tsx`, `FineOrderDrawer.tsx`, `Header.tsx`, `SearchFilterBar.tsx`, and `SwimlaneBoard.tsx` inspected: plain-English structural copy only (`"Marvel Reading Guide · Zero spoilers"`, `"Total Issues Read"`, `"By Storyline Track"`, `"Save & Restore"`, `"Prelude"` / `"Ultimate Core"` / `"Optional"` / `"Shared"`, `"Reads alongside: ..."`, `"Crossover Point: ... storylines intersect here."`, `"Saga Roadmap"`, `"All Crossovers (8)"`, `"Issue-by-Issue Order"`, `"Reading Order"` / `"Parallel Map"`, `"Search series, issue, or era (e.g. Sentry, Avengers)"`, `"Circular connection detected; showing resolvable blocks in order."`).
+  - Removed unused `src/components/PrintMasthead.tsx` cleanly (resolving the prior non-blocking observation).
+  - `index.html`: Only updated favicon href to relative `./favicon.svg`.
+  - `src/styles/{tokens,base,app,print}.css`: Only empty `content: ''` visual spine pseudo-elements added in `app.css`; `print.css` unchanged (`[x] `, `[ ] `, `[–] `). Zero `url()` image references.
+- **Redesigned `dist/` bundle hygiene (`4` files only):**
+  - `dist/index.html` (`1,146` bytes), `dist/favicon.svg` (`414` bytes, byte-identical to `public/favicon.svg`), `dist/assets/index-B2d99SBu.css` (`60,497` bytes), `dist/assets/index-DgunpPpB.js` (`655,972` bytes).
+  - Broad leak/spoiler/regression scan returned **`0` hits** (`research/`, internal IDs, `src-mf`/`src-wiki`, `Inker2_1`, retired creator spelling variants, and plot-reveal keywords). Approved v1 strings remain live in the bundle (`"Required event prelude"`, `"Required pre-event continuation"`, `"Published in 2018 to conclude the 2011 volume."`).
+
+**Redesign Verdict:** **`APPROVED`** (`0` spoilers, `0` leaks, `0` new defects).
+

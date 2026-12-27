@@ -1,6 +1,6 @@
 # Design System — Comic Manager (Infographic Comic Map)
 
-> **Owner:** `ui-ux-information-designer` · **Status:** v2.0 (Obsidian Poster Redesign) · **CSS Strategy:** Vanilla CSS custom properties only (ADR-002; no TailwindCSS).
+> **Owner:** `ui-ux-information-designer` · **Status:** v3.0 (Visual Comic-Book Companion) · **CSS Strategy:** Vanilla CSS custom properties only (ADR-002; no TailwindCSS).
 > **Companion Stylesheets:** [`src/styles/tokens.css`](../../src/styles/tokens.css), [`src/styles/base.css`](../../src/styles/base.css), [`src/styles/print.css`](../../src/styles/print.css).
 > **Spoiler Policy:** Every label, badge, placeholder, tooltip, and ARIA string MUST stay strictly neutral and structural (see Section 8).
 
@@ -154,3 +154,16 @@ Every user-facing string describes **structure, publishing metadata, or reading 
 | `"Editorial tie-in adjacent to Secret Invasion"` | Explaining which twist affects a team or character. |
 | `"Series continuation"` | Summarizing team breakups or hidden reveals. |
 | `"Bounded trunk block (Hickman core sequence)"` | Hinting at final outcomes of the saga. |
+
+---
+
+## 9. v3.0 — Visual Comic-Book Layer
+
+Refines the obsidian comic-ink ground (`--surface-canvas: #0B0E14`, `--surface-recessed: #0E121A`, `--surface-1: #131822`, `--surface-2: #1A2230`, `--surface-3: #222C3D`) to evoke a tactile graphic-novel reader companion while preserving every v2.0 token name, track/state encoding, and AA contrast floor:
+
+- **v3.0 Surface Contrast Floors:** `--ink-primary #F4F6F8` (`12.96–17.83:1`) · `--ink-secondary #A4B0C2` (`6.40–8.80:1`) · `--ink-tertiary #8B98AB` (`4.80–6.60:1`) · `--border-control #69778C` (`3.09–4.25:1`, SC 1.4.11) · `--focus-ring #7EC4F8` (`7.45–10.25:1`). All 14% tinted track/state badges clear `5.33–8.36:1` even on `--surface-3` (`#222C3D`).
+- **Cover Anatomy (`--cover-radius: 10px`, `--cover-shadow`, `.comic-cover`):** Rounded comic-book cover frames cast layered ambient print depth (`0 10px 26px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.35)`) with a subtle `2px` hover/focus lift (disabled under `prefers-reduced-motion`). Typographic or fallback covers layer `.comic-halftone` (`radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px)` at `7px 7px`) for faint print-grain texture without a harsh grid mesh.
+- **Corner Box (`--corner-box-bg: rgba(11, 14, 20, 0.9)`):** High-contrast top-left issue/era index badge echoing classic comic trade corner boxes (`14.01:1` worst-case `#F4F6F8` over `#FFFFFF`).
+- **Hero & Act Banners (`--hero-scrim`, `--act-scrim`):** Directional dark scrims keep typography legible over illustrated art (`--hero-scrim` holds `#F4F6F8` at `9.14–14.85:1` and `#A4B0C2` at `4.51–7.33:1` in the left `0–55%` copy zone; keep display copy out of the brighter `55–100%` artwork reveal). `--act-scrim` holds `13.11:1` (`#F4F6F8`) / `6.47:1` (`#A4B0C2`) at the bottom band.
+- **Mobile Bottom Glass Dock (`--bottom-nav-height: 64px`, `--bottom-nav-bg: rgba(15, 20, 29, 0.94)`):** Fixed bottom mobile navigation bar (`>= 44px` tap targets, `padding-bottom: env(safe-area-inset-bottom)`, `15.72:1` worst-case `#F4F6F8` contrast). Always hidden in `@media print`.
+

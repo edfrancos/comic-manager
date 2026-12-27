@@ -1,34 +1,33 @@
-import { useId, type RefObject } from 'react';
+import { useId } from 'react';
 import type {
   BlockPriority,
+  BlockProgress,
   Era,
   FilterCriteria,
   FilterResult,
   FilterStatus,
+  Issue,
   IssueClassification,
   Lane,
+  ReadingBlock,
 } from '../domain/types';
+import { ComicCoverCard } from './ComicCoverCard';
 import { getClassificationLabel } from './labels';
 
-export type SearchScope = 'era' | 'all';
-
-export interface SearchFilterBarProps {
-  id: string;
-  isOpen: boolean;
+export interface SearchViewProps {
   criteria: FilterCriteria;
-  searchScope: SearchScope;
-  activeEra: Era;
   allEras: readonly Era[];
   sortedLanes: readonly Lane[];
-  scopedResult: FilterResult;
-  allErasResult: FilterResult;
+  blockById: ReadonlyMap<string, ReadingBlock>;
+  blockProgressById: ReadonlyMap<string, BlockProgress>;
+  laneById: ReadonlyMap<string, Lane>;
+  issueById: ReadonlyMap<string, Issue>;
+  filterResult: FilterResult;
   hasActiveFilters: boolean;
-  inputRef?: RefObject<HTMLInputElement | null>;
   onChangeCriteria: (patch: Partial<FilterCriteria>) => void;
-  onChangeSearchScope: (scope: SearchScope) => void;
   onClearFilters: () => void;
-  onJumpToEra: (eraId: string) => void;
-  onClose: () => void;
+  onOpenVolume: (blockId: string) => void;
+  onJumpToChapter: (eraId: string) => void;
 }
 
 const STATUS_OPTIONS: readonly { value: FilterStatus; label: string }[] = [
@@ -56,101 +55,69 @@ const PRIORITY_OPTIONS: readonly { value: BlockPriority | 'all'; label: string }
 ];
 
 /**
- * Rounded Obsidian Search & Filter panel with plain-English labels and instant era-hit chips.
+ * Dedicated full-guide Search mode returning clickable 2:3 ComicCoverCard results
+ * across all 16 chapters with instant facets and chapter jump chips.
  */
-export function SearchFilterBar({
-  id,
-  isOpen,
+export function SearchView({
   criteria,
-  searchScope,
-  activeEra,
   allEras,
   sortedLanes,
-  scopedResult,
-  allErasResult,
+  blockById,
+  blockProgressById,
+  laneById,
+  issueById,
+  filterResult,
   hasActiveFilters,
-  inputRef,
   onChangeCriteria,
-  onChangeSearchScope,
   onClearFilters,
-  onJumpToEra,
-  onClose,
-}: SearchFilterBarProps) {
-  const searchInputId = useId();
-  const laneSelectId = useId();
-  const statusSelectId = useId();
-  const classSelectId = useId();
-  const prioritySelectId = useId();
+  onOpenVolume,
+  onJumpToChapter,
+}: SearchViewProps) {
+  const inputId = useId();
+  const laneId = useId();
+  const statusId = useId();
+  const classId = useId();
+  const priorityId = useId();
 
-  if (!isOpen) return null;
+  const matchingBlocks = filterResult.matchingBlockIds
+    .map((id) => blockById.get(id))
+    .filter((b): b is ReadingBlock => b !== undefined);
 
-  const activeResult = searchScope === 'all' ? allErasResult : scopedResult;
-  const erasWithMatches = allEras
-    .map((era) => ({ era, count: allErasResult.matchingEraCounts[era.id] ?? 0 }))
+  const chapterHits = allEras
+    .map((era) => ({ era, count: filterResult.matchingEraCounts[era.id] ?? 0 }))
     .filter((entry) => entry.count > 0);
 
   return (
-    <section
-      id={id}
-      className="filter-bar no-print"
-      role="search"
-      aria-label="Search comics"
-    >
-      <div className="filter-bar__inner">
-        <div className="filter-bar__top">
-          <div className="filter-bar__search-field">
-            <label htmlFor={searchInputId} className="sr-only">
-              Search series, issue, or era
-            </label>
-            <input
-              ref={inputRef}
-              id={searchInputId}
-              type="search"
-              className="input"
-              placeholder="Search series, issue, or era (e.g. Sentry, Avengers)"
-              value={criteria.search ?? ''}
-              onChange={(event) => onChangeCriteria({ search: event.target.value })}
-            />
-          </div>
-
-          <div className="filter-bar__top-controls">
-            <div className="segmented" role="group" aria-label="Search scope">
-              <button
-                type="button"
-                className="segmented__btn"
-                aria-pressed={searchScope === 'era'}
-                onClick={() => onChangeSearchScope('era')}
-              >
-                This Era
-              </button>
-              <button
-                type="button"
-                className="segmented__btn"
-                aria-pressed={searchScope === 'all'}
-                onClick={() => onChangeSearchScope('all')}
-              >
-                All {allEras.length}
-              </button>
-            </div>
-
-            <button
-              type="button"
-              className="btn btn--ghost btn--icon"
-              aria-label="Close search"
-              onClick={onClose}
-            >
-              <span aria-hidden="true">✕</span>
-            </button>
-          </div>
+    <section className="search-view no-print" aria-labelledby="search-view-heading">
+      <div className="search-view__panel">
+        <div className="search-view__header">
+          <h2 id="search-view-heading" className="search-view__title">
+            Search the Saga
+          </h2>
+          <span className="font-mono tabular-nums meta-text" role="status" aria-live="polite">
+            {filterResult.totalMatchingBlocks} volumes · {filterResult.totalMatchingIssues} issues
+          </span>
         </div>
+
+        <label htmlFor={inputId} className="sr-only">
+          Search series, issue, or chapter
+        </label>
+        <input
+          id={inputId}
+          type="search"
+          className="input search-view__input"
+          placeholder="Search series, issue, creator, or chapter (e.g. Sentry, Avengers)"
+          value={criteria.search ?? ''}
+          onChange={(event) => onChangeCriteria({ search: event.target.value })}
+        />
 
         <div className="filter-bar__grid">
           <div className="filter-bar__field">
-            <label htmlFor={laneSelectId} className="eyebrow">
+            <label htmlFor={laneId} className="eyebrow">
               Track
             </label>
             <select
-              id={laneSelectId}
+              id={laneId}
               className="select"
               value={criteria.laneId ?? 'all'}
               onChange={(event) => onChangeCriteria({ laneId: event.target.value })}
@@ -165,16 +132,14 @@ export function SearchFilterBar({
           </div>
 
           <div className="filter-bar__field">
-            <label htmlFor={statusSelectId} className="eyebrow">
+            <label htmlFor={statusId} className="eyebrow">
               Status
             </label>
             <select
-              id={statusSelectId}
+              id={statusId}
               className="select"
               value={criteria.status ?? 'all'}
-              onChange={(event) =>
-                onChangeCriteria({ status: event.target.value as FilterStatus })
-              }
+              onChange={(event) => onChangeCriteria({ status: event.target.value as FilterStatus })}
             >
               {STATUS_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -185,11 +150,11 @@ export function SearchFilterBar({
           </div>
 
           <div className="filter-bar__field">
-            <label htmlFor={classSelectId} className="eyebrow">
+            <label htmlFor={classId} className="eyebrow">
               Type
             </label>
             <select
-              id={classSelectId}
+              id={classId}
               className="select"
               value={criteria.editorialClassification ?? 'all'}
               onChange={(event) =>
@@ -207,11 +172,11 @@ export function SearchFilterBar({
           </div>
 
           <div className="filter-bar__field">
-            <label htmlFor={prioritySelectId} className="eyebrow">
+            <label htmlFor={priorityId} className="eyebrow">
               Priority
             </label>
             <select
-              id={prioritySelectId}
+              id={priorityId}
               className="select"
               value={criteria.priority ?? 'all'}
               onChange={(event) =>
@@ -247,46 +212,32 @@ export function SearchFilterBar({
                   : 'chip chip--interactive'
               }
               aria-pressed={Boolean(criteria.fineCrossoverOnly)}
-              onClick={() =>
-                onChangeCriteria({ fineCrossoverOnly: !criteria.fineCrossoverOnly })
-              }
+              onClick={() => onChangeCriteria({ fineCrossoverOnly: !criteria.fineCrossoverOnly })}
             >
               Crossovers only
             </button>
           </div>
 
-          <div className="filter-bar__summary">
-            <span className="meta-text font-mono tabular-nums" role="status" aria-live="polite">
-              {activeResult.totalMatchingBlocks} block
-              {activeResult.totalMatchingBlocks === 1 ? '' : 's'} ·{' '}
-              {activeResult.totalMatchingIssues} issue
-              {activeResult.totalMatchingIssues === 1 ? '' : 's'}
-            </span>
-            <button
-              type="button"
-              className="btn btn--outline btn--compact"
-              disabled={!hasActiveFilters}
-              onClick={onClearFilters}
-            >
-              Clear Filters
-            </button>
-          </div>
+          <button
+            type="button"
+            className="btn btn--outline btn--compact"
+            disabled={!hasActiveFilters}
+            onClick={onClearFilters}
+          >
+            Clear Filters
+          </button>
         </div>
 
-        {hasActiveFilters && erasWithMatches.length > 0 && (
-          <div className="filter-bar__era-hits" aria-label="Matches by era">
-            <span className="eyebrow">Jump to matches</span>
+        {hasActiveFilters && chapterHits.length > 0 && (
+          <div className="filter-bar__era-hits">
+            <span className="eyebrow">Jump to chapter</span>
             <div className="filter-bar__era-chips">
-              {erasWithMatches.map(({ era, count }) => (
+              {chapterHits.map(({ era, count }) => (
                 <button
                   key={era.id}
                   type="button"
-                  className={
-                    era.id === activeEra.id
-                      ? 'chip chip--interactive chip--active'
-                      : 'chip chip--interactive'
-                  }
-                  onClick={() => onJumpToEra(era.id)}
+                  className="chip chip--interactive"
+                  onClick={() => onJumpToChapter(era.id)}
                 >
                   <span className="font-mono">{era.code}</span>
                   <span>{era.shortTitle}</span>
@@ -294,6 +245,50 @@ export function SearchFilterBar({
                 </button>
               ))}
             </div>
+          </div>
+        )}
+      </div>
+
+      <div className="search-view__results">
+        <h3 className="search-view__results-heading">
+          {hasActiveFilters
+            ? `Matching Volumes (${matchingBlocks.length})`
+            : `All Volumes (${matchingBlocks.length})`}
+        </h3>
+
+        {matchingBlocks.length === 0 ? (
+          <div className="empty-state" role="status">
+            <p>No comic volumes match your search or filters.</p>
+            <button type="button" className="btn btn--primary btn--compact" onClick={onClearFilters}>
+              Clear Filters
+            </button>
+          </div>
+        ) : (
+          <div className="cover-grid">
+            {matchingBlocks.map((block) => {
+              const lane = laneById.get(block.laneId);
+              const progress = blockProgressById.get(block.id);
+              if (!lane || !progress) return null;
+
+              const ownedSet = new Set(block.issueIds);
+              const hasOwnedSharedRefs = Boolean(
+                block.sharedLaneRefs?.some((ref) => ownedSet.has(ref.issueId)),
+              );
+              const firstIssue = issueById.get(block.issueIds[0] ?? '');
+
+              return (
+                <ComicCoverCard
+                  key={block.id}
+                  block={block}
+                  lane={lane}
+                  progress={progress}
+                  firstIssue={firstIssue}
+                  hasOwnedSharedRefs={hasOwnedSharedRefs}
+                  headingLevel={4}
+                  onOpenVolume={onOpenVolume}
+                />
+              );
+            })}
           </div>
         )}
       </div>

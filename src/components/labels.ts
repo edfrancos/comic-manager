@@ -40,13 +40,13 @@ export function getClassificationLabel(classification: IssueClassification): str
     case 'core':
       return 'Core';
     case 'essential-precursor':
-      return 'Precursor';
+      return 'Prelude';
     case 'volume-completion':
       return 'Completion';
     case 'necessary-tie-in':
       return 'Tie-In';
     case 'optional':
-      return 'Optional Extra';
+      return 'Optional';
   }
 }
 
@@ -59,7 +59,7 @@ export function getFineOrderRoleLabel(role: FineOrderRole): string {
     case 'tie-in':
       return 'Tie-In';
     case 'parallel-chapter':
-      return 'Parallel Chapter';
+      return 'Parallel';
     case 'epilogue':
       return 'Epilogue';
   }
@@ -91,7 +91,9 @@ export function getStatusIcon(status: BlockStatus): string {
   }
 }
 
-export function getStatusCssKey(status: BlockStatus): 'unread' | 'progress' | 'completed' | 'skipped' {
+export function getStatusCssKey(
+  status: BlockStatus,
+): 'unread' | 'progress' | 'completed' | 'skipped' {
   if (status === 'in-progress') return 'progress';
   return status;
 }
@@ -110,4 +112,32 @@ export function getIssuePrintMarker(isRead: boolean, isBlockSkipped: boolean): s
 
 export function isStepRequired(classification: IssueClassification): boolean {
   return classification === 'core' || classification === 'essential-precursor';
+}
+
+export function getShortGroupTitle(title: string): string {
+  const dashIndex = title.indexOf('—');
+  return dashIndex > 0 ? title.slice(0, dashIndex).trim() : title;
+}
+
+/**
+ * Dynamically splits a block title like "New Avengers (2004) — Secret Invasion Block"
+ * into masthead, subtitle, and publication year for tactile comic-cover typography.
+ */
+export function splitBlockTitle(
+  title: string,
+  fallbackYear?: number,
+): { masthead: string; subtitle: string | null; year: string | null } {
+  const dashIdx = title.indexOf('—');
+  const rawHead = dashIdx > 0 ? title.slice(0, dashIdx).trim() : title.trim();
+  const rawSub = dashIdx > 0 ? title.slice(dashIdx + 1).trim() : null;
+
+  const yearMatch = rawHead.match(/\((\d{4}(?:[–-]\d{4})?)\)/);
+  const year = yearMatch?.[1] ?? (fallbackYear ? String(fallbackYear) : null);
+  const masthead = rawHead.replace(/\s*\(\d{4}(?:[–-]\d{4})?\)\s*/g, '').trim();
+
+  return {
+    masthead: masthead || rawHead,
+    subtitle: rawSub && rawSub.length > 0 ? rawSub : null,
+    year,
+  };
 }

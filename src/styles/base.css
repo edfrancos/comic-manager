@@ -901,3 +901,42 @@ kbd {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
+
+/* --------------------------------------------------------------------------
+   16. Visual Comic-Book Primitives (Halftone Grain & Cover Micro-Lift)
+   -------------------------------------------------------------------------- */
+.comic-halftone {
+  background-image: var(--cover-halftone);
+  background-size: var(--cover-halftone-size);
+}
+
+.comic-cover {
+  position: relative;
+  border-radius: var(--cover-radius);
+  box-shadow: var(--cover-shadow);
+  overflow: hidden;
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.comic-cover:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  transform: translateY(-2px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .comic-cover:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comic-cover:hover,
+  .comic-cover:focus-visible {
+    transform: none;
+  }
+}
+

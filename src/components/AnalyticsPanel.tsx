@@ -1,24 +1,28 @@
 import { useEffect, useId, useRef } from 'react';
 import type {
+  Act,
   BlockPriority,
   Era,
   EraProgress,
   GlobalProgress,
-  IssueClassification,
   Lane,
   LaneProgress,
+  ProgressSummary,
 } from '../domain/types';
 import { LaneBadge } from './LaneBadge';
-import { getClassificationLabel, getLaneCssKey } from './labels';
+import { getLaneCssKey } from './labels';
 
 export interface AnalyticsPanelProps {
   isOpen: boolean;
   globalProgress: GlobalProgress;
+  acts: readonly Act[];
+  actProgressById: ReadonlyMap<string, ProgressSummary>;
   allEras: readonly Era[];
   sortedLanes: readonly Lane[];
   eraProgressById: ReadonlyMap<string, EraProgress>;
   laneProgressById: ReadonlyMap<string, LaneProgress>;
   activeEraId: string;
+  onJumpToAct: (actId: string) => void;
   onJumpToEra: (eraId: string) => void;
   onClose: () => void;
 }
@@ -29,25 +33,21 @@ const PRIORITY_ORDER: readonly { key: BlockPriority; label: string }[] = [
   { key: 'optional', label: 'Optional' },
 ];
 
-const CLASSIFICATION_ORDER: readonly IssueClassification[] = [
-  'core',
-  'essential-precursor',
-  'volume-completion',
-  'necessary-tie-in',
-  'optional',
-];
-
 /**
- * Plain-English reading progress Stats modal with clickable 12-era roadmap chart.
+ * Plain-English Stats modal featuring deduplicated global total, 4 Act bars,
+ * 3 Track bars, Priority bars, and clickable 16-Chapter progress grid.
  */
 export function AnalyticsPanel({
   isOpen,
   globalProgress,
+  acts,
+  actProgressById,
   allEras,
   sortedLanes,
   eraProgressById,
   laneProgressById,
   activeEraId,
+  onJumpToAct,
   onJumpToEra,
   onClose,
 }: AnalyticsPanelProps) {
@@ -174,51 +174,89 @@ export function AnalyticsPanel({
               />
             </div>
             <p className="meta-text">
-              Shared issues count once in your total, even when they appear on more than one track.
+              Shared issues count once in your total, even when referenced on another track.
             </p>
-            {globalProgress.preservedUnknownCount > 0 && (
-              <p className="meta-text">
-                {globalProgress.preservedUnknownCount} saved entry
-                {globalProgress.preservedUnknownCount === 1 ? '' : 'ies'} kept for compatibility.
-              </p>
-            )}
           </section>
 
-          <section className="analytics-section" aria-label="Progress by track">
-            <h3 className="eyebrow">By Storyline Track</h3>
-            <div className="analytics-list">
-              {sortedLanes.map((lane) => {
-                const lp = laneProgressById.get(lane.id);
-                if (!lp) return null;
-                const cssKey = getLaneCssKey(lane.colorToken);
-                return (
-                  <div key={lane.id} className="analytics-row">
-                    <div className="analytics-row__header">
-                      <LaneBadge lane={lane} />
-                      <span className="font-mono tabular-nums meta-text">
-                        {lp.read} / {lp.total} ({lp.percent}%)
-                      </span>
-                    </div>
-                    <div
-                      className="progress__track"
-                      role="progressbar"
-                      aria-label={`${lane.title} progress`}
-                      aria-valuenow={lp.percent}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                    >
-                      <div
-                        className={`progress__fill progress__fill--${cssKey}`}
-                        style={{ width: `${lp.percent}%` }}
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
+          {acts.length > 0 && (
+            <section className="analytics-section" aria-label="Progress by act">
+              <h3 className="eyebrow">By Story Act ({acts.length})</h3>
+              <ul className="analytics-list">
+                {acts.map((act) => {
+                  const ap = actProgressById.get(act.id);
+                  if (!ap) return null;
+                  return (
+                    <li key={act.id}>
+                      <button
+                        type="button"
+                        className="analytics-act-btn"
+                        onClick={() => {
+                          onJumpToAct(act.id);
+                          onClose();
+                        }}
+                      >
+                        <div className="analytics-row__header">
+                          <span className="analytics-row__label">
+                            <span className="font-mono meta-text">ACT {act.romanNumeral}</span>{' '}
+                            {act.title}
+                          </span>
+                          <span className="font-mono tabular-nums meta-text">
+                            {ap.read} / {ap.total} ({ap.percent}%)
+                          </span>
+                        </div>
+                        <div className="progress__track progress__track--thin" aria-hidden="true">
+                          <div
+                            className={
+                              ap.percent === 100
+                                ? 'progress__fill progress__fill--completed'
+                                : 'progress__fill progress__fill--bendis'
+                            }
+                            style={{ width: `${ap.percent}%` }}
+                          />
+                        </div>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
 
           <div className="analytics-two-col">
+            <section className="analytics-section" aria-label="Progress by track">
+              <h3 className="eyebrow">By Storyline Track</h3>
+              <div className="analytics-list">
+                {sortedLanes.map((lane) => {
+                  const lp = laneProgressById.get(lane.id);
+                  if (!lp) return null;
+                  const cssKey = getLaneCssKey(lane.colorToken);
+                  return (
+                    <div key={lane.id} className="analytics-row">
+                      <div className="analytics-row__header">
+                        <LaneBadge lane={lane} compact />
+                        <span className="font-mono tabular-nums meta-text">
+                          {lp.read} / {lp.total}
+                        </span>
+                      </div>
+                      <div
+                        className="progress__track progress__track--thin"
+                        role="progressbar"
+                        aria-label={`${lane.title} progress`}
+                        aria-valuenow={lp.percent}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                      >
+                        <div
+                          className={`progress__fill progress__fill--${cssKey}`}
+                          style={{ width: `${lp.percent}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
             <section className="analytics-section" aria-label="Progress by priority">
               <h3 className="eyebrow">By Priority</h3>
               <div className="analytics-list">
@@ -247,40 +285,11 @@ export function AnalyticsPanel({
                 })}
               </div>
             </section>
-
-            <section className="analytics-section" aria-label="Progress by type">
-              <h3 className="eyebrow">By Type</h3>
-              <div className="analytics-list">
-                {CLASSIFICATION_ORDER.map((cls) => {
-                  const cp = globalProgress.byClassification[cls];
-                  return (
-                    <div key={cls} className="analytics-row">
-                      <div className="analytics-row__header">
-                        <span className="analytics-row__label">{getClassificationLabel(cls)}</span>
-                        <span className="font-mono tabular-nums meta-text">
-                          {cp.read} / {cp.total}
-                        </span>
-                      </div>
-                      <div className="progress__track progress__track--thin" aria-hidden="true">
-                        <div
-                          className={
-                            cp.percent === 100
-                              ? 'progress__fill progress__fill--completed'
-                              : 'progress__fill progress__fill--progress'
-                          }
-                          style={{ width: `${cp.percent}%` }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
           </div>
 
-          <section className="analytics-section" aria-label="Progress by era">
-            <h3 className="eyebrow">All {allEras.length} Eras</h3>
-            <ul className="analytics-era-chart">
+          <section className="analytics-section" aria-label="Progress by chapter">
+            <h3 className="eyebrow">All {allEras.length} Chapters</h3>
+            <ul className="analytics-chapter-grid">
               {allEras.map((era) => {
                 const ep = eraProgressById.get(era.id);
                 const read = ep?.read ?? 0;
@@ -294,33 +303,31 @@ export function AnalyticsPanel({
                       type="button"
                       className={
                         isActive
-                          ? 'analytics-era-btn analytics-era-btn--active'
-                          : 'analytics-era-btn'
+                          ? 'analytics-chapter-tile analytics-chapter-tile--active'
+                          : 'analytics-chapter-tile'
                       }
                       onClick={() => {
                         onJumpToEra(era.id);
                         onClose();
                       }}
                     >
-                      <span className="analytics-era-btn__title">
+                      <div className="analytics-row__header">
                         <span className="font-mono meta-text">{era.code}</span>
-                        <span>{era.shortTitle}</span>
-                      </span>
-                      <span className="analytics-era-btn__bar-wrap" aria-hidden="true">
-                        <span className="progress__track progress__track--thin">
-                          <span
-                            className={
-                              pct === 100
-                                ? 'progress__fill progress__fill--completed'
-                                : 'progress__fill progress__fill--bendis'
-                            }
-                            style={{ width: `${pct}%` }}
-                          />
+                        <span className="font-mono tabular-nums meta-text">
+                          {read}/{total}
                         </span>
-                      </span>
-                      <span className="font-mono tabular-nums meta-text analytics-era-btn__nums">
-                        {read}/{total}
-                      </span>
+                      </div>
+                      <span className="analytics-chapter-tile__name">{era.shortTitle}</span>
+                      <div className="progress__track progress__track--thin" aria-hidden="true">
+                        <div
+                          className={
+                            pct === 100
+                              ? 'progress__fill progress__fill--completed'
+                              : 'progress__fill progress__fill--bendis'
+                          }
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
                     </button>
                   </li>
                 );

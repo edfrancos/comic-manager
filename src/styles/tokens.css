@@ -20,29 +20,29 @@
   color-scheme: dark;
 
   /* ------------------------------------------------------------------------
-     1. Obsidian Poster Surfaces, Canvas & Borders
+     1. Obsidian Comic-Ink Surfaces, Canvas & Borders
      ------------------------------------------------------------------------ */
-  --surface-canvas: #0d1117;
-  --surface-recessed: #10151c;
-  --surface-1: #12171f;
-  --surface-2: #161d27;
-  --surface-3: #1e2735;
+  --surface-canvas: #0b0e14;
+  --surface-recessed: #0e121a;
+  --surface-1: #131822;
+  --surface-2: #1a2230;
+  --surface-3: #222c3d;
   --surface-scrim: rgba(7, 10, 14, 0.78);
 
   --border-hairline: rgba(220, 232, 248, 0.09);
   --border-hairline-solid: #232c3b;
   --border-subtle: rgba(220, 232, 248, 0.06);
   --border-strong: #3a4659;
-  --border-control: #69778c; /* WCAG 1.4.11 >= 3.0:1 across canvas through #212B3A */
-  --focus-ring: #7ec4f8;     /* 7.97:1 - 10.04:1 across obsidian surfaces */
+  --border-control: #69778c; /* WCAG 1.4.11 >= 3.0:1 across canvas through #222C3D */
+  --focus-ring: #7ec4f8;     /* 7.45:1 - 10.25:1 across comic-ink surfaces */
 
   /* ------------------------------------------------------------------------
-     2. Typography Inks (WCAG 2.1 AA >= 4.5:1 on canvas through #1E2735)
+     2. Typography Inks (WCAG 2.1 AA >= 4.5:1 on canvas through #222C3D)
      ------------------------------------------------------------------------ */
-  --ink-primary: #f4f6f8;   /* 13.88:1 - 17.47:1 */
-  --ink-secondary: #a4b0c2; /*  6.85:1 -  8.62:1 */
-  --ink-tertiary: #8b98ab;  /*  5.14:1 -  6.47:1 (use #A4B0C2+ on #2A3648 hover) */
-  --ink-inverse: #0d1117;
+  --ink-primary: #f4f6f8;   /* 12.96:1 - 17.83:1 */
+  --ink-secondary: #a4b0c2; /*  6.40:1 -  8.80:1 */
+  --ink-tertiary: #8b98ab;  /*  4.80:1 -  6.60:1 (use #A4B0C2+ on #2A3648 hover) */
+  --ink-inverse: #0b0e14;
 
   /* ------------------------------------------------------------------------
      3. Poster Track Colors (Solid vertical rail + circular node + soft badge)
@@ -204,6 +204,28 @@
   --shadow-none: none;
   --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.28);
   --shadow-overlay: 0 18px 44px rgba(0, 0, 0, 0.58);
+
+  /* ------------------------------------------------------------------------
+     10b. Visual Comic-Book Tokens (Covers, Corner Box, Scrims, Glass Dock)
+     ------------------------------------------------------------------------ */
+  --cover-radius: 10px;
+  --cover-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --cover-halftone: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  --cover-halftone-size: 7px 7px;
+  --corner-box-bg: rgba(11, 14, 20, 0.9);
+  --bottom-nav-height: 64px;
+  --bottom-nav-bg: rgba(15, 20, 29, 0.94);
+  --hero-scrim: linear-gradient(
+    90deg,
+    rgba(11, 14, 20, 0.92) 0%,
+    rgba(11, 14, 20, 0.78) 55%,
+    rgba(11, 14, 20, 0.56) 100%
+  );
+  --act-scrim: linear-gradient(
+    180deg,
+    rgba(11, 14, 20, 0.35) 0%,
+    rgba(11, 14, 20, 0.88) 100%
+  );
 
   /* ------------------------------------------------------------------------
      11. Transitions & Motion

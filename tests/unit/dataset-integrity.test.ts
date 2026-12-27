@@ -1,14 +1,16 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import Ajv2020 from 'ajv/dist/2020';
 import addFormats from 'ajv-formats';
 import { describe, expect, it } from 'vitest';
+import { resolveAlias } from '../../src/domain/storage';
 import type { ChronologyDataset } from '../../src/domain/types';
 
 interface IdRegistry {
   registryVersion: string;
   datasetVersion: string;
   generatedAt: string;
+  actIds: string[];
   eraIds: string[];
   laneIds: string[];
   seriesIds: string[];
@@ -82,8 +84,24 @@ describe('Canonical chronology dataset integrity', () => {
     expect(isValid).toBe(true);
   });
 
-  it('contains the exact approved collection counts', () => {
-    expect(dataset.eras).toHaveLength(12);
+  it('contains the exact approved v2.0.0 collection counts, 4 Acts, and on-disk artwork', () => {
+    expect(dataset.datasetVersion).toBe('2.0.0');
+
+    const acts = dataset.acts ?? [];
+    expect(acts).toHaveLength(4);
+    expect(acts.map((act) => act.id)).toEqual([
+      'act-1-fractured',
+      'act-2-shadows',
+      'act-3-new-age',
+      'act-4-secret-wars',
+    ]);
+    for (const act of acts) {
+      expect(act.artwork.startsWith('./art/') && act.artwork.endsWith('.webp')).toBe(true);
+      const diskPath = resolve(process.cwd(), 'public', act.artwork.replace(/^\.\//, ''));
+      expect(existsSync(diskPath), `Missing artwork file on disk: ${diskPath}`).toBe(true);
+    }
+
+    expect(dataset.eras).toHaveLength(16);
     expect(dataset.eras.map((era) => era.code)).toEqual([
       '00',
       '01',
@@ -97,19 +115,35 @@ describe('Canonical chronology dataset integrity', () => {
       '09',
       '10',
       '11',
+      '12',
+      '13',
+      '14',
+      '15',
     ]);
     expect(dataset.lanes).toHaveLength(3);
     expect(dataset.series).toHaveLength(77);
     expect(dataset.issues).toHaveLength(713);
     expect(new Set(dataset.issues.map((issue) => issue.id)).size).toBe(713);
-    expect(dataset.blocks).toHaveLength(72);
-    expect(dataset.fineOrderGroups).toHaveLength(8);
-    expect(dataset.fineOrderGroups.filter((group) => group.required)).toHaveLength(4);
-    expect(dataset.fineOrderGroups.filter((group) => !group.required)).toHaveLength(4);
+    expect(dataset.blocks).toHaveLength(81);
+    expect(dataset.fineOrderGroups).toHaveLength(10);
+    expect(dataset.fineOrderGroups.filter((group) => group.required).map((g) => g.id).sort()).toEqual([
+      'fine-infinity',
+      'fine-secret-invasion',
+      'fine-siege',
+      'fine-time-runs-out',
+    ]);
+    const optionalGroupIds = dataset.fineOrderGroups.filter((group) => !group.required).map((g) => g.id);
+    expect(optionalGroupIds).toHaveLength(6);
+    expect(optionalGroupIds).toContain('fine-avengers-world');
+    expect(optionalGroupIds).toContain('fine-incursions');
+    expect(dataset.dependencies).toHaveLength(108);
     expect(dataset.convergences).toHaveLength(5);
+    expect(Object.keys(dataset.idAliases)).toHaveLength(6);
   });
 
-  it('has zero duplicate IDs across every collection and exact 1:1 parity with data/id-registry.json', () => {
+  it('has zero duplicate IDs, exact id-registry parity (retaining retired v1 aliases), and valid idAliases', () => {
+    const acts = dataset.acts ?? [];
+    const actIds = acts.map((item) => item.id);
     const eraIds = dataset.eras.map((item) => item.id);
     const laneIds = dataset.lanes.map((item) => item.id);
     const seriesIds = dataset.series.map((item) => item.id);
@@ -119,6 +153,7 @@ describe('Canonical chronology dataset integrity', () => {
     const dependencyIds = dataset.dependencies.map((item) => item.id);
     const convergenceIds = dataset.convergences.map((item) => item.id);
 
+    assertUniqueIds('acts', actIds);
     assertUniqueIds('eras', eraIds);
     assertUniqueIds('lanes', laneIds);
     assertUniqueIds('series', seriesIds);
@@ -129,16 +164,42 @@ describe('Canonical chronology dataset integrity', () => {
     assertUniqueIds('convergences', convergenceIds);
 
     expect(idRegistry.datasetVersion).toBe(dataset.datasetVersion);
-    assertSetParity('eraIds', eraIds, idRegistry.eraIds);
+    assertSetParity('actIds', actIds, idRegistry.actIds);
     assertSetParity('laneIds', laneIds, idRegistry.laneIds);
     assertSetParity('seriesIds', seriesIds, idRegistry.seriesIds);
     assertSetParity('issueIds', issueIds, idRegistry.issueIds);
-    assertSetParity('blockIds', blockIds, idRegistry.blockIds);
     assertSetParity('fineOrderGroupIds', fineOrderGroupIds, idRegistry.fineOrderGroupIds);
     assertSetParity('convergenceIds', convergenceIds, idRegistry.convergenceIds);
+
+    // Every active v2 era/block ID is registered; retired registry entries match idAliases 1:1
+    const eraIdSet = new Set(eraIds);
+    const blockIdSet = new Set(blockIds);
+    expect(eraIds.filter((id) => !idRegistry.eraIds.includes(id))).toEqual([]);
+    expect(blockIds.filter((id) => !idRegistry.blockIds.includes(id))).toEqual([]);
+    const retiredEraIds = idRegistry.eraIds.filter((id) => !eraIdSet.has(id));
+    const retiredBlockIds = idRegistry.blockIds.filter((id) => !blockIdSet.has(id));
+    const aliasKeys = Object.keys(dataset.idAliases).sort();
+    expect([...retiredEraIds, ...retiredBlockIds].sort()).toEqual(aliasKeys);
+    for (const retiredId of retiredEraIds) {
+      const target = resolveAlias(retiredId, dataset.idAliases);
+      expect(eraIdSet.has(target), `Retired era ${retiredId} -> ${target}`).toBe(true);
+    }
+    for (const retiredId of retiredBlockIds) {
+      const target = resolveAlias(retiredId, dataset.idAliases);
+      expect(blockIdSet.has(target), `Retired block ${retiredId} -> ${target}`).toBe(true);
+    }
+
+    // All 6 idAliases resolve cleanly with zero cycles
+    for (const [alias, target] of Object.entries(dataset.idAliases)) {
+      expect(alias).not.toBe(target);
+      expect(Object.prototype.hasOwnProperty.call(dataset.idAliases, target)).toBe(false);
+    }
   });
 
-  it('has zero dangling cross-entity references and assigns each issue to exactly one block', () => {
+  it('has zero dangling cross-entity references, bidirectional act<->era links, and single block per issue', () => {
+    const acts = dataset.acts ?? [];
+    const actById = new Map(acts.map((item) => [item.id, item]));
+    const eraById = new Map(dataset.eras.map((item) => [item.id, item]));
     const eraIds = new Set(dataset.eras.map((item) => item.id));
     const laneIds = new Set(dataset.lanes.map((item) => item.id));
     const seriesIds = new Set(dataset.series.map((item) => item.id));
@@ -146,6 +207,23 @@ describe('Canonical chronology dataset integrity', () => {
     const blockIds = new Set(dataset.blocks.map((item) => item.id));
     const fineOrderGroupIds = new Set(dataset.fineOrderGroups.map((item) => item.id));
     const convergenceIds = new Set(dataset.convergences.map((item) => item.id));
+
+    // Bidirectional act.eraIds <-> era.actId partitioning all 16 eras
+    const seenEraIds = new Set<string>();
+    for (const act of acts) {
+      for (const eraId of act.eraIds) {
+        const era = eraById.get(eraId);
+        expect(era, `Act ${act.id} references unknown era ${eraId}`).toBeDefined();
+        expect(era?.actId, `Era ${eraId} actId mismatch`).toBe(act.id);
+        expect(seenEraIds.has(eraId), `Era ${eraId} assigned to multiple acts`).toBe(false);
+        seenEraIds.add(eraId);
+      }
+    }
+    expect(seenEraIds.size).toBe(dataset.eras.length);
+    for (const era of dataset.eras) {
+      expect(era.actId, `Era ${era.id} missing actId`).toBeDefined();
+      expect(actById.get(era.actId!)?.eraIds).toContain(era.id);
+    }
 
     expect(eraIds.has(dataset.defaultUserProgress.activeEraId)).toBe(true);
     for (const issueId of dataset.defaultUserProgress.readIssueIds) {
@@ -338,15 +416,13 @@ describe('Canonical chronology dataset integrity', () => {
       }
     }
 
-    expect(readCountByEra.get('era-00-origins')).toBe(0);
-    expect(readCountByEra.get('era-01-disassembled-house-of-m')).toBe(0);
-    expect(readCountByEra.get('era-02-civil-war')).toBe(0);
     expect(readCountByEra.get('era-03-the-initiative')).toBe(11);
-    expect(readCountByEra.get('era-04-secret-invasion')).toBe(14);
-    for (const eraCode of ['05', '06', '07', '08', '09', '10', '11']) {
+    expect(readCountByEra.get('era-04-secret-invasion')).toBe(8);
+    expect(readCountByEra.get('era-07-heroic-age')).toBe(6);
+    for (const eraCode of ['00', '01', '02', '05', '06', '08', '09', '10', '11', '12', '13', '14', '15']) {
       const era = dataset.eras.find((item) => item.code === eraCode);
       expect(era).toBeDefined();
-      expect(readCountByEra.get(era!.id), `Era ${eraCode} should start with 0 read issues`).toBe(0);
+      expect(readCountByEra.get(era!.id), `Chapter ${eraCode} should start with 0 read issues`).toBe(0);
     }
   });
 

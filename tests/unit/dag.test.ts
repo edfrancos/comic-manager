@@ -100,7 +100,7 @@ describe('DAG utilities (dag.ts)', () => {
   });
 
   describe('computeRecommendedLinearOrder', () => {
-    it('returns all 72 canonical blocks deterministically with zero unresolved nodes or dangling edges', () => {
+    it('returns all 81 canonical blocks deterministically with zero unresolved nodes or dangling edges', () => {
       const first = computeRecommendedLinearOrder(dataset);
       const second = computeRecommendedLinearOrder(dataset);
 
@@ -108,8 +108,8 @@ describe('DAG utilities (dag.ts)', () => {
       expect(first.unresolvedBlockIds).toEqual([]);
       expect(first.cycles).toEqual([]);
       expect(first.danglingDependencies).toEqual([]);
-      expect(first.orderedBlocks).toHaveLength(72);
-      expect(new Set(first.orderedBlockIds).size).toBe(72);
+      expect(first.orderedBlocks).toHaveLength(81);
+      expect(new Set(first.orderedBlockIds).size).toBe(81);
       expect(first.orderedBlockIds).toEqual(second.orderedBlockIds);
     });
 
@@ -199,7 +199,7 @@ describe('DAG utilities (dag.ts)', () => {
         'era-04-secret-invasion': ['conv-secret-invasion'],
         'era-05-dark-reign': ['conv-dark-reign'],
         'era-06-siege': ['conv-siege'],
-        'era-10-marvel-now-hickman': ['conv-marvel-now-handoff'],
+        'era-11-avengers-world': ['conv-marvel-now-handoff'],
       };
 
       for (const [eraId, expectedIds] of Object.entries(expectedByEra)) {

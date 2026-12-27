@@ -39,11 +39,11 @@ describe('Progress calculators & immutable updaters (progress.ts)', () => {
     expect(global.remaining).toBe(688);
     expect(global.ratio).toBeCloseTo(25 / 713, 10);
     expect(global.percent).toBe(Math.round((25 / 713) * 100));
-    expect(global.totalBlocks).toBe(72);
+    expect(global.totalBlocks).toBe(81);
     expect(global.completedBlocks).toBe(3);
     expect(global.inProgressBlocks).toBe(0);
     expect(global.skippedBlocks).toBe(0);
-    expect(global.unreadBlocks).toBe(69);
+    expect(global.unreadBlocks).toBe(78);
     expect(global.preservedUnknownCount).toBe(0);
   });
 
@@ -184,7 +184,7 @@ describe('Progress calculators & immutable updaters (progress.ts)', () => {
     const progress = createDefaultProgress(dataset);
     const global = getGlobalProgress(dataset, progress);
 
-    // Eras partition all 72 blocks and 713 canonical issues disjointly
+    // Chapters (eras) partition all 81 blocks and 713 canonical issues disjointly
     let eraTotalIssues = 0;
     let eraReadIssues = 0;
     let eraTotalBlocks = 0;
@@ -207,7 +207,41 @@ describe('Progress calculators & immutable updaters (progress.ts)', () => {
     expect(eraTotalBlocks).toBe(global.totalBlocks);
     expect(eraCompletedBlocks).toBe(global.completedBlocks);
 
-    // Priorities partition all 72 blocks and 713 canonical issues disjointly
+    // Verify exact v2.0.0 Chapter & Act baselines
+    expect(getEraProgress('era-03-the-initiative', dataset, progress)).toMatchObject({
+      read: 11,
+      total: 48,
+    });
+    expect(getEraProgress('era-04-secret-invasion', dataset, progress)).toMatchObject({
+      read: 8,
+      total: 34,
+    });
+    expect(getEraProgress('era-07-heroic-age', dataset, progress)).toMatchObject({
+      read: 6,
+      total: 113,
+    });
+
+    const expectedActs: Record<string, { read: number; total: number }> = {
+      'act-1-fractured': { read: 11, total: 153 },
+      'act-2-shadows': { read: 8, total: 140 },
+      'act-3-new-age': { read: 6, total: 303 },
+      'act-4-secret-wars': { read: 0, total: 117 },
+    };
+    for (const act of dataset.acts ?? []) {
+      const actRead = act.eraIds.reduce(
+        (sum, eraId) => sum + getEraProgress(eraId, dataset, progress).read,
+        0,
+      );
+      const actTotal = act.eraIds.reduce(
+        (sum, eraId) => sum + getEraProgress(eraId, dataset, progress).total,
+        0,
+      );
+      expect({ read: actRead, total: actTotal }, `Act ${act.id} baseline`).toEqual(
+        expectedActs[act.id],
+      );
+    }
+
+    // Priorities partition all 81 blocks and 713 canonical issues disjointly
     const priorities: BlockPriority[] = ['essential', 'recommended', 'optional'];
     let priorityTotalIssues = 0;
     let priorityReadIssues = 0;

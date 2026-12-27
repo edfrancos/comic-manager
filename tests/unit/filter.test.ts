@@ -11,11 +11,11 @@ const dataset = JSON.parse(
 ) as ChronologyDataset;
 
 describe('Multi-facet filtering and search (filter.ts)', () => {
-  it('returns all 72 blocks and 713 unique issues when no criteria are active', () => {
+  it('returns all 81 blocks and 713 unique issues when no criteria are active', () => {
     const progress = createDefaultProgress(dataset);
     const result = applyFilters(dataset, progress, {});
 
-    expect(result.totalMatchingBlocks).toBe(72);
+    expect(result.totalMatchingBlocks).toBe(81);
     expect(result.totalMatchingIssues).toBe(713);
     expect(new Set(result.matchingIssueIds).size).toBe(713);
   });
@@ -131,39 +131,40 @@ describe('Multi-facet filtering and search (filter.ts)', () => {
     expect(Object.values(empty.matchingEraCounts).every((count) => count === 0)).toBe(true);
   });
 
-  it('scopes eraId cleanly for vertical-slice Eras 04 and 05 and supports eraId "all"', () => {
+  it('scopes eraId cleanly for Chapters 04 (4 blocks / 34 issues) and 05 (7 blocks / 70 issues) and supports "all"', () => {
     const progress = createDefaultProgress(dataset);
 
     const era04 = applyFilters(dataset, progress, { eraId: 'era-04-secret-invasion' });
     const era05 = applyFilters(dataset, progress, { eraId: 'era-05-dark-reign' });
-    const expectedEra04Count = dataset.blocks.filter(
-      (block) => block.eraId === 'era-04-secret-invasion',
-    ).length;
-    const expectedEra05Count = dataset.blocks.filter(
-      (block) => block.eraId === 'era-05-dark-reign',
-    ).length;
 
-    expect(era04.totalMatchingBlocks).toBe(expectedEra04Count);
-    expect(era04.matchingEraCounts['era-04-secret-invasion']).toBe(expectedEra04Count);
+    expect(era04.totalMatchingBlocks).toBe(4);
+    expect(era04.totalMatchingIssues).toBe(34);
+    expect(era04.matchingEraCounts['era-04-secret-invasion']).toBe(4);
     expect(era04.matchingEraCounts['era-05-dark-reign']).toBe(0);
     expect(era04.matchingBlockIds).toContain('block-secret-invasion-event');
     expect(era04.matchingBlockIds).toContain('block-mighty-avengers-12-19');
-    expect(era04.matchingBlockIds).toContain('block-shield-2010');
+    expect(era04.matchingBlockIds).not.toContain('block-shield-2010');
 
-    expect(era05.totalMatchingBlocks).toBe(expectedEra05Count);
-    expect(era05.matchingEraCounts['era-05-dark-reign']).toBe(expectedEra05Count);
+    expect(era05.totalMatchingBlocks).toBe(7);
+    expect(era05.totalMatchingIssues).toBe(70);
+    expect(era05.matchingEraCounts['era-05-dark-reign']).toBe(7);
     expect(era05.matchingEraCounts['era-04-secret-invasion']).toBe(0);
     expect(era05.matchingBlockIds).toContain('block-secret-warriors-1-9');
 
     const allEras = applyFilters(dataset, progress, { eraId: 'all' });
-    expect(allEras.totalMatchingBlocks).toBe(72);
+    expect(allEras.totalMatchingBlocks).toBe(81);
 
     const hickmanInEra04 = applyFilters(dataset, progress, {
       eraId: 'era-04-secret-invasion',
       laneId: 'lane-hickman',
     });
-    expect(hickmanInEra04.matchingBlockIds).toContain('block-shield-2010');
-    expect(hickmanInEra04.matchingBlockIds).toContain('block-shield-2011');
-    expect(hickmanInEra04.matchingBlockIds).toContain('block-mighty-avengers-12-19');
+    expect(hickmanInEra04.matchingBlockIds).toEqual(['block-mighty-avengers-12-19']);
+
+    const hickmanInEra07 = applyFilters(dataset, progress, {
+      eraId: 'era-07-heroic-age',
+      laneId: 'lane-hickman',
+    });
+    expect(hickmanInEra07.matchingBlockIds).toContain('block-shield-2010');
+    expect(hickmanInEra07.matchingBlockIds).toContain('block-shield-2011');
   });
 });

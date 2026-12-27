@@ -20,19 +20,51 @@ interface AxeResults {
 
 const AXE_PATH = resolve(process.cwd(), 'node_modules/axe-core/axe.min.js');
 
-const EXPECTED_ERA_COUNTS: readonly { code: string; id: string; count: string }[] = [
-  { code: '00', id: 'era-00-origins', count: '0/20' },
-  { code: '01', id: 'era-01-disassembled-house-of-m', count: '0/50' },
-  { code: '02', id: 'era-02-civil-war', count: '0/35' },
-  { code: '03', id: 'era-03-the-initiative', count: '11/48' },
-  { code: '04', id: 'era-04-secret-invasion', count: '14/46' },
-  { code: '05', id: 'era-05-dark-reign', count: '0/70' },
-  { code: '06', id: 'era-06-siege', count: '0/67' },
-  { code: '07', id: 'era-07-heroic-age', count: '0/70' },
-  { code: '08', id: 'era-08-fear-itself', count: '0/91' },
-  { code: '09', id: 'era-09-avx', count: '0/71' },
-  { code: '10', id: 'era-10-marvel-now-hickman', count: '0/135' },
-  { code: '11', id: 'era-11-secret-wars', count: '0/10' },
+const EXPECTED_ACTS: readonly {
+  roman: string;
+  count: string;
+  chapters: readonly { code: string; count: string }[];
+}[] = [
+  {
+    roman: 'I',
+    count: '11 / 153',
+    chapters: [
+      { code: '00', count: '0/20' },
+      { code: '01', count: '0/50' },
+      { code: '02', count: '0/35' },
+      { code: '03', count: '11/48' },
+    ],
+  },
+  {
+    roman: 'II',
+    count: '8 / 140',
+    chapters: [
+      { code: '04', count: '8/34' },
+      { code: '05', count: '0/70' },
+      { code: '06', count: '0/36' },
+    ],
+  },
+  {
+    roman: 'III',
+    count: '6 / 303',
+    chapters: [
+      { code: '07', count: '6/113' },
+      { code: '08', count: '0/91' },
+      { code: '09', count: '0/71' },
+      { code: '10', count: '0/28' },
+    ],
+  },
+  {
+    roman: 'IV',
+    count: '0 / 117',
+    chapters: [
+      { code: '11', count: '0/20' },
+      { code: '12', count: '0/21' },
+      { code: '13', count: '0/41' },
+      { code: '14', count: '0/25' },
+      { code: '15', count: '0/10' },
+    ],
+  },
 ];
 
 async function assertNoHorizontalOverflow(page: Page, contextLabel: string): Promise<void> {
@@ -49,8 +81,14 @@ async function assertNoHorizontalOverflow(page: Page, contextLabel: string): Pro
 async function runAxeAudit(
   page: Page,
   contextLabel: string,
-  options?: { deferAssert?: boolean },
-): Promise<AxeResults & { severe: AxeViolation[]; label: string }> {
+): Promise<{
+  label: string;
+  total: number;
+  severe: AxeViolation[];
+  headingOrder: AxeViolation[];
+  contrast: AxeViolation[];
+  all: AxeViolation[];
+}> {
   const hasAxe = await page.evaluate(
     () => typeof (window as unknown as { axe?: unknown }).axe !== 'undefined',
   );
@@ -67,9 +105,12 @@ async function runAxeAudit(
   const severe = results.violations.filter(
     (v) => v.impact === 'critical' || v.impact === 'serious',
   );
+  const headingOrder = results.violations.filter((v) => v.id === 'heading-order');
+  const contrast = results.violations.filter((v) => v.id === 'color-contrast');
+
   if (results.violations.length > 0) {
     console.log(
-      `[axe:${contextLabel}] total=${results.violations.length} severe=${severe.length} details=${JSON.stringify(
+      `[axe:${contextLabel}] total=${results.violations.length} severe=${severe.length} headingOrder=${headingOrder.length} contrast=${contrast.length} details=${JSON.stringify(
         results.violations.map((v) => ({
           id: v.id,
           impact: v.impact,
@@ -83,281 +124,309 @@ async function runAxeAudit(
     console.log(`[axe:${contextLabel}] 0 violations`);
   }
 
-  if (!options?.deferAssert) {
-    expect(
-      severe,
-      `Critical/serious axe violations in ${contextLabel}: ${severe.map((v) => `${v.id} (${v.impact})`).join(', ')}`,
-    ).toEqual([]);
-  }
-
-  return { ...results, severe, label: contextLabel };
+  return {
+    label: contextLabel,
+    total: results.violations.length,
+    severe,
+    headingOrder,
+    contrast,
+    all: results.violations,
+  };
 }
 
-test.describe('Infographic Comic Map & Up Next QA Suite', () => {
-  test('1. renders exact 25/713 baseline, UpNextBanner progression (skipping read issues), and all 12 eras', async ({
+test.describe('v2.0.0 Visual Comic-Book QA Suite', () => {
+  test('1. renders exact 25/713 baseline, UpNextBanner progression (skipping read issues), and all 4 Acts / 16 Chapters', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
 
-    // Header title + global deduplicated progress
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Marvel Reading Guide');
-    const globalProgress = page.getByLabel('Global deduplicated reading progress');
-    await expect(globalProgress).toContainText('25 / 713 read');
+    // Header <h1> & initial compact progress pill
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Marvel Saga');
+    const globalProgress = page.getByLabel('Global reading progress');
+    await expect(globalProgress).toContainText('25 / 713');
+    await expect(globalProgress).toContainText('4%');
 
-    // Era 04 is active focus on initial load with Reading Order as default
-    await expect(page.locator('#era-heading-era-04-secret-invasion')).toBeVisible();
-    await expect(page.locator('.era-header__metrics .progress__label')).toContainText('14 of 46 read');
-    await expect(page.getByRole('button', { name: 'Reading Order', exact: true })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    // Initial Act II / Chapter 04 Secret Invasion active
+    await expect(page.locator('#chapter-heading-era-04-secret-invasion')).toBeVisible();
+    await expect(page.locator('.chapter-header__metrics .progress__label')).toContainText('8 / 34');
 
-    // Up Next banner shows Step 1 of 34: New Avengers (2004) #38
+    // Up Next Hero Banner: Step 1 of 34 -> Mark #38 Read -> #39 (Step 2) -> Mark #39 Read -> skips #12 to #40 (Step 4)
     const upNext = page.getByRole('region', { name: 'Up next reading guide' });
     await expect(upNext).toBeVisible();
     await expect(upNext).toContainText('New Avengers (2004) #38');
     await expect(upNext).toContainText('Step 1 of 34');
 
-    // Click Mark #38 Read -> advances global 25 -> 26 and Up Next -> #39 (Step 2 of 34)
     await upNext.getByRole('button', { name: /Mark #38 Read/i }).click();
-    await expect(globalProgress).toContainText('26 / 713 read');
+    await expect(globalProgress).toContainText('26 / 713');
     await expect(upNext).toContainText('New Avengers (2004) #39');
     await expect(upNext).toContainText('Step 2 of 34');
 
-    // Click Mark #39 Read -> advances global 26 -> 27 and SKIPS already-read Mighty Avengers #12 to #40 (Step 4 of 34)
     await upNext.getByRole('button', { name: /Mark #39 Read/i }).click();
-    await expect(globalProgress).toContainText('27 / 713 read');
+    await expect(globalProgress).toContainText('27 / 713');
     await expect(upNext).toContainText('New Avengers (2004) #40');
     await expect(upNext).toContainText('Step 4 of 34');
 
-    // Reset via Backup modal back to 25-issue starter baseline for clean era count verification
-    await page.getByRole('button', { name: 'Backup' }).click();
+    // Reset back to starter 25/713 baseline via Backup modal
+    await page.locator('.top-nav').getByRole('button', { name: 'Backup' }).click();
     const backup = page.getByRole('dialog', { name: /^Backup$/i });
     await backup.getByRole('button', { name: /Reset to Starter/i }).click();
     await backup.getByRole('alertdialog').getByRole('button', { name: 'Confirm Reset' }).click();
-    await expect(globalProgress).toContainText('25 / 713 read');
+    await expect(globalProgress).toContainText('25 / 713');
 
-    // All 12 eras appear in Saga Roadmap spine with exact read/total baselines
-    const sidebar = page.getByRole('complementary', { name: 'Era navigation sidebar' });
-    const eraItems = sidebar.locator('nav[aria-label="Reading eras"] button');
-    await expect(eraItems).toHaveCount(12);
+    // Navigate all 4 Acts (ACT I..IV) and all 16 Chapters (00..15) with exact baseline counts
+    const actGroup = page.getByRole('group', { name: 'Story acts' });
+    await expect(actGroup.locator('button.act-card')).toHaveCount(4);
 
-    for (const era of EXPECTED_ERA_COUNTS) {
-      const btn = sidebar.locator('nav[aria-label="Reading eras"]').getByRole('button', {
-        name: new RegExp(`^${era.code}\\s`),
-      });
-      await expect(btn, `Era ${era.code} button should be visible`).toBeVisible();
-      await expect(btn, `Era ${era.code} baseline count mismatch`).toContainText(era.count);
+    let visitedChapters = 0;
+    for (const act of EXPECTED_ACTS) {
+      const actBtn = actGroup.getByRole('button', { name: new RegExp(`ACT ${act.roman}\\b`) });
+      await expect(actBtn).toBeVisible();
+      await expect(actBtn).toContainText(act.count);
+      await actBtn.click();
+
+      const chapterGroup = page.getByRole('group', { name: `Chapters in Act ${act.roman}` });
+      await expect(chapterGroup.locator('button.chapter-pill')).toHaveCount(act.chapters.length);
+
+      for (const ch of act.chapters) {
+        const chBtn = chapterGroup.getByRole('button', { name: new RegExp(`^${ch.code}\\b`) });
+        await expect(chBtn).toBeVisible();
+        await expect(chBtn).toContainText(ch.count);
+        await chBtn.click();
+        visitedChapters += 1;
+
+        if (ch.code === '09') {
+          for (const blockId of [
+            'block-ultimate-thor',
+            'block-ultimate-fallout',
+            'block-ultimate-hawkeye',
+            'block-ultimate-ultimates',
+          ]) {
+            await expect(page.locator(`#${blockId}`)).toContainText('ULTIMATE');
+          }
+        }
+      }
+
+      if (act.roman !== 'II') {
+        await expect(page.getByRole('region', { name: 'Continue reading' })).toContainText(
+          'Resume Secret Invasion',
+        );
+      }
     }
+    expect(visitedChapters).toBe(16);
 
-    // Jump to Era 00 Origins -> shows slim Resume Secret Invasion bar returning to Era 04
-    await sidebar.locator('nav[aria-label="Reading eras"]').getByRole('button', { name: /^00\s/ }).click();
-    await expect(page.locator('#era-heading-era-00-origins')).toBeVisible();
-    await expect(page.locator('.era-header__metrics .progress__label')).toContainText('0 of 20 read');
-    const slimBar = page.getByRole('region', { name: 'Continue reading' });
-    await expect(slimBar).toBeVisible();
-    await expect(slimBar).toContainText('New Avengers (2004) #38');
-
-    // Jump to Era 09 AvX and verify Ultimate Core tags
-    await sidebar.locator('nav[aria-label="Reading eras"]').getByRole('button', { name: /^09\s/ }).click();
-    await expect(page.locator('#era-heading-era-09-avx')).toBeVisible();
-    await expect(page.locator('.era-header__metrics .progress__label')).toContainText('0 of 71 read');
-    for (const blockId of [
-      'block-ultimate-thor',
-      'block-ultimate-fallout',
-      'block-ultimate-hawkeye',
-      'block-ultimate-ultimates',
-    ]) {
-      await expect(page.locator(`#${blockId}`)).toContainText('Ultimate Core');
-    }
-
-    // Jump to Era 11 Secret Wars
-    await sidebar.locator('nav[aria-label="Reading eras"]').getByRole('button', { name: /^11\s/ }).click();
-    await expect(page.locator('#era-heading-era-11-secret-wars')).toBeVisible();
-    await expect(page.locator('.era-header__metrics .progress__label')).toContainText('0 of 10 read');
-
-    // Return to Era 04 via slim Resume Secret Invasion CTA
-    await slimBar.getByRole('button', { name: /Resume Secret Invasion/i }).click();
-    await expect(page.locator('#era-heading-era-04-secret-invasion')).toBeVisible();
+    // Return to Chapter 04 Secret Invasion via slim Resume bar
+    await page.getByRole('button', { name: /Resume Secret Invasion/i }).click();
+    await expect(page.locator('#chapter-heading-era-04-secret-invasion')).toBeVisible();
     await expect(upNext).toBeVisible();
   });
 
-  test('2. syncs Levels 1-3, toggles Reading Order / Parallel Map, all 8 crossovers, and shared-issue dedup', async ({
+  test('2. opens VolumeSheet from ComicCoverCard, syncs Timeline modes/scopes & FineOrderDrawer (10 crossovers, exact -1 dedup)', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
 
-    const globalProgress = page.getByLabel('Global deduplicated reading progress');
-    const sidebar = page.getByRole('complementary', { name: 'Era navigation sidebar' });
+    const globalProgress = page.getByLabel('Global reading progress');
 
-    // Expand collapsible All Crossovers (8) <details> in sidebar
-    const crossoversSummary = sidebar.locator('details.sidebar-details summary');
-    await expect(crossoversSummary).toContainText('All Crossovers (8)');
-    await crossoversSummary.click();
-    await expect(sidebar.locator('.sidebar-crossovers button')).toHaveCount(8);
+    // Click ComicCoverCard -> opens VolumeSheet dialog & syncs issue checkbox live
+    const naCard = page.locator('button.cover-card#block-new-avengers-38-47');
+    await expect(naCard).toContainText('0/10');
+    await naCard.click();
 
-    // Default Reading Order (This Era = 6 blocks, All 12 Eras = 72 blocks) <-> Parallel Map
-    const spineWrap = page.getByLabel('Recommended reading order');
-    await expect(spineWrap).toBeVisible();
-    await expect(spineWrap.locator('.reading-spine__item')).toHaveCount(6);
+    const sheet = page.getByRole('dialog');
+    await expect(sheet).toBeVisible();
+    await expect(sheet).toContainText('New Avengers (2004)');
 
-    await spineWrap.getByRole('button', { name: 'All 12 Eras', exact: true }).click();
-    await expect(spineWrap.locator('.reading-spine__item')).toHaveCount(72);
+    const issue38 = sheet.locator('#sheet-issue-block-new-avengers-38-47-new-avengers-2004-38');
+    await issue38.click({ force: true });
+    await expect(issue38).toBeChecked();
+    await expect(globalProgress).toContainText('26 / 713');
+    await expect(naCard).toContainText('1/10');
 
-    await spineWrap.getByRole('button', { name: 'This Era', exact: true }).click();
-    await expect(spineWrap.locator('.reading-spine__item')).toHaveCount(6);
+    // Uncheck #38 to return to 25/713 and dismiss with Escape
+    await issue38.click({ force: true });
+    await expect(globalProgress).toContainText('25 / 713');
+    await expect(naCard).toContainText('0/10');
+    await page.keyboard.press('Escape');
+    await expect(sheet).toBeHidden();
 
-    await page.getByRole('button', { name: 'Parallel Map', exact: true }).click();
-    await expect(page.locator('.track-map-grid')).toBeVisible();
-
-    // Verify adaptive track columns (zero empty columns in Era 04!)
-    const trackCount = await page.locator('.track-col').count();
-    expect(trackCount).toBeGreaterThanOrEqual(2);
-
-    // Open Secret Invasion Level 3 drawer via toolbar Issue-by-Issue (34)
-    await page.locator('.era-toolbar').getByRole('button', { name: /Issue-by-Issue \(34\)/i }).click();
+    // Open FineOrderDrawer -> verify Switch Crossover <select> exposes all 10 crossovers
+    await page.locator('.chapter-crossover-banner').getByRole('button', { name: /34 Issues/i }).click();
     const drawer = page.getByRole('dialog');
     await expect(drawer).toBeVisible();
-    await expect(drawer).toContainText('Secret Invasion');
     await expect(drawer.locator('.drawer__progress-meta')).toContainText('8 / 34 total read');
 
-    // Switch Crossover <select> lists all 8 crossovers
     const switcher = drawer.getByLabel('Switch Crossover');
-    await expect(switcher.locator('option')).toHaveCount(8);
+    const options = switcher.locator('option');
+    await expect(options).toHaveCount(10);
+    const optionTexts = await options.allTextContents();
+    expect(optionTexts.filter((t) => t.startsWith('[Required]'))).toHaveLength(4);
+    expect(optionTexts.filter((t) => t.startsWith('[Optional]'))).toHaveLength(6);
+    expect(optionTexts.some((t) => t.includes('Avengers World'))).toBe(true);
+    expect(optionTexts.some((t) => t.includes('Incursions'))).toBe(true);
 
-    // Toggle shared issue Mighty Avengers (2007) #13 (step 7) OFF -> exact -1 delta globally
+    // Toggle shared issue Mighty Avengers (2007) #13 OFF -> exact -1 global delta (25 -> 24)
     const ma13 = drawer.locator('#fine-step-fine-secret-invasion-7');
     await expect(ma13).toBeChecked();
     await ma13.click({ force: true });
-
     await expect(ma13).not.toBeChecked();
     await expect(drawer.locator('.drawer__progress-meta')).toContainText('7 / 34 total read');
-    await expect(globalProgress).toContainText('24 / 713 read');
-    await expect(page.locator('.era-header__metrics .progress__label')).toContainText('13 of 46 read');
-    await expect(page.locator('#block-mighty-avengers-12-19 .block-card__fraction')).toContainText('7 / 8');
+    await expect(globalProgress).toContainText('24 / 713');
+    await expect(page.locator('#block-mighty-avengers-12-19')).toContainText('7/8');
 
-    // Restore Mighty Avengers (2007) #13 ON -> exact 25 / 713
+    // Toggle back ON -> exact 25 / 713
     await ma13.click({ force: true });
     await expect(ma13).toBeChecked();
     await expect(drawer.locator('.drawer__progress-meta')).toContainText('8 / 34 total read');
-    await expect(globalProgress).toContainText('25 / 713 read');
-    await expect(page.locator('.era-header__metrics .progress__label')).toContainText('14 of 46 read');
-    await expect(page.locator('#block-mighty-avengers-12-19 .block-card__fraction')).toContainText('8 / 8 ✓');
+    await expect(globalProgress).toContainText('25 / 713');
+    await expect(page.locator('#block-mighty-avengers-12-19')).toContainText('8/8');
 
-    // Use Switch Crossover <select> inside drawer to switch to Infinity (Required)
+    // Switch to Infinity -> Mark Required Read works & syncs
     await switcher.selectOption('fine-infinity');
-    await expect(drawer).toContainText('Infinity');
     await expect(drawer.locator('.badge--required').first()).toBeVisible();
     await expect(drawer.locator('.drawer__progress-meta')).toContainText('0 / 21 total read');
-    await expect(drawer.getByRole('button', { name: 'Mark Required Read' })).toBeVisible();
-
-    const infStep1 = drawer.locator('#fine-step-fine-infinity-1');
-    await infStep1.click({ force: true });
-    await expect(drawer.locator('.drawer__progress-meta')).toContainText('1 / 21 total read');
-    await expect(globalProgress).toContainText('26 / 713 read');
-    await infStep1.click({ force: true });
-    await expect(globalProgress).toContainText('25 / 713 read');
+    await drawer.getByRole('button', { name: 'Mark Required Read' }).click();
+    await expect(globalProgress).toContainText('46 / 713');
     await page.keyboard.press('Escape');
     await expect(drawer).toBeHidden();
 
-    // Verify Secret War (2004) shared-track chip in Era 00 and return via Resume Secret Invasion
-    await sidebar.locator('nav[aria-label="Reading eras"]').getByRole('button', { name: /^00\s/ }).click();
-    await expect(page.locator('#block-secret-war-2004')).toContainText('Shared');
-    await page.getByRole('button', { name: /Resume Secret Invasion/i }).click();
-    await expect(page.locator('#era-heading-era-04-secret-invasion')).toBeVisible();
+    // Reset back to 25/713 before Timeline verification
+    await page.locator('.top-nav').getByRole('button', { name: 'Backup' }).click();
+    const backup = page.getByRole('dialog', { name: /^Backup$/i });
+    await backup.getByRole('button', { name: /Reset to Starter/i }).click();
+    await backup.getByRole('alertdialog').getByRole('button', { name: 'Confirm Reset' }).click();
+    await expect(globalProgress).toContainText('25 / 713');
+
+    // Timeline tab: Single Track <-> Parallel Tracks, Scopes: Chapter | Act II | All 16 (81 volumes)
+    await page.locator('.top-nav').getByRole('button', { name: 'Timeline' }).click();
+    const timeline = page.locator('.timeline-view');
+    await expect(timeline).toBeVisible();
+    await expect(timeline).toContainText('Act II');
+    await expect(timeline).toContainText('17 volumes');
+
+    await timeline.getByRole('button', { name: 'Chapter', exact: true }).click();
+    await expect(timeline).toContainText('4 volumes');
+
+    await timeline.getByRole('button', { name: 'All 16', exact: true }).click();
+    await expect(timeline).toContainText('81 volumes');
+
+    await timeline.getByRole('button', { name: 'Act II', exact: true }).click();
+    await expect(timeline).toContainText('17 volumes');
+
+    await timeline.getByRole('button', { name: 'Parallel Tracks', exact: true }).click();
+    await expect(timeline.locator('.track-map-grid')).toBeVisible();
+
+    // Mini-cover card opens VolumeSheet & quick-check toggles live
+    const quickCheck = timeline
+      .locator('.mini-card')
+      .filter({ hasText: 'Secret Invasion Event' })
+      .locator('.mini-card__check');
+    await quickCheck.click();
+    await expect(globalProgress).toContainText('35 / 713');
+    await quickCheck.click();
+    await expect(globalProgress).toContainText('25 / 713');
+
+    await timeline
+      .locator('.mini-card__main')
+      .filter({ hasText: 'Secret Invasion Event' })
+      .click();
+    await expect(page.getByRole('dialog')).toContainText('Secret Invasion Event');
+    await page.keyboard.press('Escape');
   });
 
-  test('3. persists toggled issue AND active era across full reload via localStorage', async ({
+  test('3. persists toggled issue AND active Act/Chapter across full reload via localStorage', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
 
-    const globalProgress = page.getByLabel('Global deduplicated reading progress');
-    const naBlock = page.locator('#block-new-avengers-38-47');
-    await naBlock.getByRole('button', { name: /Issues \(10\)/ }).click();
-    await naBlock.getByLabel('New Avengers (2004) #38').first().click();
-    await expect(globalProgress).toContainText('26 / 713 read');
+    const globalProgress = page.getByLabel('Global reading progress');
+    await page.getByRole('region', { name: 'Up next reading guide' }).getByRole('button', { name: /Mark #38 Read/i }).click();
+    await expect(globalProgress).toContainText('26 / 713');
 
-    const sidebar = page.getByRole('complementary', { name: 'Era navigation sidebar' });
-    await sidebar.locator('nav[aria-label="Reading eras"]').getByRole('button', { name: /^05\s/ }).click();
-    await expect(page.locator('#era-heading-era-05-dark-reign')).toBeVisible();
+    // Switch to Act IV -> Chapter 12 Infinity
+    await page.getByRole('group', { name: 'Story acts' }).getByRole('button', { name: /ACT IV\b/ }).click();
+    await page.getByRole('group', { name: 'Chapters in Act IV' }).getByRole('button', { name: /^12\b/ }).click();
+    await expect(page.locator('#chapter-heading-era-12-infinity')).toBeVisible();
 
     await page.reload();
-    await expect(globalProgress).toContainText('26 / 713 read');
-    await expect(page.locator('#era-heading-era-05-dark-reign')).toBeVisible();
-    await expect(
-      page
-        .getByRole('complementary', { name: 'Era navigation sidebar' })
-        .locator('nav[aria-label="Reading eras"]')
-        .getByRole('button', { name: /^04\s/ }),
-    ).toContainText('15/46');
+    await expect(globalProgress).toContainText('26 / 713');
+    await expect(page.locator('#chapter-heading-era-12-infinity')).toBeVisible();
+    await expect(page.getByRole('group', { name: 'Story acts' }).getByRole('button', { name: /ACT II\b/ })).toContainText('9 / 140');
   });
 
-  test('4. executes global Sentry search with jump chips, track/status facets, and empty-state reset', async ({
+  test('4. searches across all 16 chapters returning clickable ComicCoverCard results, facets, and empty-state reset', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
 
-    await page.getByRole('button', { name: 'Search', exact: true }).click();
-    const searchRegion = page.getByRole('search', { name: 'Search comics' });
-    await expect(searchRegion).toBeVisible();
+    await page.locator('.top-nav').getByRole('button', { name: 'Search' }).click();
+    const searchView = page.locator('.search-view');
+    await expect(searchView).toBeVisible();
+    await expect(searchView).toContainText('81 volumes');
 
-    // Global "Sentry" search across all 12 eras
-    await searchRegion.getByRole('button', { name: 'All 12', exact: true }).click();
-    const searchInput = searchRegion.getByLabel(/Search series, issue, or era/i);
-    await searchInput.fill('Sentry');
+    // Search "Sentry" -> clickable cover cards + chapter jump chips
+    const input = searchView.getByLabel(/Search series, issue, or chapter/i);
+    await input.fill('Sentry');
+    await expect(searchView.locator('button.cover-card#block-sentry-2000-origins')).toBeVisible();
+    await expect(searchView.locator('button.cover-card#block-the-sentry-2005')).toBeVisible();
 
-    const eraHits = searchRegion.getByLabel('Matches by era');
-    await expect(eraHits).toBeVisible();
-    const era00Chip = eraHits.getByRole('button', { name: /00.*Origins/i });
-    await expect(era00Chip).toBeVisible();
-    await era00Chip.click();
-    await expect(page.locator('#era-heading-era-00-origins')).toBeVisible();
-    await expect(page.locator('#block-sentry-2000-origins')).toBeVisible();
+    // Open a cover result directly from Search
+    await searchView.locator('button.cover-card#block-sentry-2000-origins').click();
+    await expect(page.getByRole('dialog')).toContainText('The Sentry');
+    await page.keyboard.press('Escape');
 
-    // Clear and filter Track = Hickman, Status = Completed
-    await searchRegion.getByRole('button', { name: 'Clear Filters' }).click();
-    await searchRegion.getByLabel('Track').selectOption('lane-hickman');
-    await searchRegion.getByLabel('Status').selectOption('completed');
-    await expect(searchRegion.locator('.filter-bar__summary')).toContainText('2 blocks · 14 issues');
+    // Jump chip switches cleanly to Saga Chapter 00
+    await searchView.locator('.filter-bar__era-chips').getByRole('button', { name: /00.*Origins/i }).click();
+    await expect(page.locator('#chapter-heading-era-00-origins')).toBeVisible();
 
-    await eraHits.getByRole('button', { name: /04.*Secret Invasion/i }).click();
-    await expect(page.locator('#block-mighty-avengers-12-19')).toBeVisible();
-    await expect(page.locator('#block-shield-2010')).toBeVisible();
+    // Return to Search -> Track = Hickman, Status = Completed -> exact 2 volumes / 14 issues
+    await page.locator('.top-nav').getByRole('button', { name: 'Search' }).click();
+    await searchView.getByRole('button', { name: 'Clear Filters' }).click();
+    await searchView.getByLabel('Track').selectOption('lane-hickman');
+    await searchView.getByLabel('Status').selectOption('completed');
+    await expect(searchView).toContainText('2 volumes · 14 issues');
 
     // Zero-match empty state + Clear Filters CTA
-    await searchInput.fill('zxqv-no-such-comic-999');
-    const emptyState = page.locator('.empty-state');
+    await input.fill('zxqv-no-such-volume-999');
+    const emptyState = searchView.locator('.empty-state');
     await expect(emptyState).toBeVisible();
     await emptyState.getByRole('button', { name: 'Clear Filters' }).click();
     await expect(emptyState).toBeHidden();
-    await expect(page.locator('#block-secret-invasion-event')).toBeVisible();
+    await expect(searchView).toContainText('81 volumes');
   });
 
-  test('5. executes lossless JSON export -> invalid-import guard -> clear -> import -> reset round-trip', async ({
+  test('5. verifies Stats modal (4 Acts, 3 Tracks, 16 Chapters) and lossless Backup export -> clear -> import -> reset', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
 
-    const globalProgress = page.getByLabel('Global deduplicated reading progress');
+    const globalProgress = page.getByLabel('Global reading progress');
 
-    // Mark 1 extra issue read -> 26 / 713 via Up Next CTA
+    // Verify Stats modal structure
+    await page.locator('.top-nav').getByRole('button', { name: 'Stats' }).click();
+    const stats = page.getByRole('dialog', { name: /^Stats$/i });
+    await expect(stats).toBeVisible();
+    await expect(stats.locator('.analytics-act-btn')).toHaveCount(4);
+    await expect(stats.getByLabel('Progress by track').locator('.analytics-row')).toHaveCount(3);
+    await expect(stats.locator('.analytics-chapter-tile')).toHaveCount(16);
+    await page.keyboard.press('Escape');
+    await expect(stats).toBeHidden();
+
+    // Toggle #38 -> 26 / 713
     await page.getByRole('region', { name: 'Up next reading guide' }).getByRole('button', { name: /Mark #38 Read/i }).click();
-    await expect(globalProgress).toContainText('26 / 713 read');
+    await expect(globalProgress).toContainText('26 / 713');
 
-    // Open Backup modal & download real JSON backup
-    await page.getByRole('button', { name: 'Backup', exact: true }).click();
-    const backupDialog = page.getByRole('dialog', { name: /^Backup$/i });
-    await expect(backupDialog).toBeVisible();
-    await expect(backupDialog).toContainText('Save a Backup');
+    // Open Backup modal & export real JSON download
+    await page.locator('.top-nav').getByRole('button', { name: 'Backup' }).click();
+    const backup = page.getByRole('dialog', { name: /^Backup$/i });
+    await expect(backup).toBeVisible();
 
     const downloadPromise = page.waitForEvent('download');
-    await backupDialog.getByRole('button', { name: 'Download Backup' }).click();
+    await backup.getByRole('button', { name: 'Download Backup' }).click();
     const download = await downloadPromise;
     const downloadPath = await download.path();
     expect(downloadPath).not.toBeNull();
@@ -370,246 +439,267 @@ test.describe('Infographic Comic Map & Up Next QA Suite', () => {
     expect(exportedObj.readIssueIds).toHaveLength(26);
     expect(exportedObj.readIssueIds).toContain('new-avengers-2004-38');
 
-    // Invalid JSON paste triggers role="alert" without wiping live state
-    await backupDialog.getByLabel('Paste backup JSON').fill('{invalid-json');
-    await backupDialog.getByRole('button', { name: 'Preview Backup' }).click();
-    await expect(backupDialog.getByRole('alert')).toContainText(/could not be read/i);
-    await expect(globalProgress).toContainText('26 / 713 read');
+    // Invalid JSON triggers role="alert" without wiping live state
+    await backup.getByLabel('Paste backup JSON').fill('{invalid-json');
+    await backup.getByRole('button', { name: 'Preview Backup' }).click();
+    await expect(backup.getByRole('alert')).toContainText(/could not be read/i);
+    await expect(globalProgress).toContainText('26 / 713');
 
-    // Clear All via inline role="alertdialog" confirmation -> 0 / 713
-    await backupDialog.getByRole('button', { name: /Clear All/i }).click();
-    const clearConfirm = backupDialog.getByRole('alertdialog', { name: /Confirm clear all progress/i });
-    await expect(clearConfirm).toBeVisible();
-    await clearConfirm.getByRole('button', { name: 'Confirm Clear All' }).click();
-    await expect(backupDialog).toBeHidden();
-    await expect(globalProgress).toContainText('0 / 713 read');
+    // Clear All -> 0 / 713
+    await backup.getByRole('button', { name: /Clear All/i }).click();
+    await backup.getByRole('alertdialog').getByRole('button', { name: 'Confirm Clear All' }).click();
+    await expect(globalProgress).toContainText('0 / 713');
 
-    // Re-open Backup modal & import downloaded JSON via file input -> 26 / 713 restored
-    await page.getByRole('button', { name: 'Backup', exact: true }).click();
-    await expect(backupDialog).toBeVisible();
-    await backupDialog.locator('input[type="file"]').setInputFiles(downloadPath!);
-    await expect(backupDialog.locator('.backup-preview')).toContainText('26 read issues');
-    await backupDialog.getByRole('button', { name: 'Restore Progress' }).click();
-    await expect(backupDialog).toBeHidden();
-    await expect(globalProgress).toContainText('26 / 713 read');
+    // Import downloaded JSON -> 26 / 713 restored
+    await page.locator('.top-nav').getByRole('button', { name: 'Backup' }).click();
+    await backup.locator('input[type="file"]').setInputFiles(downloadPath!);
+    await expect(backup.locator('.backup-preview')).toContainText('26 read issues');
+    await backup.getByRole('button', { name: 'Restore Progress' }).click();
+    await expect(globalProgress).toContainText('26 / 713');
 
     // Reset to Starter -> 25 / 713
-    await page.getByRole('button', { name: 'Backup', exact: true }).click();
-    await expect(backupDialog).toBeVisible();
-    await backupDialog.getByRole('button', { name: /Reset to Starter/i }).click();
-    const resetConfirm = backupDialog.getByRole('alertdialog', {
-      name: /Confirm reset to starter progress/i,
-    });
-    await expect(resetConfirm).toBeVisible();
-    await resetConfirm.getByRole('button', { name: 'Confirm Reset' }).click();
-    await expect(globalProgress).toContainText('25 / 713 read');
+    await page.locator('.top-nav').getByRole('button', { name: 'Backup' }).click();
+    await backup.getByRole('button', { name: /Reset to Starter/i }).click();
+    await backup.getByRole('alertdialog').getByRole('button', { name: 'Confirm Reset' }).click();
+    await expect(globalProgress).toContainText('25 / 713');
   });
 
-  test('6a. has zero horizontal overflow on desktop (1440×900) across views and modals', async ({
+  test('6a. has zero horizontal overflow on desktop (1440×900) across all views, sheets, and modals', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
 
-    const sidebar = page.getByRole('complementary', { name: 'Era navigation sidebar' });
-    await assertNoHorizontalOverflow(page, 'desktop Era 04 reading order');
+    await assertNoHorizontalOverflow(page, 'desktop Saga Act II');
 
-    await page.getByRole('button', { name: 'All 12 Eras', exact: true }).click();
-    await assertNoHorizontalOverflow(page, 'desktop All 12 Eras reading order');
+    await page.getByRole('group', { name: 'Story acts' }).getByRole('button', { name: /ACT IV\b/ }).click();
+    await assertNoHorizontalOverflow(page, 'desktop Saga Act IV');
 
-    await page.getByRole('button', { name: 'Parallel Map', exact: true }).click();
-    await assertNoHorizontalOverflow(page, 'desktop Era 04 parallel map');
+    await page.locator('button.cover-card').first().click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await assertNoHorizontalOverflow(page, 'desktop VolumeSheet');
+    await page.keyboard.press('Escape');
 
-    await sidebar.locator('nav[aria-label="Reading eras"]').getByRole('button', { name: /^00\s/ }).click();
-    await assertNoHorizontalOverflow(page, 'desktop Era 00');
+    await page.locator('.top-nav').getByRole('button', { name: 'Timeline' }).click();
+    await assertNoHorizontalOverflow(page, 'desktop Timeline Single Track');
+    await page.getByRole('button', { name: 'Parallel Tracks', exact: true }).click();
+    await assertNoHorizontalOverflow(page, 'desktop Timeline Parallel Tracks');
 
-    await sidebar.locator('nav[aria-label="Reading eras"]').getByRole('button', { name: /^09\s/ }).click();
-    await assertNoHorizontalOverflow(page, 'desktop Era 09');
+    await page.locator('.top-nav').getByRole('button', { name: 'Search' }).click();
+    await assertNoHorizontalOverflow(page, 'desktop Search');
 
-    await page.getByRole('button', { name: 'Search', exact: true }).click();
-    await assertNoHorizontalOverflow(page, 'desktop Search panel');
-    await page.getByRole('button', { name: 'Close search' }).click();
+    await page.locator('.top-nav').getByRole('button', { name: 'Saga' }).click();
+    await page.getByRole('button', { name: /Resume Secret Invasion/i }).click();
+    await page.locator('.chapter-crossover-banner').getByRole('button', { name: /34 Issues/i }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await assertNoHorizontalOverflow(page, 'desktop FineOrderDrawer');
+    await page.keyboard.press('Escape');
 
-    await page.getByRole('button', { name: 'Stats', exact: true }).click();
+    await page.locator('.top-nav').getByRole('button', { name: 'Stats' }).click();
     await expect(page.getByRole('dialog', { name: /^Stats$/i })).toBeVisible();
     await assertNoHorizontalOverflow(page, 'desktop Stats modal');
     await page.keyboard.press('Escape');
 
-    await page.getByRole('button', { name: 'Backup', exact: true }).click();
+    await page.locator('.top-nav').getByRole('button', { name: 'Backup' }).click();
     await expect(page.getByRole('dialog', { name: /^Backup$/i })).toBeVisible();
     await assertNoHorizontalOverflow(page, 'desktop Backup modal');
     await page.keyboard.press('Escape');
   });
 
-  test('6b. has zero horizontal overflow and audits >=44px tap targets on mobile (390×844)', async ({
+  test('6b. has zero horizontal overflow and zero below-44px tap targets on mobile (390×844)', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
 
-    // Mobile visually renders "Marvel Guide" inside <h1>
-    await expect(page.locator('.app-header__title-short')).toBeVisible();
-    await expect(page.locator('.app-header__title-short')).toHaveText('Marvel Guide');
-
-    await assertNoHorizontalOverflow(page, 'mobile Era 04 reading order');
-
-    const smallTargets = await page.evaluate(() => {
-      const selectors = [
-        '.app-header__action-btn',
-        '.up-next button',
-        '.up-next-slim button',
-        '.era-rail__pill',
-        '.era-toolbar button',
-        '.lane-tab',
-        '.block-card__actions button',
-      ];
-      const issues: Array<{ selector: string; text: string; width: number; height: number }> = [];
-      for (const selector of selectors) {
-        const els = document.querySelectorAll<HTMLElement>(selector);
-        for (const el of els) {
-          const style = window.getComputedStyle(el);
-          if (style.display === 'none' || style.visibility === 'hidden') continue;
-          const rect = el.getBoundingClientRect();
-          if (rect.width === 0 || rect.height === 0) continue;
-          if (rect.height < 43.5 || rect.width < 43.5) {
-            issues.push({
-              selector,
-              text: (el.textContent ?? '').trim().slice(0, 32),
-              width: Math.round(rect.width * 10) / 10,
-              height: Math.round(rect.height * 10) / 10,
-            });
+    const measureSmallTargets = async (scopeLabel: string) => {
+      const issues = await page.evaluate((label) => {
+        const selectors = [
+          '.bottom-dock__btn',
+          '.hero-banner button',
+          '.hero-slim button',
+          '.act-card',
+          '.chapter-pill',
+          '.chapter-crossover-banner button',
+          '.segmented__btn',
+          '.lane-tab',
+          '.mini-card__check',
+          '.more-sheet__quick button',
+          '.more-sheet__item',
+          '.volume-sheet__actions button',
+        ];
+        const found: Array<{
+          scope: string;
+          selector: string;
+          text: string;
+          width: number;
+          height: number;
+        }> = [];
+        for (const selector of selectors) {
+          for (const el of document.querySelectorAll<HTMLElement>(selector)) {
+            const style = window.getComputedStyle(el);
+            if (style.display === 'none' || style.visibility === 'hidden') continue;
+            const rect = el.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) continue;
+            if (rect.height < 43.5 || rect.width < 43.5) {
+              found.push({
+                scope: label,
+                selector,
+                text: (el.textContent ?? '').trim().slice(0, 32),
+                width: Math.round(rect.width * 10) / 10,
+                height: Math.round(rect.height * 10) / 10,
+              });
+            }
           }
         }
-      }
+        return found;
+      }, scopeLabel);
       return issues;
-    });
-    console.log(`[mobile-tap-targets] below44=${smallTargets.length} details=${JSON.stringify(smallTargets)}`);
+    };
 
-    // Switch to Parallel Map on mobile
-    await page.getByRole('button', { name: 'Parallel Map', exact: true }).click();
-    await assertNoHorizontalOverflow(page, 'mobile Era 04 parallel map');
+    const allSmallTargets: Array<{
+      scope: string;
+      selector: string;
+      text: string;
+      width: number;
+      height: number;
+    }> = [];
 
-    // Switch to Era 00 to check slim Resume bar overflow + tap target
-    const mobileNav = page.getByRole('navigation', { name: 'Era navigation' });
-    await mobileNav.getByRole('button', { name: /^00\s/ }).click();
-    await expect(page.locator('#era-heading-era-00-origins')).toBeVisible();
-    await assertNoHorizontalOverflow(page, 'mobile Era 00 slim resume bar');
+    await assertNoHorizontalOverflow(page, 'mobile Saga');
+    allSmallTargets.push(...(await measureSmallTargets('mobile-saga')));
 
-    // Open mobile Issue-by-Issue drawer via slim bar -> Era 04 -> Issue-by-Issue Order
-    await page.getByRole('button', { name: /Resume Secret Invasion/i }).click();
-    await page.getByRole('region', { name: 'Up next reading guide' }).getByRole('button', { name: /Issue-by-Issue Order/i }).click();
+    // VolumeSheet on mobile
+    await page.locator('button.cover-card#block-new-avengers-38-47').click();
     await expect(page.getByRole('dialog')).toBeVisible();
-    await assertNoHorizontalOverflow(page, 'mobile Issue-by-Issue drawer');
+    await assertNoHorizontalOverflow(page, 'mobile VolumeSheet');
+    allSmallTargets.push(...(await measureSmallTargets('mobile-volume-sheet')));
     await page.keyboard.press('Escape');
 
-    // Search panel on mobile
-    await page.getByRole('button', { name: 'Search', exact: true }).click();
-    await assertNoHorizontalOverflow(page, 'mobile Search panel');
-    await page.getByRole('button', { name: 'Close search' }).click();
-
-    // Stats modal on mobile
-    await page.getByRole('button', { name: 'Stats', exact: true }).click();
-    await expect(page.getByRole('dialog', { name: /^Stats$/i })).toBeVisible();
-    await assertNoHorizontalOverflow(page, 'mobile Stats modal');
+    // FineOrderDrawer on mobile
+    await page.locator('.chapter-crossover-banner').getByRole('button', { name: /34 Issues/i }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await assertNoHorizontalOverflow(page, 'mobile FineOrderDrawer');
+    allSmallTargets.push(...(await measureSmallTargets('mobile-fine-order-drawer')));
     await page.keyboard.press('Escape');
 
-    // Backup modal on mobile
-    await page.getByRole('button', { name: 'Backup', exact: true }).click();
-    await expect(page.getByRole('dialog', { name: /^Backup$/i })).toBeVisible();
-    await assertNoHorizontalOverflow(page, 'mobile Backup modal');
+    // Timeline on mobile
+    const dock = page.locator('.bottom-dock');
+    await dock.getByRole('button', { name: 'Timeline' }).click();
+    await assertNoHorizontalOverflow(page, 'mobile Timeline');
+    allSmallTargets.push(...(await measureSmallTargets('mobile-timeline')));
+
+    // Search on mobile
+    await dock.getByRole('button', { name: 'Search' }).click();
+    await assertNoHorizontalOverflow(page, 'mobile Search');
+
+    // More sheet on mobile
+    await dock.getByRole('button', { name: 'More' }).click();
+    const moreSheet = page.getByRole('dialog', { name: /Tools & Crossovers/i });
+    await expect(moreSheet).toBeVisible();
+    await assertNoHorizontalOverflow(page, 'mobile More sheet');
+    allSmallTargets.push(...(await measureSmallTargets('mobile-more-sheet')));
     await page.keyboard.press('Escape');
 
+    console.log(
+      `[mobile-tap-targets] below44=${allSmallTargets.length} details=${JSON.stringify(allSmallTargets)}`,
+    );
     expect(
-      smallTargets,
-      `Primary mobile controls below 44px tap target: ${JSON.stringify(smallTargets)}`,
+      allSmallTargets,
+      `Mobile interactive controls below 44px: ${JSON.stringify(allSmallTargets)}`,
     ).toEqual([]);
   });
 
-  test('7. passes axe-core (contrast + WCAG) with zero critical/serious violations on desktop & mobile', async ({
+  test('7. passes axe-core with zero critical/serious, zero contrast, and zero heading-order violations', async ({
     page,
   }) => {
-    const allSevere: Array<{ label: string; violations: string[] }> = [];
-    const record = (res: { label: string; severe: AxeViolation[] }) => {
+    const severeIssues: Array<{ label: string; items: string[] }> = [];
+    const headingIssues: Array<{ label: string; count: number }> = [];
+    const contrastIssues: Array<{ label: string; count: number }> = [];
+
+    const check = async (label: string) => {
+      const res = await runAxeAudit(page, label);
       if (res.severe.length > 0) {
-        allSevere.push({
-          label: res.label,
-          violations: res.severe.map((v) => `${v.id} (${v.impact})`),
+        severeIssues.push({
+          label,
+          items: res.severe.map((v) => `${v.id} (${v.impact})`),
         });
+      }
+      if (res.headingOrder.length > 0) {
+        headingIssues.push({ label, count: res.headingOrder.length });
+      }
+      if (res.contrast.length > 0) {
+        contrastIssues.push({ label, count: res.contrast.length });
       }
     };
 
-    // Desktop 1440x900 (default Reading Order on Obsidian Poster #0D1117 + #C9342D buttons)
+    // Desktop 1440x900
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     await expect(page.locator('h1')).toHaveCount(1);
-    record(await runAxeAudit(page, 'desktop-era-04-reading-order', { deferAssert: true }));
+    await check('desktop-saga');
 
-    // Parallel Map view
-    await page.getByRole('button', { name: 'Parallel Map', exact: true }).click();
-    record(await runAxeAudit(page, 'desktop-era-04-parallel-map', { deferAssert: true }));
-
-    // Search open
-    await page.getByRole('button', { name: 'Search', exact: true }).click();
-    record(await runAxeAudit(page, 'desktop-search-open', { deferAssert: true }));
-    await page.getByRole('button', { name: 'Close search' }).click();
-
-    // Issue-by-Issue Drawer
-    await page.locator('.era-toolbar').getByRole('button', { name: /Issue-by-Issue \(34\)/i }).click();
-    const drawer = page.getByRole('dialog');
-    await expect(drawer).toBeVisible();
-    record(await runAxeAudit(page, 'desktop-crossover-drawer', { deferAssert: true }));
+    await page.locator('button.cover-card#block-new-avengers-38-47').click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await check('desktop-volume-sheet');
     await page.keyboard.press('Escape');
-    await expect(drawer).toBeHidden();
 
-    // Stats modal
-    await page.getByRole('button', { name: 'Stats', exact: true }).click();
-    const stats = page.getByRole('dialog', { name: /^Stats$/i });
-    await expect(stats).toBeVisible();
-    record(await runAxeAudit(page, 'desktop-stats-modal', { deferAssert: true }));
+    await page.locator('.chapter-crossover-banner').getByRole('button', { name: /34 Issues/i }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await check('desktop-fine-order-drawer');
     await page.keyboard.press('Escape');
-    await expect(stats).toBeHidden();
 
-    // Backup modal
-    await page.getByRole('button', { name: 'Backup', exact: true }).click();
-    const backup = page.getByRole('dialog', { name: /^Backup$/i });
-    await expect(backup).toBeVisible();
-    record(await runAxeAudit(page, 'desktop-backup-modal', { deferAssert: true }));
+    await page.locator('.top-nav').getByRole('button', { name: 'Timeline' }).click();
+    await check('desktop-timeline-single');
+    await page.getByRole('button', { name: 'Parallel Tracks', exact: true }).click();
+    await check('desktop-timeline-parallel');
+
+    await page.locator('.top-nav').getByRole('button', { name: 'Search' }).click();
+    await check('desktop-search');
+
+    await page.locator('.top-nav').getByRole('button', { name: 'Stats' }).click();
+    await expect(page.getByRole('dialog', { name: /^Stats$/i })).toBeVisible();
+    await check('desktop-stats');
     await page.keyboard.press('Escape');
-    await expect(backup).toBeHidden();
 
-    // Era 00 slim Resume strip
-    const sidebar = page.getByRole('complementary', { name: 'Era navigation sidebar' });
-    await sidebar.locator('nav[aria-label="Reading eras"]').getByRole('button', { name: /^00\s/ }).click();
-    record(await runAxeAudit(page, 'desktop-era-00-slim-bar', { deferAssert: true }));
+    await page.locator('.top-nav').getByRole('button', { name: 'Backup' }).click();
+    await expect(page.getByRole('dialog', { name: /^Backup$/i })).toBeVisible();
+    await check('desktop-backup');
+    await page.keyboard.press('Escape');
 
     // Mobile 390x844
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
     await expect(page.locator('h1')).toHaveCount(1);
-    record(await runAxeAudit(page, 'mobile-era-04', { deferAssert: true }));
+    await check('mobile-saga');
 
-    expect(allSevere, `Severe axe-core violations found: ${JSON.stringify(allSevere)}`).toEqual([]);
+    await page.locator('.bottom-dock').getByRole('button', { name: 'More' }).click();
+    await expect(page.getByRole('dialog', { name: /Tools & Crossovers/i })).toBeVisible();
+    await check('mobile-more-sheet');
+    await page.keyboard.press('Escape');
+
+    expect.soft(severeIssues, `Severe axe violations: ${JSON.stringify(severeIssues)}`).toEqual([]);
+    expect.soft(contrastIssues, `Contrast violations: ${JSON.stringify(contrastIssues)}`).toEqual([]);
+    expect.soft(headingIssues, `heading-order (QA-004) violations: ${JSON.stringify(headingIssues)}`).toEqual([]);
   });
 
-  test('8. renders complete 12-era black-on-white archival print view with live [x] markers', async ({
+  test('8. renders complete 4-Act / 16-Chapter black-on-white archival print view with live [x] markers', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
 
-    // Mark #38 read via Up Next banner so print sync reflects live state beyond baseline
+    // Toggle #38 read via Up Next banner so print reflects live state beyond baseline
     await page.getByRole('region', { name: 'Up next reading guide' }).getByRole('button', { name: /Mark #38 Read/i }).click();
-    await expect(page.getByLabel('Global deduplicated reading progress')).toContainText('26 / 713 read');
+    await expect(page.getByLabel('Global reading progress')).toContainText('26 / 713');
 
     await page.emulateMedia({ media: 'print' });
 
     const printMetrics = await page.evaluate(() => {
       const hiddenSelectors = [
-        '.app-header.no-print',
-        '.era-sidebar.no-print',
-        '.era-rail.no-print',
-        '.era-section.no-print',
-        '.up-next.no-print',
+        '.top-nav.no-print',
+        '.bottom-dock.no-print',
+        '.hero-banner.no-print',
+        '.saga-view.no-print',
         '.app-footer.no-print',
       ];
       const hiddenStates = hiddenSelectors.map((sel) => {
@@ -626,23 +716,26 @@ test.describe('Infographic Comic Map & Up Next QA Suite', () => {
         bodyBg: bodyStyle.backgroundColor,
         bodyColor: bodyStyle.color,
         printText,
-        eraCount:
+        chapterHeadingCount:
           printRoot?.querySelectorAll('section.era-section > h2.era-section__header').length ?? 0,
       };
     });
 
     console.log(
-      `[print-metrics] hiddenStates=${JSON.stringify(printMetrics.hiddenStates)} printDisplay=${printMetrics.printDisplay} bodyBg=${printMetrics.bodyBg} bodyColor=${printMetrics.bodyColor} eraCount=${printMetrics.eraCount}`,
+      `[print-metrics] hiddenStates=${JSON.stringify(printMetrics.hiddenStates)} printDisplay=${printMetrics.printDisplay} bodyBg=${printMetrics.bodyBg} bodyColor=${printMetrics.bodyColor} chapterHeadingCount=${printMetrics.chapterHeadingCount}`,
     );
 
     expect.soft(printMetrics.printDisplay).toBe('block');
     expect.soft(printMetrics.bodyBg).toBe('rgb(255, 255, 255)');
     expect.soft(printMetrics.bodyColor).toBe('rgb(17, 17, 17)');
-    expect.soft(printMetrics.eraCount).toBe(13);
+    expect.soft(printMetrics.chapterHeadingCount).toBe(17); // 16 chapters + 1 Required Fine Crossovers
 
-    for (let i = 0; i <= 11; i += 1) {
+    for (const roman of ['I', 'II', 'III', 'IV']) {
+      expect.soft(printMetrics.printText).toContain(`Act ${roman}:`);
+    }
+    for (let i = 0; i <= 15; i += 1) {
       const code = String(i).padStart(2, '0');
-      expect.soft(printMetrics.printText).toContain(`Era ${code}:`);
+      expect.soft(printMetrics.printText).toContain(`Chapter ${code}:`);
     }
     for (const title of ['Secret Invasion', 'Siege', 'Infinity', 'Time Runs Out']) {
       expect.soft(printMetrics.printText).toContain(title);
@@ -655,5 +748,15 @@ test.describe('Infographic Comic Map & Up Next QA Suite', () => {
     for (const state of printMetrics.hiddenStates) {
       expect.soft(state.display, `${state.sel} must be hidden in print media`).toBe('none');
     }
+
+    // Also confirm Timeline view is hidden under @media print
+    await page.emulateMedia({ media: 'screen' });
+    await page.locator('.top-nav').getByRole('button', { name: 'Timeline' }).click();
+    await page.emulateMedia({ media: 'print' });
+    const timelineDisplay = await page.evaluate(() => {
+      const el = document.querySelector('.timeline-view.no-print');
+      return el ? window.getComputedStyle(el).display : 'missing';
+    });
+    expect.soft(timelineDisplay, '.timeline-view.no-print must be hidden in print media').toBe('none');
   });
 });

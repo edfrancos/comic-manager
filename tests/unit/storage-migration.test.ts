@@ -338,4 +338,30 @@ describe('Persistence, error recovery, migration & export/import (storage.ts)', 
       error: expect.stringContaining('Unrecognized progress payload'),
     });
   });
+
+  it('migrates retired v1 era and block IDs seamlessly through v2.0.0 dataset.idAliases', () => {
+    const migrated = migrateProgress(
+      {
+        schemaVersion: PROGRESS_SCHEMA_VERSION,
+        datasetVersion: '1.0.0',
+        activeEraId: 'era-10-marvel-now-hickman',
+        readIssueIds: [...dataset.defaultUserProgress.readIssueIds],
+        skippedBlockIds: ['block-avengers-2012-1-44', 'block-secret-warriors-10-28'],
+        preservedUnknownIds: [],
+      },
+      dataset,
+    );
+
+    expect(migrated.ok).toBe(true);
+    if (!migrated.ok) return;
+    expect(migrated.progress.datasetVersion).toBe('2.0.0');
+    expect(migrated.progress.activeEraId).toBe('era-11-avengers-world');
+    expect(migrated.progress.readIssueIds).toHaveLength(25);
+    expect(migrated.progress.skippedBlockIds).toEqual([
+      'block-avengers-2012-1-13',
+      'block-secret-warriors-10-16',
+    ]);
+    expect(migrated.progress.preservedUnknownIds).toEqual([]);
+    expect(migrated.warnings.some((w) => w.includes('Remapped'))).toBe(true);
+  });
 });

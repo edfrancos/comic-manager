@@ -47,8 +47,20 @@ export interface DefaultUserProgress {
   note: string;
 }
 
+export interface Act {
+  id: string;
+  order: number;
+  romanNumeral: string;
+  title: string;
+  subtitle: string;
+  periodLabel: string;
+  artwork: string;
+  eraIds: string[];
+}
+
 export interface Era {
   id: string;
+  actId?: string;
   order: number;
   code: string;
   title: string;
@@ -166,6 +178,7 @@ export interface ChronologyDataset {
   lastUpdated: string;
   defaultUserProgress: DefaultUserProgress;
   idAliases: Record<string, string>;
+  acts?: Act[];
   eras: Era[];
   lanes: Lane[];
   series: Series[];

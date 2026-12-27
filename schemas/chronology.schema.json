@@ -54,6 +54,13 @@
         "$ref": "#/$defs/canonicalId"
       }
     },
+    "acts": {
+      "type": "array",
+      "description": "Optional grouping of eras into higher-level narrative acts.",
+      "items": {
+        "$ref": "#/$defs/act"
+      }
+    },
     "eras": {
       "type": "array",
       "minItems": 1,
@@ -206,6 +213,53 @@
         }
       }
     },
+    "act": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "order",
+        "romanNumeral",
+        "title",
+        "subtitle",
+        "periodLabel",
+        "artwork",
+        "eraIds"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/canonicalId"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "romanNumeral": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "subtitle": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "periodLabel": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "artwork": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "Relative path to act artwork asset (e.g., './art/act-1-fractured.png')."
+        },
+        "eraIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/canonicalId"
+          }
+        }
+      }
+    },
     "era": {
       "type": "object",
       "additionalProperties": false,
@@ -222,6 +276,9 @@
       ],
       "properties": {
         "id": {
+          "$ref": "#/$defs/canonicalId"
+        },
+        "actId": {
           "$ref": "#/$defs/canonicalId"
         },
         "order": {

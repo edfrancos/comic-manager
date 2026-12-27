@@ -159,12 +159,20 @@ function main() {
     process.exit(1);
   }
 
+  const actIds = new Set(Array.isArray(dataset.acts) ? dataset.acts.map((a) => a.id) : []);
   const eraIds = new Set(dataset.eras.map((e) => e.id));
   const laneIds = new Set(dataset.lanes.map((l) => l.id));
   const seriesIds = new Set(dataset.series.map((s) => s.id));
   const issueIds = new Set(dataset.issues.map((i) => i.id));
   const blockIds = new Set(dataset.blocks.map((b) => b.id));
-  const allCanonicalIds = new Set([...eraIds, ...laneIds, ...seriesIds, ...issueIds, ...blockIds]);
+  const allCanonicalIds = new Set([
+    ...actIds,
+    ...eraIds,
+    ...laneIds,
+    ...seriesIds,
+    ...issueIds,
+    ...blockIds,
+  ]);
   const idAliases = dataset.idAliases ?? {};
 
   // 1. Exact 25-issue baseline check on defaultUserProgress

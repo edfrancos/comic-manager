@@ -179,9 +179,72 @@ function main() {
     }
   }
 
+  // Validate optional acts and bidirectional consistency with eras
+  const hasActs = Array.isArray(dataset.acts);
+  const actById = new Map();
+  const eraToActId = new Map();
+
+  if (hasActs) {
+    checkUniqueIds(dataset.acts, 'acts', args.dataset, errors);
+    const actOrders = new Map();
+
+    for (const act of dataset.acts) {
+      actById.set(act.id, act);
+
+      if (actOrders.has(act.order)) {
+        errors.push(
+          `${args.dataset}:acts.${act.id}.order: Duplicate act order value ${act.order} (shared with "${actOrders.get(act.order)}")`,
+        );
+      } else {
+        actOrders.set(act.order, act.id);
+      }
+
+      for (const eraId of act.eraIds) {
+        if (!eraIds.has(eraId)) {
+          errors.push(
+            `${args.dataset}:acts.${act.id}.eraIds: Dangling eraId "${eraId}"`,
+          );
+          continue;
+        }
+        const existingActId = eraToActId.get(eraId);
+        if (existingActId && existingActId !== act.id) {
+          errors.push(
+            `${args.dataset}:acts.${act.id}.eraIds: Era "${eraId}" belongs to multiple acts ("${existingActId}" and "${act.id}")`,
+          );
+        } else {
+          eraToActId.set(eraId, act.id);
+        }
+      }
+    }
+  }
+
   // Dangling references: eras
   const eraOrders = new Map();
   for (const era of dataset.eras) {
+    if (era.actId !== undefined) {
+      if (!hasActs) {
+        errors.push(
+          `${args.dataset}:eras.${era.id}.actId: Dangling actId "${era.actId}" (dataset.acts is not defined)`,
+        );
+      } else {
+        const targetAct = actById.get(era.actId);
+        if (!targetAct) {
+          errors.push(
+            `${args.dataset}:eras.${era.id}.actId: Dangling actId "${era.actId}"`,
+          );
+        } else if (!targetAct.eraIds.includes(era.id)) {
+          errors.push(
+            `${args.dataset}:eras.${era.id}.actId: Era "${era.id}" references act "${era.actId}", but acts.${era.actId}.eraIds does not include "${era.id}"`,
+          );
+        }
+        const owningActId = eraToActId.get(era.id);
+        if (owningActId && owningActId !== era.actId) {
+          errors.push(
+            `${args.dataset}:eras.${era.id}.actId: Mismatch between era.actId "${era.actId}" and owning act "${owningActId}"`,
+          );
+        }
+      }
+    }
     if (eraOrders.has(era.order)) {
       warnings.push(
         `${args.dataset}:eras.${era.id}: Duplicate era order value ${era.order} (shared with "${eraOrders.get(era.order)}")`,
@@ -412,8 +475,9 @@ function main() {
     process.exit(1);
   }
 
+  const actsSummary = hasActs ? `${dataset.acts.length} acts, ` : '';
   console.log(
-    `[validate-dataset] OK: ${dataset.eras.length} eras, ${dataset.lanes.length} lanes, ${dataset.series.length} series, ${dataset.issues.length} unique issues, ${dataset.blocks.length} blocks, ${ultimateIssueIds.size}/${MAX_ULTIMATE_ISSUES} Ultimate core issues.`,
+    `[validate-dataset] OK: ${actsSummary}${dataset.eras.length} eras, ${dataset.lanes.length} lanes, ${dataset.series.length} series, ${dataset.issues.length} unique issues, ${dataset.blocks.length} blocks, ${ultimateIssueIds.size}/${MAX_ULTIMATE_ISSUES} Ultimate core issues.`,
   );
 }
 

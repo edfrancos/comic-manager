@@ -11,17 +11,18 @@ Built with **React**, **TypeScript**, **Vite**, and **Vanilla CSS** (zero backen
 
 ## Key Features
 
-- **3-Level Chronological Navigation**
-  - **Level 1 — 12 Eras (`00`–`11`):** Horizontal snap rail on mobile, collapsible sticky sidebar on desktop, highlighting active focus (*04 · Secret Invasion*).
-  - **Level 2 — Parallel Swimlanes & Complete Reading Blocks:** 3-column desktop aligned grid (`Origins & Supporting` | `Bendis / Avengers` | `Hickman / Secret Wars`) with visual Convergence Bridges, mobile lane tabs, dependency prerequisite/dependent jumps, and a seamless toggle to a DAG-derived **Recommended Linear Order**.
-  - **Level 3 — Fine Issue-by-Issue Crossover Drawers:** 4 required (*Secret Invasion*, *Siege*, *Infinity*, *Time Runs Out*) and 4 optional (*Civil War*, *Fear Itself*, *Avengers vs. X-Men*, *Fantastic Four / FF*) interleaved reading checklists synced live with Level 2 blocks.
-- **Canonical Issue Identity & Deduplicated Progress:** All **713 unique issues** across **77 series** and **72 complete reading blocks** exist exactly once in [data/chronology.json](./data/chronology.json). Shared cross-lane issues (*Mighty Avengers #13/#18*, *Secret War #1–5*) count exactly **once** in global totals.
+- **4-Act / 16-Chapter Visual Saga (`v2.0.0`)**
+  - **Saga View:** 4 artwork-backed Act banners (`ACT I`–`ACT IV`), chapter pill strip (`00`–`15`), tactile `2:3` halftone Comic Cover Cards, and a slide-over/bottom **Volume Reader Sheet** with `>= 44px` checklists.
+  - **Timeline View:** Infographic **Single Track** reading order and adaptive **Parallel Tracks** (`Origins & Supporting` | `Bendis / Avengers` | `Hickman / Secret Wars`) with `Chapter`, `Act`, and `All 16` scopes plus **Crossover Point** bridges.
+  - **Level 3 — Issue-by-Issue Crossover Orders:** **10** sequences — 4 required (*Secret Invasion*, *Siege*, *Infinity*, *Time Runs Out*) and 6 optional (*Civil War*, *Fear Itself*, *Avengers vs. X-Men*, *Fantastic Four / FF*, *Avengers World*, *The Incursions*) — synced live with canonical issues.
+  - **Up Next Hero & Mobile Bottom Dock:** Highlights the exact next unread issue (auto-skipping read issues), backed by a fixed mobile bottom navigation bar (`Continue | Saga | Timeline | Search | More`).
+- **Canonical Issue Identity & Deduplicated Progress:** All **713 unique issues** across **77 series** and **81 complete reading blocks** exist exactly once in [data/chronology.json](./data/chronology.json). Shared cross-lane issues (*Mighty Avengers #13/#18*, *Secret War #1–5*) count exactly **once** in global totals.
 - **Exact Reading Baseline:** Pre-loads only **25 unique read issues** (`S.H.I.E.L.D. (2010) #1–6` and `Mighty Avengers (2007) #1–19`); earlier eras are never auto-marked.
-- **Strict Zero-Spoiler Separation:** Internal continuity rationale lives strictly in `research/`. Public dataset strings and UI copy pass both deterministic scanning (`hooks/spoiler-review.mjs`) and independent semantic audits.
-- **Client-Side Persistence & Portability:** Versioned `localStorage` persistence with legacy migration, ID-alias remapping, unknown-ID preservation, lossless JSON export/import, and accessible inline reset confirmations.
-- **Search, Faceted Filters & Analytics:** Instant tokenized search across all 12 eras with lane, reading-status, classification, priority, shared-issue, and crossover facets plus a deduplicated progress analytics modal.
-- **Archival Print / PDF Export:** Dedicated `@media print` black-on-white stylesheet outputting all 12 eras and required fine crossover checklists with live `[x]` / `[ ]` / `[–]` status markers and zero UI chrome.
-- **WCAG 2.1 AA Verified:** `0` `axe-core` violations across desktop (`1440×900`) and mobile (`390×844`), `0` horizontal overflow, and `>= 44×44px` mobile touch targets.
+- **Strict Zero-Spoiler Separation:** Internal continuity rationale lives strictly in `research/`. Public dataset strings, generated `public/art/` banners, and UI copy pass both deterministic scanning (`hooks/spoiler-review.mjs`) and independent semantic/visual audits.
+- **Client-Side Persistence & Portability:** Versioned `localStorage` persistence with legacy migration, ID-alias remapping (`v1→v2` safe), unknown-ID preservation, lossless JSON export/import, and accessible inline reset confirmations.
+- **Search, Faceted Filters & Stats:** Instant tokenized search across all 16 chapters returning clickable comic covers with track, status, classification, priority, shared-issue, and crossover facets plus a deduplicated Stats modal (4 Acts, 3 Tracks, 16 Chapters).
+- **Archival Print / PDF Export:** Dedicated `@media print` black-on-white stylesheet outputting all 4 Acts / 16 Chapters and 4 required fine crossover checklists with live `[x]` / `[ ]` / `[–]` status markers and zero UI chrome.
+- **WCAG 2.1 AA Verified:** `0` critical/serious/contrast `axe-core` violations across desktop (`1440×900`) and mobile (`390×844`), `0` horizontal overflow, and `>= 44×44px` mobile touch targets.
 
 ## Quickstart
 
@@ -44,10 +45,10 @@ npm run test:e2e      # Playwright E2E, responsive, axe-core, and print checks
 Deterministic lifecycle hooks under `hooks/`:
 
 ```bash
-npm run hook:dataset      # Ajv Draft 2020-12 + uniqueness + refs + Ultimate cap
+npm run hook:dataset      # Ajv Draft 2020-12 + acts/uniqueness/refs + Ultimate cap
 npm run hook:chronology   # Kahn DAG cycle check + convergence & fine-order invariants
 npm run hook:spoilers     # Spoiler lexicon + research-layer leak scan
-npm run hook:progress     # Exact 25-issue baseline + ID registry compatibility
+npm run hook:progress     # Exact 25-issue baseline + ID registry & alias compatibility
 npm run hook:quality      # Lint + typecheck + unit tests + build
 npm run hook:pre-commit   # Selective staged-file gate (wired via .githooks/pre-commit)
 npm run hook:pre-release  # Full blocking release gate + dist/ hygiene + auditor sign-offs
@@ -66,10 +67,11 @@ npm run hook:pre-release  # Full blocking release gate + dist/ hygiene + auditor
 ├── scripts/                  # Deterministic Node validators called by hooks
 ├── research/                 # Internal-only immutable sources, catalog & audit evidence
 ├── data/                     # Canonical spoiler-free chronology dataset & ID registry
+├── public/art/               # Optimized copyright-free, text-free Act banner WebP assets
 ├── src/
 │   ├── domain/               # Pure TypeScript domain logic (DAG, progress, storage, filter)
 │   ├── state/                # React Context state & memoized selectors
-│   ├── components/           # Accessible UI components (Levels 1–3, modals, print)
+│   ├── components/           # Visual comic-book components (Saga, Timeline, Search, Sheets, Print)
 │   └── styles/               # Modular Vanilla CSS (tokens, base, app, print)
 ├── tests/                    # Vitest unit/integrity suites & Playwright E2E/a11y/print specs
 └── docs/                     # Planning, ADRs, architecture, design, audits, QA, maintenance
@@ -93,17 +95,19 @@ Executed across three domains (registry: [agents/registry.json](./agents/registr
 - [Editorial Audit Final](./docs/audits/editorial-audit-final.md)
 - [QA Report](./docs/qa/qa-report.md)
 
-## Editorial Summary
+## Editorial Summary (`v2.0.0`)
 
 | Metric | Count |
 | :--- | ---: |
-| Eras (`00`–`11`) | 12 |
+| Acts (`I`–`IV`) | 4 |
+| Chapters / Eras (`00`–`15`) | 16 |
 | Parallel Lanes | 3 |
 | Canonical Series | 77 |
 | Unique Canonical Issues | 713 |
-| Complete Reading Blocks | 72 |
-| Fine Crossover Orders | 8 (4 required, 4 optional) |
+| Complete Reading Blocks | 81 |
+| Fine Crossover Orders | 10 (4 required, 6 optional) |
 | Convergence Bridges | 5 |
-| DAG Dependencies | 96 (0 cycles) |
+| DAG Dependencies | 108 (0 cycles) |
+| Backward-Compat `idAliases` (`v1→v2`) | 6 |
 | Bounded Ultimate Core Trunk | 26 / 26 issues |
 | Initial Pre-Loaded Read Baseline | 25 unique issues |

@@ -118,3 +118,37 @@ Independently re-verified the **Infographic Comic Map + Clear "Up Next" Guide** 
 
 **Redesign Verdict:** **`APPROVED`** (`0` spoilers, `0` leaks, `0` new defects).
 
+---
+
+## `v2.0.0` Unified Chronology & Visual UI Addendum (`2026-12-27`)
+
+Independently verified the **`v2.0.0` dataset restructure, 4 Act artwork assets, and visual UI overhaul** across `data/chronology.json`, `data/id-registry.json`, `public/art/*.webp`, `src/components/`, `index.html`, and `dist/`:
+
+- **Blocking hooks re-run (all exit `0`):**
+  - `node hooks/dataset-validation.mjs` -> `OK: 4 acts, 16 eras, 3 lanes, 77 series, 713 unique issues, 81 blocks, 26/26 Ultimate core issues.` (same `2` intentional EDR-02 `sharedLaneRefs` warnings on `block-secret-warriors-1-9`).
+  - `node hooks/chronology-validation.mjs` -> `OK: 16 eras, 81 blocks, 108 dependencies, 5 convergences, 10 fine-order groups, 0 cycles.`
+  - `node hooks/spoiler-review.mjs` -> `OK: 0 spoiler or research-leak violations across 31 scanned file(s).`
+  - `node hooks/progress-compatibility.mjs` -> `OK: exact 25-issue baseline verified, envelope valid against schemas/progress.schema.json, 6 alias(es) checked.`
+- **`data/chronology.json` `v2.0.0` integrity & invariants (`PASS`):**
+  - Exact counts: `4` Acts, `16` Chapters (`00`–`15`), `3` Lanes, `77` Series, `713` unique canonical issues (`issueId`s byte-identical to `HEAD`), `81` Blocks (`0` issues outside single-block ownership), `10` `fineOrderGroups` (`4` required + `6` optional), `108` DAG edges (`0` cycles, `0` type/label mismatches), `5` convergences, `152` unique normalized creators (`0` wiki markup, `0` creator regressions).
+  - Exact `idAliases` (`6` acyclic direct mappings): `era-10-marvel-now-hickman`, `era-11-secret-wars`, `block-secret-warriors-10-28`, `block-avengers-2012-1-44`, `block-new-avengers-2013-1-33`, `block-avengers-world-1-21` — matching the exact `6` retired IDs preserved in `data/id-registry.json` (`eraIds`: `18` = `16` active + `2` retired; `blockIds`: `85` = `81` active + `4` retired).
+  - Exact `25`-issue reading baseline (`activeEraId: "era-04-secret-invasion"`, `skippedBlockIds: []`): **`Ch 03: 11`**, **`Ch 04: 8`**, **`Ch 07: 6`**, all other `13` chapters **`0`**.
+  - Ultimate core trunk: strictly **`26 / 26`** issues inside `Ch 09` (`era-09-avx`), `0` outside.
+  - New optional fine-order groups match raw Guide B step-for-step: `fine-avengers-world` (`20/20` == Guide B §5), `fine-incursions` (`41/41` == Guide B §7).
+  - **Semantic zero-spoiler review:** Read all `204` lines of new/modified narrative strings across `acts[]`, `eras[]`, `blocks[]`, `fineOrderGroups[]`, `dependencies[]`, `convergences[]`, and `defaultUserProgress.note` — **`0` explicit or implicit spoilers** and **`0` research-layer leaks**. (Note: `"Infiltration"` in Act II title `"Infiltration, Dark Reign & Siege"` is premise-level thematic framing matching the event title *Secret Invasion*, revealing no identities, factions, or plot twists.)
+- **Artwork visual inspection via `view_file` (`4/4` `PASS`):**
+  - `public/art/act-1-fractured.webp` (`76,130` bytes) — dark halftone city skyline silhouette with red sky fractures. **No text, no logos, no characters/faces, no spoilers.**
+  - `public/art/act-2-shadows.webp` (`65,208` bytes) — dark brutalist watchtower silhouette with red, blue, and gold spotlight beams and faint geometric concentric rings. **No text, no logos, no characters/faces, no spoilers.**
+  - `public/art/act-3-new-age.webp` (`94,576` bytes) — dark abstract rocky horizon with gold sunburst rays and crimson streak lines. **No text, no logos, no characters/faces, no spoilers.**
+  - `public/art/act-4-secret-wars.webp` (`192,590` bytes) — antique brass/gold clockwork armillary sphere and orbital rings with crimson arcs against a starry dark background. **No text (strictly abstract ticks/lines), no logos, no characters/faces, no spoilers.**
+- **UI copy audit (`PASS`):**
+  - Read all `6` new components in full (`ComicCoverCard.tsx`, `MobileBottomNav.tsx`, `SagaView.tsx`, `SearchView.tsx`, `TimelineView.tsx`, `VolumeSheet.tsx`) plus all `403` added/changed lines across `index.html`, `src/App.tsx`, `AnalyticsPanel.tsx`, `Header.tsx`, `PrintArchiveView.tsx`, `UpNextBanner.tsx`, and `labels.ts` — **`0` explicit or implicit spoilers**.
+  - `src/styles/*.css`: Only empty `content: ''` visual spine rules in `app.css` and existing checkbox markers in `print.css` (`[x] `, `[ ] `, `[–] `). Zero `url()` image references.
+- **`dist/` bundle hygiene (`PASS` — note pending CSS rebuild):**
+  - Exact `8` files only: `dist/index.html` (`1,125` bytes; Vite correctly rewrote favicon/assets to `./`), `dist/favicon.svg` (`414` bytes), `dist/art/act-{1..4}-*.webp` (all `5` public assets byte-identical to `public/`), `dist/assets/index-Cy7mwjHk.js` (`679,046` bytes), `dist/assets/index-DpaUkKVC.css` (`66,112` bytes).
+  - Broad leak/spoiler/regression scan returned **`0` hits** (`research/`, internal IDs, `src-mf`/`src-wiki`, `Inker2_1`, retired creator spelling variants, and plot-reveal keywords). Confirmed `2.0.0` and `act-4-secret-wars.webp` are live in the bundle.
+  - **Rebuild note:** `src/styles/app.css` (`2026-12-27 19:10:17Z`) is newer than the current `dist/` output (`2026-12-23 00:21:49Z`); run one final `npm run build` after `frontend-engineer` completes the CSS polish pass so `dist/assets/*.css` reflects the final stylesheet (no copy/editorial impact expected).
+
+**`v2.0.0` Verdict:** **`APPROVED`** (`0` spoilers, `0` leaks, `0` unauthorized logos/text, `0` critical/major defects).
+
+

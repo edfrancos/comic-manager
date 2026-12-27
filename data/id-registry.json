@@ -1,7 +1,13 @@
 {
-  "registryVersion": "1.0.0",
-  "datasetVersion": "1.0.0",
-  "generatedAt": "2026-12-22",
+  "registryVersion": "2.0.0",
+  "datasetVersion": "2.0.0",
+  "generatedAt": "2026-12-23",
+  "actIds": [
+    "act-1-fractured",
+    "act-2-shadows",
+    "act-3-new-age",
+    "act-4-secret-wars"
+  ],
   "eraIds": [
     "era-00-origins",
     "era-01-disassembled-house-of-m",
@@ -14,7 +20,13 @@
     "era-08-fear-itself",
     "era-09-avx",
     "era-10-marvel-now-hickman",
-    "era-11-secret-wars"
+    "era-11-secret-wars",
+    "era-10-bendis-finale",
+    "era-11-avengers-world",
+    "era-12-infinity",
+    "era-13-the-incursions",
+    "era-14-time-runs-out",
+    "era-15-secret-wars"
   ],
   "laneIds": [
     "lane-origins-extras",
@@ -887,7 +899,20 @@
     "block-new-avengers-2013-1-33",
     "block-infinity-event",
     "block-avengers-world-1-21",
-    "block-secret-wars-2015"
+    "block-secret-wars-2015",
+    "block-secret-warriors-10-16",
+    "block-secret-warriors-17-28",
+    "block-avengers-2012-1-13",
+    "block-new-avengers-2013-1-7",
+    "block-avengers-2012-14-23",
+    "block-new-avengers-2013-8-12",
+    "block-avengers-world-1-14",
+    "block-avengers-2012-24-34",
+    "block-new-avengers-2013-13-23",
+    "block-avengers-world-15-16",
+    "block-avengers-2012-35-44",
+    "block-new-avengers-2013-24-33",
+    "block-avengers-world-17-21"
   ],
   "fineOrderGroupIds": [
     "fine-secret-invasion",
@@ -897,7 +922,9 @@
     "fine-civil-war",
     "fine-fear-itself",
     "fine-avx",
-    "fine-ff-bridge"
+    "fine-ff-bridge",
+    "fine-avengers-world",
+    "fine-incursions"
   ],
   "convergenceIds": [
     "conv-origins-to-bendis",

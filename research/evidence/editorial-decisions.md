@@ -173,3 +173,62 @@ Ongoing runs are grouped into cohesive, momentum-preserving blocks rather than f
 - **Two-layer zero-spoiler compliance:**
   - Public strings in `data/chronology.json` use neutral structural labels only (`"Recommended precursor"`, `"Series continuation"`, `"Crossover tie-in chapter"`, `"Parallel reading block"`, `"Event milestone connecting Bendis and Hickman lanes"`).
   - Verified by `hooks/spoiler-review.mjs` (0 violations, 0 `research/` path leaks across `data/`).
+
+---
+
+## 3. Phase C Upgrade (`datasetVersion: "2.0.0"`, `2026-12-23`)
+
+### EDR-11: Unified 4-Act / 16-Chapter Hierarchy (`acts[]` & Split Era `10–15`)
+
+To align the interactive chronology with the narrative pacing of published reading guides and omnibus collections — including **Comic Book Herald** (*Modern Marvel Reading Order* / *Jonathan Hickman Reading Order*), **Continuity Guide** (*Dark Reign → Siege → Heroic Age → Marvel NOW!*), **Crushing Krisis** (*Avengers & Fantastic Four*), and the **Hickman Avengers / Secret Wars Omnibus** arc structure — the flat 12-era v1.0.0 dataset was elevated to a **4-Act, 16-Chapter** hierarchy (`schemaVersion: "1.0.0"`, `datasetVersion: "2.0.0"`), preserving **100% identical canonical identities** across all **77 series** and **713 unique issues**.
+
+| Act | Roman | Title | Period | Artwork Asset | Chapters (`code`) |
+| :--- | :---: | :--- | :--- | :--- | :--- |
+| `act-1-fractured` | I | The Avengers Fractured | 2000–2008 | `./art/act-1-fractured.webp` | `era-00-origins` (`00`), `era-01-disassembled-house-of-m` (`01`), `era-02-civil-war` (`02`), `era-03-the-initiative` (`03`) |
+| `act-2-shadows` | II | Infiltration, Dark Reign & Siege | 2008–2010 | `./art/act-2-shadows.webp` | `era-04-secret-invasion` (`04`, active focus), `era-05-dark-reign` (`05`), `era-06-siege` (`06`) |
+| `act-3-new-age` | III | Heroic Age, Fear Itself & AvX | 2010–2013 | `./art/act-3-new-age.webp` | `era-07-heroic-age` (`07`), `era-08-fear-itself` (`08`), `era-09-avx` (`09`), `era-10-bendis-finale` (`10`) |
+| `act-4-secret-wars` | IV | Jonathan Hickman’s Secret Wars Epic | 2012–2016 | `./art/act-4-secret-wars.webp` | `era-11-avengers-world` (`11`), `era-12-infinity` (`12`), `era-13-the-incursions` (`13`), `era-14-time-runs-out` (`14`), `era-15-secret-wars` (`15`) |
+
+- Bidirectional references (`act.eraIds[]` ↔ `era.actId`) are strictly enforced by `scripts/validate-dataset.mjs`.
+- All 2026-12-22 CR-002/CR-004/CR-005 fixes (zero wiki markup, 152 unique normalized creators, aligned `dep-043` `"Required event prelude"` and `dep-046` `"Required pre-event continuation"`) remain preserved intact.
+
+---
+
+### EDR-12: Chronological Refinements (`S.H.I.E.L.D.`, `Secret Warriors`, `Fantastic Four`, and Act IV Arcs)
+
+1. **Pure *Secret Invasion* Chapter (`era-04-secret-invasion`, 34 issues, `8/34` read):**
+   - Moved `block-shield-2010` (`6/6` read) and `block-shield-2011` (`0/6` read) out of Chapter 04 into **Chapter 07 (`era-07-heroic-age`)**, matching real-world 2010–2011 publication timing (Comic Book Herald / Continuity Guide) while keeping `era-04-secret-invasion` purely focused on the *Secret Invasion* event cycle (`Mighty Avengers #12–19` = 8/8 read; `#13/#18` still shared canonically with `lane-hickman`).
+   - Updated Chapter 03 (`11/48` read), Chapter 04 (`8/34` read), and Chapter 07 (`6/113` read) via `issue.primaryEraId` — total default read remains **exact 25 unique issues** (`shield-2010-1..6` + `mighty-avengers-2007-1..19`).
+
+2. **Split *Secret Warriors* & Shifted *Fantastic Four #570–588*:**
+   - Split retired `block-secret-warriors-10-28` into `block-secret-warriors-10-16` (Ch 06 `era-06-siege`: `#10–16` + `Siege: Secret Warriors #1`, keeping Ch 06 at **36 issues**) and `block-secret-warriors-17-28` (Ch 07 `era-07-heroic-age`: concluding `#17–28`), aligned with *Siege* vs. post-*Siege* Heroic Age publication windows (Comic Book Herald & Crushing Krisis).
+   - Moved `block-fantastic-four-570-588` (19 issues) from Ch 06 to **Ch 07 (`era-07-heroic-age`, 113 issues)** directly ahead of `block-ff-1-11`, preserving continuous momentum across Hickman's Fantastic Four/FF era without interrupting *Siege*.
+   - Kept `sharedLaneRefs` on `block-secret-warriors-1-9` pointing to canonical `mighty-avengers-2007-13` and `#18` without duplicating issue rows (same 2 intentional informational validator warnings noted in EDR-02).
+
+3. **Decomposed Act IV (*Avengers World*, *Infinity*, *The Incursions*, *Time Runs Out*, *Secret Wars*):**
+   - Split v1.0.0's single 135-issue `era-10-marvel-now-hickman` chapter into **Ch 10 (`era-10-bendis-finale`, 28 issues)** plus **five distinct Hickman Act IV chapters** matching Guide B §§5–9 and the Hickman Avengers Omnibus sequence:
+     - `era-11-avengers-world` (20 issues): `block-avengers-2012-1-13`, `block-new-avengers-2013-1-7` + optional **`fine-avengers-world`** (20 steps, exact Guide B §5 order).
+     - `era-12-infinity` (21 issues): `block-avengers-2012-14-23`, `block-new-avengers-2013-8-12`, `block-infinity-event` + required **`fine-infinity`** (21 steps, exact Guide B §6 order).
+     - `era-13-the-incursions` (41 issues): `block-avengers-world-1-14`, `block-avengers-2012-24-34` (incl. `#34.1–34.2`), `block-new-avengers-2013-13-23` (incl. `Annual #1`), `block-avengers-world-15-16` + optional **`fine-incursions`** (41 steps, exact Guide B §7 order).
+     - `era-14-time-runs-out` (25 issues): `block-avengers-2012-35-44`, `block-new-avengers-2013-24-33`, `block-avengers-world-17-21` + required **`fine-time-runs-out`** (25 steps, exact Guide B §8 order).
+     - `era-15-secret-wars` (10 issues): `block-secret-wars-2015` (`FCBD #0`, `#1–9`).
+   - Total Level 3 `fineOrderGroups[]`: **10** (4 required + 6 optional).
+   - Total reading blocks: **81** (`72` v1 blocks − `4` split + `13` replacement blocks).
+   - Total DAG edges: **108** (`mandatory`: 24, `recommended`: 39, `series-continuation`: 40, `convergence`: 5; **0 cycles**, **0 backward `mandatory`/`convergence` edges**).
+
+---
+
+### EDR-13: Non-Destructive ID Aliases & Historical Registry Retention
+
+To protect any saved user progress JSON backups created against `datasetVersion: "1.0.0"`:
+
+- **All retired v1.0.0 IDs remain retained** inside [`data/id-registry.json`](../../data/id-registry.json) (`registryVersion: "2.0.0"`, `datasetVersion: "2.0.0"`: 4 `actIds`, 18 `eraIds`, 3 `laneIds`, 77 `seriesIds`, 713 `issueIds`, 85 `blockIds`, 10 `fineOrderGroupIds`, 5 `convergenceIds`).
+- **6 non-destructive `idAliases` entries** in `data/chronology.json` migrate every retired era or split block ID deterministically without cycles:
+  - `era-10-marvel-now-hickman` → `era-11-avengers-world`
+  - `era-11-secret-wars` → `era-15-secret-wars`
+  - `block-secret-warriors-10-28` → `block-secret-warriors-10-16`
+  - `block-avengers-2012-1-44` → `block-avengers-2012-1-13`
+  - `block-new-avengers-2013-1-33` → `block-new-avengers-2013-1-7`
+  - `block-avengers-world-1-21` → `block-avengers-world-1-14`
+- Verified via `node hooks/progress-compatibility.mjs` (`6 alias(es) checked`, exit 0).
+

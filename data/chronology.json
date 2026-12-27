@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
-  "datasetVersion": "1.0.0",
+  "datasetVersion": "2.0.0",
   "title": "Marvel Chronological Reading Guide: Bendis & Hickman",
-  "subtitle": "Spoiler-free interactive chronology integrating the Bendis Avengers era (2004–2013) and Jonathan Hickman’s Secret Wars saga (2009–2016).",
-  "lastUpdated": "2026-12-22",
+  "subtitle": "Spoiler-free 4-Act, 16-Chapter chronology integrating the Bendis Avengers era (2004–2013) and Jonathan Hickman’s Secret Wars saga (2009–2016).",
+  "lastUpdated": "2026-12-23",
   "defaultUserProgress": {
     "activeEraId": "era-04-secret-invasion",
     "readIssueIds": [
@@ -34,23 +34,94 @@
       "shield-2010-6"
     ],
     "skippedBlockIds": [],
-    "note": "Pre-loaded reading baseline covering exactly 25 unique canonical issues: S.H.I.E.L.D. (2010) #1–6 and Mighty Avengers (2007) #1–19. Earlier eras remain unread by default."
+    "note": "Pre-loaded reading baseline covering exactly 25 unique canonical issues: S.H.I.E.L.D. (2010) #1–6 and Mighty Avengers (2007) #1–19. Earlier chapters remain unread by default."
   },
-  "idAliases": {},
+  "idAliases": {
+    "era-10-marvel-now-hickman": "era-11-avengers-world",
+    "era-11-secret-wars": "era-15-secret-wars",
+    "block-secret-warriors-10-28": "block-secret-warriors-10-16",
+    "block-avengers-2012-1-44": "block-avengers-2012-1-13",
+    "block-new-avengers-2013-1-33": "block-new-avengers-2013-1-7",
+    "block-avengers-world-1-21": "block-avengers-world-1-14"
+  },
+  "acts": [
+    {
+      "id": "act-1-fractured",
+      "order": 0,
+      "romanNumeral": "I",
+      "title": "The Avengers Fractured",
+      "subtitle": "Pre-era dossiers, Disassembled, House of M, Civil War, and the Initiative transition.",
+      "periodLabel": "2000–2008",
+      "artwork": "./art/act-1-fractured.webp",
+      "eraIds": [
+        "era-00-origins",
+        "era-01-disassembled-house-of-m",
+        "era-02-civil-war",
+        "era-03-the-initiative"
+      ]
+    },
+    {
+      "id": "act-2-shadows",
+      "order": 1,
+      "romanNumeral": "II",
+      "title": "Infiltration, Dark Reign & Siege",
+      "subtitle": "Secret Invasion, Dark Reign, Siege, and the opening Secret Warriors chapters.",
+      "periodLabel": "2008–2010",
+      "artwork": "./art/act-2-shadows.webp",
+      "eraIds": [
+        "era-04-secret-invasion",
+        "era-05-dark-reign",
+        "era-06-siege"
+      ]
+    },
+    {
+      "id": "act-3-new-age",
+      "order": 2,
+      "romanNumeral": "III",
+      "title": "Heroic Age, Fear Itself & AvX",
+      "subtitle": "Relaunched Avengers eras, S.H.I.E.L.D., Fantastic Four and FF, the bounded Ultimate core trunk, and Bendis’s finale.",
+      "periodLabel": "2010–2013",
+      "artwork": "./art/act-3-new-age.webp",
+      "eraIds": [
+        "era-07-heroic-age",
+        "era-08-fear-itself",
+        "era-09-avx",
+        "era-10-bendis-finale"
+      ]
+    },
+    {
+      "id": "act-4-secret-wars",
+      "order": 3,
+      "romanNumeral": "IV",
+      "title": "Jonathan Hickman’s Secret Wars Epic",
+      "subtitle": "Avengers World, Infinity, The Incursions, Time Runs Out, and the concluding Secret Wars event.",
+      "periodLabel": "2012–2016",
+      "artwork": "./art/act-4-secret-wars.webp",
+      "eraIds": [
+        "era-11-avengers-world",
+        "era-12-infinity",
+        "era-13-the-incursions",
+        "era-14-time-runs-out",
+        "era-15-secret-wars"
+      ]
+    }
+  ],
   "eras": [
     {
       "id": "era-00-origins",
+      "actId": "act-1-fractured",
       "order": 0,
       "code": "00",
-      "title": "Origins & Prior Dossiers",
+      "title": "Origins & Dossiers",
       "shortTitle": "Origins",
       "periodLabel": "2000–2006",
-      "summary": "Pre-era foundation miniseries and standalone dossier runs providing background ahead of the main Avengers sequence.",
+      "summary": "Pre-era foundation miniseries and standalone dossier runs ahead of the main Avengers sequence.",
       "convergenceIds": [],
       "fineOrderGroupIds": []
     },
     {
       "id": "era-01-disassembled-house-of-m",
+      "actId": "act-1-fractured",
       "order": 1,
       "code": "01",
       "title": "Disassembled & House of M",
@@ -64,6 +135,7 @@
     },
     {
       "id": "era-02-civil-war",
+      "actId": "act-1-fractured",
       "order": 2,
       "code": "02",
       "title": "Civil War",
@@ -77,6 +149,7 @@
     },
     {
       "id": "era-03-the-initiative",
+      "actId": "act-1-fractured",
       "order": 3,
       "code": "03",
       "title": "The Initiative",
@@ -88,12 +161,13 @@
     },
     {
       "id": "era-04-secret-invasion",
+      "actId": "act-2-shadows",
       "order": 4,
       "code": "04",
       "title": "Secret Invasion",
       "shortTitle": "Secret Invasion",
       "periodLabel": "2008",
-      "summary": "Active focal era combining the Secret Invasion crossover blocks with Hickman’s standalone S.H.I.E.L.D. foundation volumes.",
+      "summary": "Focused Secret Invasion crossover chapter combining New Avengers, Mighty Avengers, Avengers: The Initiative, and core event issues.",
       "isActiveFocus": true,
       "convergenceIds": [
         "conv-secret-invasion"
@@ -104,12 +178,13 @@
     },
     {
       "id": "era-05-dark-reign",
+      "actId": "act-2-shadows",
       "order": 5,
       "code": "05",
       "title": "Dark Reign",
       "shortTitle": "Dark Reign",
       "periodLabel": "2008–2009",
-      "summary": "Parallel status-quo era where Bendis Avengers titles expand alongside Hickman’s Secret Warriors and Dark Reign: Fantastic Four.",
+      "summary": "Parallel status-quo chapter pairing Bendis Avengers runs with Hickman’s opening Secret Warriors block and Fantastic Four preludes.",
       "convergenceIds": [
         "conv-dark-reign"
       ],
@@ -117,12 +192,13 @@
     },
     {
       "id": "era-06-siege",
+      "actId": "act-2-shadows",
       "order": 6,
       "code": "06",
       "title": "Siege",
       "shortTitle": "Siege",
       "periodLabel": "2009–2010",
-      "summary": "Culminating event of the first Bendis Avengers cycle running concurrently with Secret Warriors and the launch of Hickman’s Fantastic Four.",
+      "summary": "Culminating event of the first Bendis Avengers cycle paired with the concurrent mid-run Secret Warriors block.",
       "convergenceIds": [
         "conv-siege"
       ],
@@ -132,23 +208,25 @@
     },
     {
       "id": "era-07-heroic-age",
+      "actId": "act-3-new-age",
       "order": 7,
       "code": "07",
-      "title": "Heroic Age",
+      "title": "The Heroic Age",
       "shortTitle": "Heroic Age",
       "periodLabel": "2010–2011",
-      "summary": "Relaunched Avengers, New Avengers, and Secret Avengers runs alongside Children’s Crusade, Chaos War, and the launch of FF.",
+      "summary": "Relaunched Avengers titles paired with standalone S.H.I.E.L.D. foundations, the conclusion of Secret Warriors, Fantastic Four #570–588, and FF #1–11.",
       "convergenceIds": [],
       "fineOrderGroupIds": []
     },
     {
       "id": "era-08-fear-itself",
+      "actId": "act-3-new-age",
       "order": 8,
       "code": "08",
       "title": "Fear Itself",
       "shortTitle": "Fear Itself",
       "periodLabel": "2011–2012",
-      "summary": "Mid-cycle Avengers crossover sequence paired with the interleaved Fantastic Four #600–611 and FF #12–23 bridge in the Hickman lane.",
+      "summary": "Mid-cycle Avengers crossover sequence paired with the interleaved Fantastic Four #600–611 and FF #12–23 bridge.",
       "convergenceIds": [],
       "fineOrderGroupIds": [
         "fine-fear-itself",
@@ -157,41 +235,97 @@
     },
     {
       "id": "era-09-avx",
+      "actId": "act-3-new-age",
       "order": 9,
       "code": "09",
       "title": "Avengers vs. X-Men",
       "shortTitle": "AvX",
       "periodLabel": "2012",
-      "summary": "Avengers vs. X-Men event block in the Bendis lane running independently alongside the bounded Ultimate core trunk in the Hickman lane.",
+      "summary": "Avengers vs. X-Men crossover block running independently alongside Hickman’s strictly bounded Ultimate core trunk.",
       "convergenceIds": [],
       "fineOrderGroupIds": [
         "fine-avx"
       ]
     },
     {
-      "id": "era-10-marvel-now-hickman",
+      "id": "era-10-bendis-finale",
+      "actId": "act-3-new-age",
       "order": 10,
       "code": "10",
-      "title": "Marvel NOW! / Hickman Avengers",
-      "shortTitle": "Hickman Avengers",
-      "periodLabel": "2012–2015",
-      "summary": "Handoff era closing the Bendis Avengers cycle before Hickman’s Avengers, New Avengers, Infinity, and Avengers World runs.",
+      "title": "Bendis Finale & Age of Ultron",
+      "shortTitle": "Bendis Finale",
+      "periodLabel": "2012–2013",
+      "summary": "Concluding Bendis Avengers and Secret Avengers chapters paired with Marvel NOW! Point One and Age of Ultron.",
+      "convergenceIds": [],
+      "fineOrderGroupIds": []
+    },
+    {
+      "id": "era-11-avengers-world",
+      "actId": "act-4-secret-wars",
+      "order": 11,
+      "code": "11",
+      "title": "Avengers World",
+      "shortTitle": "Avengers World",
+      "periodLabel": "2012–2013",
+      "summary": "Opening chapter of Hickman’s flagship Avengers (2012) and New Avengers (2013) runs with optional issue-by-issue interleaving.",
       "convergenceIds": [
         "conv-marvel-now-handoff"
       ],
       "fineOrderGroupIds": [
-        "fine-infinity",
+        "fine-avengers-world"
+      ]
+    },
+    {
+      "id": "era-12-infinity",
+      "actId": "act-4-secret-wars",
+      "order": 12,
+      "code": "12",
+      "title": "Infinity",
+      "shortTitle": "Infinity",
+      "periodLabel": "2013",
+      "summary": "Interleaved event chapter uniting Infinity #1–6 with Avengers (2012) #14–23 and New Avengers (2013) #8–12.",
+      "convergenceIds": [],
+      "fineOrderGroupIds": [
+        "fine-infinity"
+      ]
+    },
+    {
+      "id": "era-13-the-incursions",
+      "actId": "act-4-secret-wars",
+      "order": 13,
+      "code": "13",
+      "title": "The Incursions",
+      "shortTitle": "The Incursions",
+      "periodLabel": "2014",
+      "summary": "Post-Infinity chapter linking Avengers World #1–16 with Avengers (2012) #24–34.2 and New Avengers (2013) #13–23 plus Annual #1.",
+      "convergenceIds": [],
+      "fineOrderGroupIds": [
+        "fine-incursions"
+      ]
+    },
+    {
+      "id": "era-14-time-runs-out",
+      "actId": "act-4-secret-wars",
+      "order": 14,
+      "code": "14",
+      "title": "Time Runs Out",
+      "shortTitle": "Time Runs Out",
+      "periodLabel": "2014–2015",
+      "summary": "Alternating final sequence across Avengers (2012) #35–44 and New Avengers (2013) #24–33 closing with Avengers World #17–21.",
+      "convergenceIds": [],
+      "fineOrderGroupIds": [
         "fine-time-runs-out"
       ]
     },
     {
-      "id": "era-11-secret-wars",
-      "order": 11,
-      "code": "11",
+      "id": "era-15-secret-wars",
+      "actId": "act-4-secret-wars",
+      "order": 15,
+      "code": "15",
       "title": "Secret Wars",
       "shortTitle": "Secret Wars",
       "periodLabel": "2015–2016",
-      "summary": "Concluding flagship event volume closing the integrated Hickman reading sequence.",
+      "summary": "Concluding flagship event volume closing the integrated Bendis and Hickman reading chronology.",
       "convergenceIds": [],
       "fineOrderGroupIds": []
     }
@@ -4854,236 +4988,6 @@
       "primaryEraId": "era-04-secret-invasion"
     },
     {
-      "id": "shield-2010-1",
-      "seriesId": "shield-2010",
-      "seriesTitle": "S.H.I.E.L.D.",
-      "issueNumber": "1",
-      "sortNumber": 1,
-      "displayLabel": "S.H.I.E.L.D. (2010) #1",
-      "coverYear": 2010,
-      "format": "limited",
-      "creators": [
-        "Jonathan Hickman",
-        "Dustin Weaver"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-04-secret-invasion"
-    },
-    {
-      "id": "shield-2010-2",
-      "seriesId": "shield-2010",
-      "seriesTitle": "S.H.I.E.L.D.",
-      "issueNumber": "2",
-      "sortNumber": 2,
-      "displayLabel": "S.H.I.E.L.D. (2010) #2",
-      "coverYear": 2010,
-      "format": "limited",
-      "creators": [
-        "Jonathan Hickman",
-        "Dustin Weaver"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-04-secret-invasion"
-    },
-    {
-      "id": "shield-2010-3",
-      "seriesId": "shield-2010",
-      "seriesTitle": "S.H.I.E.L.D.",
-      "issueNumber": "3",
-      "sortNumber": 3,
-      "displayLabel": "S.H.I.E.L.D. (2010) #3",
-      "coverYear": 2010,
-      "format": "limited",
-      "creators": [
-        "Jonathan Hickman",
-        "Dustin Weaver"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-04-secret-invasion"
-    },
-    {
-      "id": "shield-2010-4",
-      "seriesId": "shield-2010",
-      "seriesTitle": "S.H.I.E.L.D.",
-      "issueNumber": "4",
-      "sortNumber": 4,
-      "displayLabel": "S.H.I.E.L.D. (2010) #4",
-      "coverYear": 2010,
-      "format": "limited",
-      "creators": [
-        "Jonathan Hickman",
-        "Dustin Weaver"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-04-secret-invasion"
-    },
-    {
-      "id": "shield-2010-5",
-      "seriesId": "shield-2010",
-      "seriesTitle": "S.H.I.E.L.D.",
-      "issueNumber": "5",
-      "sortNumber": 5,
-      "displayLabel": "S.H.I.E.L.D. (2010) #5",
-      "coverYear": 2011,
-      "format": "limited",
-      "creators": [
-        "Jonathan Hickman",
-        "Dustin Weaver"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-04-secret-invasion"
-    },
-    {
-      "id": "shield-2010-6",
-      "seriesId": "shield-2010",
-      "seriesTitle": "S.H.I.E.L.D.",
-      "issueNumber": "6",
-      "sortNumber": 6,
-      "displayLabel": "S.H.I.E.L.D. (2010) #6",
-      "coverYear": 2011,
-      "format": "limited",
-      "creators": [
-        "Jonathan Hickman",
-        "Dustin Weaver"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-04-secret-invasion"
-    },
-    {
-      "id": "shield-2011-1",
-      "seriesId": "shield-2011",
-      "seriesTitle": "S.H.I.E.L.D.",
-      "issueNumber": "1",
-      "sortNumber": 1,
-      "displayLabel": "S.H.I.E.L.D. (2011) #1",
-      "coverYear": 2011,
-      "format": "limited",
-      "creators": [
-        "Jonathan Hickman",
-        "Dustin Weaver"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-04-secret-invasion"
-    },
-    {
-      "id": "shield-2011-2",
-      "seriesId": "shield-2011",
-      "seriesTitle": "S.H.I.E.L.D.",
-      "issueNumber": "2",
-      "sortNumber": 2,
-      "displayLabel": "S.H.I.E.L.D. (2011) #2",
-      "coverYear": 2011,
-      "format": "limited",
-      "creators": [
-        "Jonathan Hickman",
-        "Dustin Weaver"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-04-secret-invasion"
-    },
-    {
-      "id": "shield-2011-3",
-      "seriesId": "shield-2011",
-      "seriesTitle": "S.H.I.E.L.D.",
-      "issueNumber": "3",
-      "sortNumber": 3,
-      "displayLabel": "S.H.I.E.L.D. (2011) #3",
-      "coverYear": 2011,
-      "format": "limited",
-      "creators": [
-        "Jonathan Hickman",
-        "Dustin Weaver"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-04-secret-invasion"
-    },
-    {
-      "id": "shield-2011-4",
-      "seriesId": "shield-2011",
-      "seriesTitle": "S.H.I.E.L.D.",
-      "issueNumber": "4",
-      "sortNumber": 4,
-      "displayLabel": "S.H.I.E.L.D. (2011) #4",
-      "coverYear": 2012,
-      "format": "limited",
-      "creators": [
-        "Jonathan Hickman",
-        "Dustin Weaver"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-04-secret-invasion"
-    },
-    {
-      "id": "shield-2011-5",
-      "seriesId": "shield-2011",
-      "seriesTitle": "S.H.I.E.L.D.",
-      "issueNumber": "5",
-      "sortNumber": 5,
-      "displayLabel": "S.H.I.E.L.D. (2011) #5",
-      "coverYear": 2018,
-      "format": "limited",
-      "creators": [
-        "Jonathan Hickman",
-        "Dustin Weaver"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-04-secret-invasion",
-      "note": "Published in 2018 to conclude the 2011 volume."
-    },
-    {
-      "id": "shield-2011-6",
-      "seriesId": "shield-2011",
-      "seriesTitle": "S.H.I.E.L.D.",
-      "issueNumber": "6",
-      "sortNumber": 6,
-      "displayLabel": "S.H.I.E.L.D. (2011) #6",
-      "coverYear": 2018,
-      "format": "limited",
-      "creators": [
-        "Jonathan Hickman",
-        "Dustin Weaver"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-04-secret-invasion",
-      "note": "Published in 2018 to conclude the 2011 volume."
-    },
-    {
       "id": "mighty-avengers-2007-20",
       "seriesId": "mighty-avengers-2007",
       "seriesTitle": "Mighty Avengers",
@@ -7138,598 +7042,6 @@
       "note": "Read between Secret Warriors #16 and #17."
     },
     {
-      "id": "secret-warriors-2009-17",
-      "seriesId": "secret-warriors-2009",
-      "seriesTitle": "Secret Warriors",
-      "issueNumber": "17",
-      "sortNumber": 17,
-      "displayLabel": "Secret Warriors (2009) #17",
-      "coverYear": 2010,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Alessandro Vitti"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "secret-warriors-2009-18",
-      "seriesId": "secret-warriors-2009",
-      "seriesTitle": "Secret Warriors",
-      "issueNumber": "18",
-      "sortNumber": 18,
-      "displayLabel": "Secret Warriors (2009) #18",
-      "coverYear": 2010,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Alessandro Vitti"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "secret-warriors-2009-19",
-      "seriesId": "secret-warriors-2009",
-      "seriesTitle": "Secret Warriors",
-      "issueNumber": "19",
-      "sortNumber": 19,
-      "displayLabel": "Secret Warriors (2009) #19",
-      "coverYear": 2010,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Alessandro Vitti"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "secret-warriors-2009-20",
-      "seriesId": "secret-warriors-2009",
-      "seriesTitle": "Secret Warriors",
-      "issueNumber": "20",
-      "sortNumber": 20,
-      "displayLabel": "Secret Warriors (2009) #20",
-      "coverYear": 2010,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Mirko Colak"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "secret-warriors-2009-21",
-      "seriesId": "secret-warriors-2009",
-      "seriesTitle": "Secret Warriors",
-      "issueNumber": "21",
-      "sortNumber": 21,
-      "displayLabel": "Secret Warriors (2009) #21",
-      "coverYear": 2010,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Mirko Colak",
-        "Alessandro Vitti"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "secret-warriors-2009-22",
-      "seriesId": "secret-warriors-2009",
-      "seriesTitle": "Secret Warriors",
-      "issueNumber": "22",
-      "sortNumber": 22,
-      "displayLabel": "Secret Warriors (2009) #22",
-      "coverYear": 2011,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Alessandro Vitti"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "secret-warriors-2009-23",
-      "seriesId": "secret-warriors-2009",
-      "seriesTitle": "Secret Warriors",
-      "issueNumber": "23",
-      "sortNumber": 23,
-      "displayLabel": "Secret Warriors (2009) #23",
-      "coverYear": 2011,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Alessandro Vitti"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "secret-warriors-2009-24",
-      "seriesId": "secret-warriors-2009",
-      "seriesTitle": "Secret Warriors",
-      "issueNumber": "24",
-      "sortNumber": 24,
-      "displayLabel": "Secret Warriors (2009) #24",
-      "coverYear": 2011,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "David Marquez",
-        "Alessandro Vitti"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "secret-warriors-2009-25",
-      "seriesId": "secret-warriors-2009",
-      "seriesTitle": "Secret Warriors",
-      "issueNumber": "25",
-      "sortNumber": 25,
-      "displayLabel": "Secret Warriors (2009) #25",
-      "coverYear": 2011,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Alessandro Vitti"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "secret-warriors-2009-26",
-      "seriesId": "secret-warriors-2009",
-      "seriesTitle": "Secret Warriors",
-      "issueNumber": "26",
-      "sortNumber": 26,
-      "displayLabel": "Secret Warriors (2009) #26",
-      "coverYear": 2011,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Alessandro Vitti"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "secret-warriors-2009-27",
-      "seriesId": "secret-warriors-2009",
-      "seriesTitle": "Secret Warriors",
-      "issueNumber": "27",
-      "sortNumber": 27,
-      "displayLabel": "Secret Warriors (2009) #27",
-      "coverYear": 2011,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Alessandro Vitti"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "secret-warriors-2009-28",
-      "seriesId": "secret-warriors-2009",
-      "seriesTitle": "Secret Warriors",
-      "issueNumber": "28",
-      "sortNumber": 28,
-      "displayLabel": "Secret Warriors (2009) #28",
-      "coverYear": 2011,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Alessandro Vitti"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "fantastic-four-1998-570",
-      "seriesId": "fantastic-four-1998",
-      "seriesTitle": "Fantastic Four",
-      "issueNumber": "570",
-      "sortNumber": 570,
-      "displayLabel": "Fantastic Four (1998) #570",
-      "coverYear": 2009,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Dale Eaglesham"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "fantastic-four-1998-571",
-      "seriesId": "fantastic-four-1998",
-      "seriesTitle": "Fantastic Four",
-      "issueNumber": "571",
-      "sortNumber": 571,
-      "displayLabel": "Fantastic Four (1998) #571",
-      "coverYear": 2009,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Dale Eaglesham"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "fantastic-four-1998-572",
-      "seriesId": "fantastic-four-1998",
-      "seriesTitle": "Fantastic Four",
-      "issueNumber": "572",
-      "sortNumber": 572,
-      "displayLabel": "Fantastic Four (1998) #572",
-      "coverYear": 2009,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Dale Eaglesham"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "fantastic-four-1998-573",
-      "seriesId": "fantastic-four-1998",
-      "seriesTitle": "Fantastic Four",
-      "issueNumber": "573",
-      "sortNumber": 573,
-      "displayLabel": "Fantastic Four (1998) #573",
-      "coverYear": 2010,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Neil Edwards"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "fantastic-four-1998-574",
-      "seriesId": "fantastic-four-1998",
-      "seriesTitle": "Fantastic Four",
-      "issueNumber": "574",
-      "sortNumber": 574,
-      "displayLabel": "Fantastic Four (1998) #574",
-      "coverYear": 2010,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Neil Edwards"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "fantastic-four-1998-575",
-      "seriesId": "fantastic-four-1998",
-      "seriesTitle": "Fantastic Four",
-      "issueNumber": "575",
-      "sortNumber": 575,
-      "displayLabel": "Fantastic Four (1998) #575",
-      "coverYear": 2010,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Dale Eaglesham"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "fantastic-four-1998-576",
-      "seriesId": "fantastic-four-1998",
-      "seriesTitle": "Fantastic Four",
-      "issueNumber": "576",
-      "sortNumber": 576,
-      "displayLabel": "Fantastic Four (1998) #576",
-      "coverYear": 2010,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Dale Eaglesham"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "fantastic-four-1998-577",
-      "seriesId": "fantastic-four-1998",
-      "seriesTitle": "Fantastic Four",
-      "issueNumber": "577",
-      "sortNumber": 577,
-      "displayLabel": "Fantastic Four (1998) #577",
-      "coverYear": 2010,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Dale Eaglesham"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "fantastic-four-1998-578",
-      "seriesId": "fantastic-four-1998",
-      "seriesTitle": "Fantastic Four",
-      "issueNumber": "578",
-      "sortNumber": 578,
-      "displayLabel": "Fantastic Four (1998) #578",
-      "coverYear": 2010,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Dale Eaglesham"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "fantastic-four-1998-579",
-      "seriesId": "fantastic-four-1998",
-      "seriesTitle": "Fantastic Four",
-      "issueNumber": "579",
-      "sortNumber": 579,
-      "displayLabel": "Fantastic Four (1998) #579",
-      "coverYear": 2010,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Neil Edwards"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "fantastic-four-1998-580",
-      "seriesId": "fantastic-four-1998",
-      "seriesTitle": "Fantastic Four",
-      "issueNumber": "580",
-      "sortNumber": 580,
-      "displayLabel": "Fantastic Four (1998) #580",
-      "coverYear": 2010,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Neil Edwards"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "fantastic-four-1998-581",
-      "seriesId": "fantastic-four-1998",
-      "seriesTitle": "Fantastic Four",
-      "issueNumber": "581",
-      "sortNumber": 581,
-      "displayLabel": "Fantastic Four (1998) #581",
-      "coverYear": 2010,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Neil Edwards"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "fantastic-four-1998-582",
-      "seriesId": "fantastic-four-1998",
-      "seriesTitle": "Fantastic Four",
-      "issueNumber": "582",
-      "sortNumber": 582,
-      "displayLabel": "Fantastic Four (1998) #582",
-      "coverYear": 2010,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Neil Edwards"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "fantastic-four-1998-583",
-      "seriesId": "fantastic-four-1998",
-      "seriesTitle": "Fantastic Four",
-      "issueNumber": "583",
-      "sortNumber": 583,
-      "displayLabel": "Fantastic Four (1998) #583",
-      "coverYear": 2010,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Steve Epting"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "fantastic-four-1998-584",
-      "seriesId": "fantastic-four-1998",
-      "seriesTitle": "Fantastic Four",
-      "issueNumber": "584",
-      "sortNumber": 584,
-      "displayLabel": "Fantastic Four (1998) #584",
-      "coverYear": 2010,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Steve Epting"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "fantastic-four-1998-585",
-      "seriesId": "fantastic-four-1998",
-      "seriesTitle": "Fantastic Four",
-      "issueNumber": "585",
-      "sortNumber": 585,
-      "displayLabel": "Fantastic Four (1998) #585",
-      "coverYear": 2011,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Steve Epting"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "fantastic-four-1998-586",
-      "seriesId": "fantastic-four-1998",
-      "seriesTitle": "Fantastic Four",
-      "issueNumber": "586",
-      "sortNumber": 586,
-      "displayLabel": "Fantastic Four (1998) #586",
-      "coverYear": 2011,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Steve Epting"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "fantastic-four-1998-587",
-      "seriesId": "fantastic-four-1998",
-      "seriesTitle": "Fantastic Four",
-      "issueNumber": "587",
-      "sortNumber": 587,
-      "displayLabel": "Fantastic Four (1998) #587",
-      "coverYear": 2011,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Steve Epting"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
-      "id": "fantastic-four-1998-588",
-      "seriesId": "fantastic-four-1998",
-      "seriesTitle": "Fantastic Four",
-      "issueNumber": "588",
-      "sortNumber": 588,
-      "displayLabel": "Fantastic Four (1998) #588",
-      "coverYear": 2011,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Nick Dragotta",
-        "Mark Brooks"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-06-siege"
-    },
-    {
       "id": "enter-the-heroic-age-2010-1",
       "seriesId": "enter-the-heroic-age-2010",
       "seriesTitle": "Enter the Heroic Age",
@@ -8874,6 +8186,828 @@
       "classification": "necessary-tie-in",
       "laneIds": [
         "lane-origins-extras"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "shield-2010-1",
+      "seriesId": "shield-2010",
+      "seriesTitle": "S.H.I.E.L.D.",
+      "issueNumber": "1",
+      "sortNumber": 1,
+      "displayLabel": "S.H.I.E.L.D. (2010) #1",
+      "coverYear": 2010,
+      "format": "limited",
+      "creators": [
+        "Jonathan Hickman",
+        "Dustin Weaver"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "shield-2010-2",
+      "seriesId": "shield-2010",
+      "seriesTitle": "S.H.I.E.L.D.",
+      "issueNumber": "2",
+      "sortNumber": 2,
+      "displayLabel": "S.H.I.E.L.D. (2010) #2",
+      "coverYear": 2010,
+      "format": "limited",
+      "creators": [
+        "Jonathan Hickman",
+        "Dustin Weaver"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "shield-2010-3",
+      "seriesId": "shield-2010",
+      "seriesTitle": "S.H.I.E.L.D.",
+      "issueNumber": "3",
+      "sortNumber": 3,
+      "displayLabel": "S.H.I.E.L.D. (2010) #3",
+      "coverYear": 2010,
+      "format": "limited",
+      "creators": [
+        "Jonathan Hickman",
+        "Dustin Weaver"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "shield-2010-4",
+      "seriesId": "shield-2010",
+      "seriesTitle": "S.H.I.E.L.D.",
+      "issueNumber": "4",
+      "sortNumber": 4,
+      "displayLabel": "S.H.I.E.L.D. (2010) #4",
+      "coverYear": 2010,
+      "format": "limited",
+      "creators": [
+        "Jonathan Hickman",
+        "Dustin Weaver"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "shield-2010-5",
+      "seriesId": "shield-2010",
+      "seriesTitle": "S.H.I.E.L.D.",
+      "issueNumber": "5",
+      "sortNumber": 5,
+      "displayLabel": "S.H.I.E.L.D. (2010) #5",
+      "coverYear": 2011,
+      "format": "limited",
+      "creators": [
+        "Jonathan Hickman",
+        "Dustin Weaver"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "shield-2010-6",
+      "seriesId": "shield-2010",
+      "seriesTitle": "S.H.I.E.L.D.",
+      "issueNumber": "6",
+      "sortNumber": 6,
+      "displayLabel": "S.H.I.E.L.D. (2010) #6",
+      "coverYear": 2011,
+      "format": "limited",
+      "creators": [
+        "Jonathan Hickman",
+        "Dustin Weaver"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "shield-2011-1",
+      "seriesId": "shield-2011",
+      "seriesTitle": "S.H.I.E.L.D.",
+      "issueNumber": "1",
+      "sortNumber": 1,
+      "displayLabel": "S.H.I.E.L.D. (2011) #1",
+      "coverYear": 2011,
+      "format": "limited",
+      "creators": [
+        "Jonathan Hickman",
+        "Dustin Weaver"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "shield-2011-2",
+      "seriesId": "shield-2011",
+      "seriesTitle": "S.H.I.E.L.D.",
+      "issueNumber": "2",
+      "sortNumber": 2,
+      "displayLabel": "S.H.I.E.L.D. (2011) #2",
+      "coverYear": 2011,
+      "format": "limited",
+      "creators": [
+        "Jonathan Hickman",
+        "Dustin Weaver"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "shield-2011-3",
+      "seriesId": "shield-2011",
+      "seriesTitle": "S.H.I.E.L.D.",
+      "issueNumber": "3",
+      "sortNumber": 3,
+      "displayLabel": "S.H.I.E.L.D. (2011) #3",
+      "coverYear": 2011,
+      "format": "limited",
+      "creators": [
+        "Jonathan Hickman",
+        "Dustin Weaver"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "shield-2011-4",
+      "seriesId": "shield-2011",
+      "seriesTitle": "S.H.I.E.L.D.",
+      "issueNumber": "4",
+      "sortNumber": 4,
+      "displayLabel": "S.H.I.E.L.D. (2011) #4",
+      "coverYear": 2012,
+      "format": "limited",
+      "creators": [
+        "Jonathan Hickman",
+        "Dustin Weaver"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "shield-2011-5",
+      "seriesId": "shield-2011",
+      "seriesTitle": "S.H.I.E.L.D.",
+      "issueNumber": "5",
+      "sortNumber": 5,
+      "displayLabel": "S.H.I.E.L.D. (2011) #5",
+      "coverYear": 2018,
+      "format": "limited",
+      "creators": [
+        "Jonathan Hickman",
+        "Dustin Weaver"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age",
+      "note": "Published in 2018 to conclude the 2011 volume."
+    },
+    {
+      "id": "shield-2011-6",
+      "seriesId": "shield-2011",
+      "seriesTitle": "S.H.I.E.L.D.",
+      "issueNumber": "6",
+      "sortNumber": 6,
+      "displayLabel": "S.H.I.E.L.D. (2011) #6",
+      "coverYear": 2018,
+      "format": "limited",
+      "creators": [
+        "Jonathan Hickman",
+        "Dustin Weaver"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age",
+      "note": "Published in 2018 to conclude the 2011 volume."
+    },
+    {
+      "id": "secret-warriors-2009-17",
+      "seriesId": "secret-warriors-2009",
+      "seriesTitle": "Secret Warriors",
+      "issueNumber": "17",
+      "sortNumber": 17,
+      "displayLabel": "Secret Warriors (2009) #17",
+      "coverYear": 2010,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Alessandro Vitti"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "secret-warriors-2009-18",
+      "seriesId": "secret-warriors-2009",
+      "seriesTitle": "Secret Warriors",
+      "issueNumber": "18",
+      "sortNumber": 18,
+      "displayLabel": "Secret Warriors (2009) #18",
+      "coverYear": 2010,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Alessandro Vitti"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "secret-warriors-2009-19",
+      "seriesId": "secret-warriors-2009",
+      "seriesTitle": "Secret Warriors",
+      "issueNumber": "19",
+      "sortNumber": 19,
+      "displayLabel": "Secret Warriors (2009) #19",
+      "coverYear": 2010,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Alessandro Vitti"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "secret-warriors-2009-20",
+      "seriesId": "secret-warriors-2009",
+      "seriesTitle": "Secret Warriors",
+      "issueNumber": "20",
+      "sortNumber": 20,
+      "displayLabel": "Secret Warriors (2009) #20",
+      "coverYear": 2010,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Mirko Colak"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "secret-warriors-2009-21",
+      "seriesId": "secret-warriors-2009",
+      "seriesTitle": "Secret Warriors",
+      "issueNumber": "21",
+      "sortNumber": 21,
+      "displayLabel": "Secret Warriors (2009) #21",
+      "coverYear": 2010,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Mirko Colak",
+        "Alessandro Vitti"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "secret-warriors-2009-22",
+      "seriesId": "secret-warriors-2009",
+      "seriesTitle": "Secret Warriors",
+      "issueNumber": "22",
+      "sortNumber": 22,
+      "displayLabel": "Secret Warriors (2009) #22",
+      "coverYear": 2011,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Alessandro Vitti"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "secret-warriors-2009-23",
+      "seriesId": "secret-warriors-2009",
+      "seriesTitle": "Secret Warriors",
+      "issueNumber": "23",
+      "sortNumber": 23,
+      "displayLabel": "Secret Warriors (2009) #23",
+      "coverYear": 2011,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Alessandro Vitti"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "secret-warriors-2009-24",
+      "seriesId": "secret-warriors-2009",
+      "seriesTitle": "Secret Warriors",
+      "issueNumber": "24",
+      "sortNumber": 24,
+      "displayLabel": "Secret Warriors (2009) #24",
+      "coverYear": 2011,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "David Marquez",
+        "Alessandro Vitti"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "secret-warriors-2009-25",
+      "seriesId": "secret-warriors-2009",
+      "seriesTitle": "Secret Warriors",
+      "issueNumber": "25",
+      "sortNumber": 25,
+      "displayLabel": "Secret Warriors (2009) #25",
+      "coverYear": 2011,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Alessandro Vitti"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "secret-warriors-2009-26",
+      "seriesId": "secret-warriors-2009",
+      "seriesTitle": "Secret Warriors",
+      "issueNumber": "26",
+      "sortNumber": 26,
+      "displayLabel": "Secret Warriors (2009) #26",
+      "coverYear": 2011,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Alessandro Vitti"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "secret-warriors-2009-27",
+      "seriesId": "secret-warriors-2009",
+      "seriesTitle": "Secret Warriors",
+      "issueNumber": "27",
+      "sortNumber": 27,
+      "displayLabel": "Secret Warriors (2009) #27",
+      "coverYear": 2011,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Alessandro Vitti"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "secret-warriors-2009-28",
+      "seriesId": "secret-warriors-2009",
+      "seriesTitle": "Secret Warriors",
+      "issueNumber": "28",
+      "sortNumber": 28,
+      "displayLabel": "Secret Warriors (2009) #28",
+      "coverYear": 2011,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Alessandro Vitti"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "fantastic-four-1998-570",
+      "seriesId": "fantastic-four-1998",
+      "seriesTitle": "Fantastic Four",
+      "issueNumber": "570",
+      "sortNumber": 570,
+      "displayLabel": "Fantastic Four (1998) #570",
+      "coverYear": 2009,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Dale Eaglesham"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "fantastic-four-1998-571",
+      "seriesId": "fantastic-four-1998",
+      "seriesTitle": "Fantastic Four",
+      "issueNumber": "571",
+      "sortNumber": 571,
+      "displayLabel": "Fantastic Four (1998) #571",
+      "coverYear": 2009,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Dale Eaglesham"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "fantastic-four-1998-572",
+      "seriesId": "fantastic-four-1998",
+      "seriesTitle": "Fantastic Four",
+      "issueNumber": "572",
+      "sortNumber": 572,
+      "displayLabel": "Fantastic Four (1998) #572",
+      "coverYear": 2009,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Dale Eaglesham"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "fantastic-four-1998-573",
+      "seriesId": "fantastic-four-1998",
+      "seriesTitle": "Fantastic Four",
+      "issueNumber": "573",
+      "sortNumber": 573,
+      "displayLabel": "Fantastic Four (1998) #573",
+      "coverYear": 2010,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Neil Edwards"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "fantastic-four-1998-574",
+      "seriesId": "fantastic-four-1998",
+      "seriesTitle": "Fantastic Four",
+      "issueNumber": "574",
+      "sortNumber": 574,
+      "displayLabel": "Fantastic Four (1998) #574",
+      "coverYear": 2010,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Neil Edwards"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "fantastic-four-1998-575",
+      "seriesId": "fantastic-four-1998",
+      "seriesTitle": "Fantastic Four",
+      "issueNumber": "575",
+      "sortNumber": 575,
+      "displayLabel": "Fantastic Four (1998) #575",
+      "coverYear": 2010,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Dale Eaglesham"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "fantastic-four-1998-576",
+      "seriesId": "fantastic-four-1998",
+      "seriesTitle": "Fantastic Four",
+      "issueNumber": "576",
+      "sortNumber": 576,
+      "displayLabel": "Fantastic Four (1998) #576",
+      "coverYear": 2010,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Dale Eaglesham"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "fantastic-four-1998-577",
+      "seriesId": "fantastic-four-1998",
+      "seriesTitle": "Fantastic Four",
+      "issueNumber": "577",
+      "sortNumber": 577,
+      "displayLabel": "Fantastic Four (1998) #577",
+      "coverYear": 2010,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Dale Eaglesham"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "fantastic-four-1998-578",
+      "seriesId": "fantastic-four-1998",
+      "seriesTitle": "Fantastic Four",
+      "issueNumber": "578",
+      "sortNumber": 578,
+      "displayLabel": "Fantastic Four (1998) #578",
+      "coverYear": 2010,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Dale Eaglesham"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "fantastic-four-1998-579",
+      "seriesId": "fantastic-four-1998",
+      "seriesTitle": "Fantastic Four",
+      "issueNumber": "579",
+      "sortNumber": 579,
+      "displayLabel": "Fantastic Four (1998) #579",
+      "coverYear": 2010,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Neil Edwards"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "fantastic-four-1998-580",
+      "seriesId": "fantastic-four-1998",
+      "seriesTitle": "Fantastic Four",
+      "issueNumber": "580",
+      "sortNumber": 580,
+      "displayLabel": "Fantastic Four (1998) #580",
+      "coverYear": 2010,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Neil Edwards"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "fantastic-four-1998-581",
+      "seriesId": "fantastic-four-1998",
+      "seriesTitle": "Fantastic Four",
+      "issueNumber": "581",
+      "sortNumber": 581,
+      "displayLabel": "Fantastic Four (1998) #581",
+      "coverYear": 2010,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Neil Edwards"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "fantastic-four-1998-582",
+      "seriesId": "fantastic-four-1998",
+      "seriesTitle": "Fantastic Four",
+      "issueNumber": "582",
+      "sortNumber": 582,
+      "displayLabel": "Fantastic Four (1998) #582",
+      "coverYear": 2010,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Neil Edwards"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "fantastic-four-1998-583",
+      "seriesId": "fantastic-four-1998",
+      "seriesTitle": "Fantastic Four",
+      "issueNumber": "583",
+      "sortNumber": 583,
+      "displayLabel": "Fantastic Four (1998) #583",
+      "coverYear": 2010,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Steve Epting"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "fantastic-four-1998-584",
+      "seriesId": "fantastic-four-1998",
+      "seriesTitle": "Fantastic Four",
+      "issueNumber": "584",
+      "sortNumber": 584,
+      "displayLabel": "Fantastic Four (1998) #584",
+      "coverYear": 2010,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Steve Epting"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "fantastic-four-1998-585",
+      "seriesId": "fantastic-four-1998",
+      "seriesTitle": "Fantastic Four",
+      "issueNumber": "585",
+      "sortNumber": 585,
+      "displayLabel": "Fantastic Four (1998) #585",
+      "coverYear": 2011,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Steve Epting"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "fantastic-four-1998-586",
+      "seriesId": "fantastic-four-1998",
+      "seriesTitle": "Fantastic Four",
+      "issueNumber": "586",
+      "sortNumber": 586,
+      "displayLabel": "Fantastic Four (1998) #586",
+      "coverYear": 2011,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Steve Epting"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "fantastic-four-1998-587",
+      "seriesId": "fantastic-four-1998",
+      "seriesTitle": "Fantastic Four",
+      "issueNumber": "587",
+      "sortNumber": 587,
+      "displayLabel": "Fantastic Four (1998) #587",
+      "coverYear": 2011,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Steve Epting"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-07-heroic-age"
+    },
+    {
+      "id": "fantastic-four-1998-588",
+      "seriesId": "fantastic-four-1998",
+      "seriesTitle": "Fantastic Four",
+      "issueNumber": "588",
+      "sortNumber": 588,
+      "displayLabel": "Fantastic Four (1998) #588",
+      "coverYear": 2011,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Nick Dragotta",
+        "Mark Brooks"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
       ],
       "primaryEraId": "era-07-heroic-age"
     },
@@ -12249,7 +12383,7 @@
       "laneIds": [
         "lane-bendis"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "avengers-2010-31",
@@ -12269,7 +12403,7 @@
       "laneIds": [
         "lane-bendis"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "avengers-2010-32",
@@ -12289,7 +12423,7 @@
       "laneIds": [
         "lane-bendis"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "avengers-2010-33",
@@ -12308,7 +12442,7 @@
       "laneIds": [
         "lane-bendis"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "avengers-2010-34",
@@ -12328,7 +12462,7 @@
       "laneIds": [
         "lane-bendis"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "new-avengers-2010-31",
@@ -12347,7 +12481,7 @@
       "laneIds": [
         "lane-bendis"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "new-avengers-2010-32",
@@ -12366,7 +12500,7 @@
       "laneIds": [
         "lane-bendis"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "new-avengers-2010-33",
@@ -12385,7 +12519,7 @@
       "laneIds": [
         "lane-bendis"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "new-avengers-2010-34",
@@ -12405,7 +12539,7 @@
       "laneIds": [
         "lane-bendis"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "secret-avengers-2010-29",
@@ -12424,7 +12558,7 @@
       "laneIds": [
         "lane-origins-extras"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "secret-avengers-2010-30",
@@ -12443,7 +12577,7 @@
       "laneIds": [
         "lane-origins-extras"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "secret-avengers-2010-31",
@@ -12462,7 +12596,7 @@
       "laneIds": [
         "lane-origins-extras"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "secret-avengers-2010-32",
@@ -12481,7 +12615,7 @@
       "laneIds": [
         "lane-origins-extras"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "secret-avengers-2010-33",
@@ -12500,7 +12634,7 @@
       "laneIds": [
         "lane-origins-extras"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "secret-avengers-2010-34",
@@ -12519,7 +12653,7 @@
       "laneIds": [
         "lane-origins-extras"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "secret-avengers-2010-35",
@@ -12538,7 +12672,7 @@
       "laneIds": [
         "lane-origins-extras"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "secret-avengers-2010-36",
@@ -12557,7 +12691,7 @@
       "laneIds": [
         "lane-origins-extras"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "secret-avengers-2010-37",
@@ -12576,7 +12710,7 @@
       "laneIds": [
         "lane-origins-extras"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "age-of-ultron-2013-1",
@@ -12595,7 +12729,7 @@
       "laneIds": [
         "lane-bendis"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "age-of-ultron-2013-2",
@@ -12614,7 +12748,7 @@
       "laneIds": [
         "lane-bendis"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "age-of-ultron-2013-3",
@@ -12633,7 +12767,7 @@
       "laneIds": [
         "lane-bendis"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "age-of-ultron-2013-4",
@@ -12652,7 +12786,7 @@
       "laneIds": [
         "lane-bendis"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "age-of-ultron-2013-5",
@@ -12671,7 +12805,7 @@
       "laneIds": [
         "lane-bendis"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "age-of-ultron-2013-6",
@@ -12691,7 +12825,7 @@
       "laneIds": [
         "lane-bendis"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "age-of-ultron-2013-7",
@@ -12711,7 +12845,7 @@
       "laneIds": [
         "lane-bendis"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "age-of-ultron-2013-8",
@@ -12730,7 +12864,7 @@
       "laneIds": [
         "lane-bendis"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "age-of-ultron-2013-9",
@@ -12750,7 +12884,7 @@
       "laneIds": [
         "lane-bendis"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "age-of-ultron-2013-10",
@@ -12770,7 +12904,7 @@
       "laneIds": [
         "lane-bendis"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-10-bendis-finale"
     },
     {
       "id": "avengers-2012-1",
@@ -12789,7 +12923,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-11-avengers-world"
     },
     {
       "id": "avengers-2012-2",
@@ -12808,7 +12942,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-11-avengers-world"
     },
     {
       "id": "avengers-2012-3",
@@ -12827,7 +12961,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-11-avengers-world"
     },
     {
       "id": "avengers-2012-4",
@@ -12846,7 +12980,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-11-avengers-world"
     },
     {
       "id": "avengers-2012-5",
@@ -12865,7 +12999,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-11-avengers-world"
     },
     {
       "id": "avengers-2012-6",
@@ -12884,7 +13018,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-11-avengers-world"
     },
     {
       "id": "avengers-2012-7",
@@ -12903,7 +13037,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-11-avengers-world"
     },
     {
       "id": "avengers-2012-8",
@@ -12922,7 +13056,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-11-avengers-world"
     },
     {
       "id": "avengers-2012-9",
@@ -12942,7 +13076,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-11-avengers-world"
     },
     {
       "id": "avengers-2012-10",
@@ -12961,7 +13095,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-11-avengers-world"
     },
     {
       "id": "avengers-2012-11",
@@ -12980,7 +13114,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-11-avengers-world"
     },
     {
       "id": "avengers-2012-12",
@@ -13000,7 +13134,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-11-avengers-world"
     },
     {
       "id": "avengers-2012-13",
@@ -13020,7 +13154,140 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-11-avengers-world"
+    },
+    {
+      "id": "new-avengers-2013-1",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "1",
+      "sortNumber": 1,
+      "displayLabel": "New Avengers (2013) #1",
+      "coverYear": 2013,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Steve Epting"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-11-avengers-world"
+    },
+    {
+      "id": "new-avengers-2013-2",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "2",
+      "sortNumber": 2,
+      "displayLabel": "New Avengers (2013) #2",
+      "coverYear": 2013,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Steve Epting"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-11-avengers-world"
+    },
+    {
+      "id": "new-avengers-2013-3",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "3",
+      "sortNumber": 3,
+      "displayLabel": "New Avengers (2013) #3",
+      "coverYear": 2013,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Steve Epting"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-11-avengers-world"
+    },
+    {
+      "id": "new-avengers-2013-4",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "4",
+      "sortNumber": 4,
+      "displayLabel": "New Avengers (2013) #4",
+      "coverYear": 2013,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Steve Epting"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-11-avengers-world"
+    },
+    {
+      "id": "new-avengers-2013-5",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "5",
+      "sortNumber": 5,
+      "displayLabel": "New Avengers (2013) #5",
+      "coverYear": 2013,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Steve Epting"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-11-avengers-world"
+    },
+    {
+      "id": "new-avengers-2013-6",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "6",
+      "sortNumber": 6,
+      "displayLabel": "New Avengers (2013) #6",
+      "coverYear": 2013,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Steve Epting"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-11-avengers-world"
+    },
+    {
+      "id": "new-avengers-2013-7",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "7",
+      "sortNumber": 7,
+      "displayLabel": "New Avengers (2013) #7",
+      "coverYear": 2013,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Mike Deodato Jr."
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-11-avengers-world"
     },
     {
       "id": "avengers-2012-14",
@@ -13040,7 +13307,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "avengers-2012-15",
@@ -13060,7 +13327,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "avengers-2012-16",
@@ -13080,7 +13347,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "avengers-2012-17",
@@ -13101,7 +13368,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "avengers-2012-18",
@@ -13120,7 +13387,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "avengers-2012-19",
@@ -13139,7 +13406,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "avengers-2012-20",
@@ -13158,7 +13425,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "avengers-2012-21",
@@ -13177,7 +13444,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "avengers-2012-22",
@@ -13196,7 +13463,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "avengers-2012-23",
@@ -13215,582 +13482,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-24",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "24",
-      "sortNumber": 24,
-      "displayLabel": "Avengers (2012) #24",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Esad Ribić",
-        "Salvador Larroca"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-25",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "25",
-      "sortNumber": 25,
-      "displayLabel": "Avengers (2012) #25",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Salvador Larroca"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-26",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "26",
-      "sortNumber": 26,
-      "displayLabel": "Avengers (2012) #26",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Salvador Larroca"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-27",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "27",
-      "sortNumber": 27,
-      "displayLabel": "Avengers (2012) #27",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Salvador Larroca"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-28",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "28",
-      "sortNumber": 28,
-      "displayLabel": "Avengers (2012) #28",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Salvador Larroca"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-29",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "29",
-      "sortNumber": 29,
-      "displayLabel": "Avengers (2012) #29",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Leinil Francis Yu"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-30",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "30",
-      "sortNumber": 30,
-      "displayLabel": "Avengers (2012) #30",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Leinil Francis Yu"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-31",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "31",
-      "sortNumber": 31,
-      "displayLabel": "Avengers (2012) #31",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Leinil Francis Yu"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-32",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "32",
-      "sortNumber": 32,
-      "displayLabel": "Avengers (2012) #32",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Leinil Francis Yu"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-33",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "33",
-      "sortNumber": 33,
-      "displayLabel": "Avengers (2012) #33",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Leinil Francis Yu"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-34",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "34",
-      "sortNumber": 34,
-      "displayLabel": "Avengers (2012) #34",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Leinil Francis Yu"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-34-pt-1",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "34.1",
-      "sortNumber": 34.1,
-      "displayLabel": "Avengers (2012) #34.1",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Al Ewing",
-        "Dale Keown"
-      ],
-      "classification": "necessary-tie-in",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman",
-      "note": "Interlude chapter following Avengers (2012) #34."
-    },
-    {
-      "id": "avengers-2012-34-pt-2",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "34.2",
-      "sortNumber": 34.2,
-      "displayLabel": "Avengers (2012) #34.2",
-      "coverYear": 2015,
-      "format": "ongoing",
-      "creators": [
-        "Sam Humphries",
-        "Bengal"
-      ],
-      "classification": "necessary-tie-in",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman",
-      "note": "Interlude chapter following Avengers (2012) #34.1."
-    },
-    {
-      "id": "avengers-2012-35",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "35",
-      "sortNumber": 35,
-      "displayLabel": "Avengers (2012) #35",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Jim Cheung",
-        "Paco Medina"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-36",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "36",
-      "sortNumber": 36,
-      "displayLabel": "Avengers (2012) #36",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Stefano Caselli"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-37",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "37",
-      "sortNumber": 37,
-      "displayLabel": "Avengers (2012) #37",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Mike Deodato Jr."
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-38",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "38",
-      "sortNumber": 38,
-      "displayLabel": "Avengers (2012) #38",
-      "coverYear": 2015,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Stefano Caselli"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-39",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "39",
-      "sortNumber": 39,
-      "displayLabel": "Avengers (2012) #39",
-      "coverYear": 2015,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Mike Deodato Jr."
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-40",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "40",
-      "sortNumber": 40,
-      "displayLabel": "Avengers (2012) #40",
-      "coverYear": 2015,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Stefano Caselli"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-41",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "41",
-      "sortNumber": 41,
-      "displayLabel": "Avengers (2012) #41",
-      "coverYear": 2015,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Mike Deodato Jr."
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-42",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "42",
-      "sortNumber": 42,
-      "displayLabel": "Avengers (2012) #42",
-      "coverYear": 2015,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Stefano Caselli"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-43",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "43",
-      "sortNumber": 43,
-      "displayLabel": "Avengers (2012) #43",
-      "coverYear": 2015,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Mike Mayhew"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "avengers-2012-44",
-      "seriesId": "avengers-2012",
-      "seriesTitle": "Avengers",
-      "issueNumber": "44",
-      "sortNumber": 44,
-      "displayLabel": "Avengers (2012) #44",
-      "coverYear": 2015,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Stefano Caselli",
-        "Kev Walker"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-1",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "1",
-      "sortNumber": 1,
-      "displayLabel": "New Avengers (2013) #1",
-      "coverYear": 2013,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Steve Epting"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-2",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "2",
-      "sortNumber": 2,
-      "displayLabel": "New Avengers (2013) #2",
-      "coverYear": 2013,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Steve Epting"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-3",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "3",
-      "sortNumber": 3,
-      "displayLabel": "New Avengers (2013) #3",
-      "coverYear": 2013,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Steve Epting"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-4",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "4",
-      "sortNumber": 4,
-      "displayLabel": "New Avengers (2013) #4",
-      "coverYear": 2013,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Steve Epting"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-5",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "5",
-      "sortNumber": 5,
-      "displayLabel": "New Avengers (2013) #5",
-      "coverYear": 2013,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Steve Epting"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-6",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "6",
-      "sortNumber": 6,
-      "displayLabel": "New Avengers (2013) #6",
-      "coverYear": 2013,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Steve Epting"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-7",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "7",
-      "sortNumber": 7,
-      "displayLabel": "New Avengers (2013) #7",
-      "coverYear": 2013,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Mike Deodato Jr."
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "new-avengers-2013-8",
@@ -13809,7 +13501,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "new-avengers-2013-9",
@@ -13828,7 +13520,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "new-avengers-2013-10",
@@ -13847,7 +13539,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "new-avengers-2013-11",
@@ -13866,7 +13558,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "new-avengers-2013-12",
@@ -13885,428 +13577,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-13",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "13",
-      "sortNumber": 13,
-      "displayLabel": "New Avengers (2013) #13",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Simone Bianchi"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-14",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "14",
-      "sortNumber": 14,
-      "displayLabel": "New Avengers (2013) #14",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Simone Bianchi"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-15",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "15",
-      "sortNumber": 15,
-      "displayLabel": "New Avengers (2013) #15",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Simone Bianchi"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-16",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "16",
-      "sortNumber": 16,
-      "displayLabel": "New Avengers (2013) #16",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Rags Morales"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-17",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "17",
-      "sortNumber": 17,
-      "displayLabel": "New Avengers (2013) #17",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Rags Morales"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-annual-2014-1",
-      "seriesId": "new-avengers-annual-2014",
-      "seriesTitle": "New Avengers Annual",
-      "issueNumber": "1",
-      "sortNumber": 1,
-      "displayLabel": "New Avengers Annual (2014) #1",
-      "coverYear": 2014,
-      "format": "annual",
-      "creators": [
-        "Frank Barbiere",
-        "Marco Rudy"
-      ],
-      "classification": "necessary-tie-in",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman",
-      "note": "Annual interlude positioned alongside New Avengers (2013) #17–18."
-    },
-    {
-      "id": "new-avengers-2013-18",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "18",
-      "sortNumber": 18,
-      "displayLabel": "New Avengers (2013) #18",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Valerio Schiti"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-19",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "19",
-      "sortNumber": 19,
-      "displayLabel": "New Avengers (2013) #19",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Valerio Schiti"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-20",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "20",
-      "sortNumber": 20,
-      "displayLabel": "New Avengers (2013) #20",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Valerio Schiti"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-21",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "21",
-      "sortNumber": 21,
-      "displayLabel": "New Avengers (2013) #21",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Valerio Schiti",
-        "Salvador Larroca"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-22",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "22",
-      "sortNumber": 22,
-      "displayLabel": "New Avengers (2013) #22",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Kev Walker"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-23",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "23",
-      "sortNumber": 23,
-      "displayLabel": "New Avengers (2013) #23",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Kev Walker"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-24",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "24",
-      "sortNumber": 24,
-      "displayLabel": "New Avengers (2013) #24",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Valerio Schiti"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-25",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "25",
-      "sortNumber": 25,
-      "displayLabel": "New Avengers (2013) #25",
-      "coverYear": 2014,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Kev Walker"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-26",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "26",
-      "sortNumber": 26,
-      "displayLabel": "New Avengers (2013) #26",
-      "coverYear": 2015,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Kev Walker"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-27",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "27",
-      "sortNumber": 27,
-      "displayLabel": "New Avengers (2013) #27",
-      "coverYear": 2015,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Szymon Kudranski"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-28",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "28",
-      "sortNumber": 28,
-      "displayLabel": "New Avengers (2013) #28",
-      "coverYear": 2015,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Mike Deodato Jr.",
-        "Mike Perkins"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-29",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "29",
-      "sortNumber": 29,
-      "displayLabel": "New Avengers (2013) #29",
-      "coverYear": 2015,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Kev Walker"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-30",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "30",
-      "sortNumber": 30,
-      "displayLabel": "New Avengers (2013) #30",
-      "coverYear": 2015,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Dalibor Talajic"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-31",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "31",
-      "sortNumber": 31,
-      "displayLabel": "New Avengers (2013) #31",
-      "coverYear": 2015,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Kev Walker"
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-32",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "32",
-      "sortNumber": 32,
-      "displayLabel": "New Avengers (2013) #32",
-      "coverYear": 2015,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Mike Deodato Jr."
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
-    },
-    {
-      "id": "new-avengers-2013-33",
-      "seriesId": "new-avengers-2013",
-      "seriesTitle": "New Avengers",
-      "issueNumber": "33",
-      "sortNumber": 33,
-      "displayLabel": "New Avengers (2013) #33",
-      "coverYear": 2015,
-      "format": "ongoing",
-      "creators": [
-        "Jonathan Hickman",
-        "Mike Deodato Jr."
-      ],
-      "classification": "core",
-      "laneIds": [
-        "lane-hickman"
-      ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "infinity-2013-1",
@@ -14325,7 +13596,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "infinity-2013-2",
@@ -14345,7 +13616,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "infinity-2013-3",
@@ -14365,7 +13636,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "infinity-2013-4",
@@ -14385,7 +13656,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "infinity-2013-5",
@@ -14405,7 +13676,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "infinity-2013-6",
@@ -14425,7 +13696,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-12-infinity"
     },
     {
       "id": "avengers-world-2014-1",
@@ -14445,7 +13716,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-13-the-incursions"
     },
     {
       "id": "avengers-world-2014-2",
@@ -14465,7 +13736,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-13-the-incursions"
     },
     {
       "id": "avengers-world-2014-3",
@@ -14485,7 +13756,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-13-the-incursions"
     },
     {
       "id": "avengers-world-2014-4",
@@ -14505,7 +13776,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-13-the-incursions"
     },
     {
       "id": "avengers-world-2014-5",
@@ -14525,7 +13796,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-13-the-incursions"
     },
     {
       "id": "avengers-world-2014-6",
@@ -14544,7 +13815,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-13-the-incursions"
     },
     {
       "id": "avengers-world-2014-7",
@@ -14563,7 +13834,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-13-the-incursions"
     },
     {
       "id": "avengers-world-2014-8",
@@ -14582,7 +13853,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-13-the-incursions"
     },
     {
       "id": "avengers-world-2014-9",
@@ -14601,7 +13872,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-13-the-incursions"
     },
     {
       "id": "avengers-world-2014-10",
@@ -14620,7 +13891,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-13-the-incursions"
     },
     {
       "id": "avengers-world-2014-11",
@@ -14639,7 +13910,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-13-the-incursions"
     },
     {
       "id": "avengers-world-2014-12",
@@ -14658,7 +13929,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-13-the-incursions"
     },
     {
       "id": "avengers-world-2014-13",
@@ -14677,7 +13948,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-13-the-incursions"
     },
     {
       "id": "avengers-world-2014-14",
@@ -14696,7 +13967,487 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "avengers-2012-24",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "24",
+      "sortNumber": 24,
+      "displayLabel": "Avengers (2012) #24",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Esad Ribić",
+        "Salvador Larroca"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "avengers-2012-25",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "25",
+      "sortNumber": 25,
+      "displayLabel": "Avengers (2012) #25",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Salvador Larroca"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "avengers-2012-26",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "26",
+      "sortNumber": 26,
+      "displayLabel": "Avengers (2012) #26",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Salvador Larroca"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "avengers-2012-27",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "27",
+      "sortNumber": 27,
+      "displayLabel": "Avengers (2012) #27",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Salvador Larroca"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "avengers-2012-28",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "28",
+      "sortNumber": 28,
+      "displayLabel": "Avengers (2012) #28",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Salvador Larroca"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "avengers-2012-29",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "29",
+      "sortNumber": 29,
+      "displayLabel": "Avengers (2012) #29",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Leinil Francis Yu"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "avengers-2012-30",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "30",
+      "sortNumber": 30,
+      "displayLabel": "Avengers (2012) #30",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Leinil Francis Yu"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "avengers-2012-31",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "31",
+      "sortNumber": 31,
+      "displayLabel": "Avengers (2012) #31",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Leinil Francis Yu"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "avengers-2012-32",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "32",
+      "sortNumber": 32,
+      "displayLabel": "Avengers (2012) #32",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Leinil Francis Yu"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "avengers-2012-33",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "33",
+      "sortNumber": 33,
+      "displayLabel": "Avengers (2012) #33",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Leinil Francis Yu"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "avengers-2012-34",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "34",
+      "sortNumber": 34,
+      "displayLabel": "Avengers (2012) #34",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Leinil Francis Yu"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "avengers-2012-34-pt-1",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "34.1",
+      "sortNumber": 34.1,
+      "displayLabel": "Avengers (2012) #34.1",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Al Ewing",
+        "Dale Keown"
+      ],
+      "classification": "necessary-tie-in",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions",
+      "note": "Interlude chapter following Avengers (2012) #34."
+    },
+    {
+      "id": "avengers-2012-34-pt-2",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "34.2",
+      "sortNumber": 34.2,
+      "displayLabel": "Avengers (2012) #34.2",
+      "coverYear": 2015,
+      "format": "ongoing",
+      "creators": [
+        "Sam Humphries",
+        "Bengal"
+      ],
+      "classification": "necessary-tie-in",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions",
+      "note": "Interlude chapter following Avengers (2012) #34.1."
+    },
+    {
+      "id": "new-avengers-2013-13",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "13",
+      "sortNumber": 13,
+      "displayLabel": "New Avengers (2013) #13",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Simone Bianchi"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "new-avengers-2013-14",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "14",
+      "sortNumber": 14,
+      "displayLabel": "New Avengers (2013) #14",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Simone Bianchi"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "new-avengers-2013-15",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "15",
+      "sortNumber": 15,
+      "displayLabel": "New Avengers (2013) #15",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Simone Bianchi"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "new-avengers-2013-16",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "16",
+      "sortNumber": 16,
+      "displayLabel": "New Avengers (2013) #16",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Rags Morales"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "new-avengers-2013-17",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "17",
+      "sortNumber": 17,
+      "displayLabel": "New Avengers (2013) #17",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Rags Morales"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "new-avengers-annual-2014-1",
+      "seriesId": "new-avengers-annual-2014",
+      "seriesTitle": "New Avengers Annual",
+      "issueNumber": "1",
+      "sortNumber": 1,
+      "displayLabel": "New Avengers Annual (2014) #1",
+      "coverYear": 2014,
+      "format": "annual",
+      "creators": [
+        "Frank Barbiere",
+        "Marco Rudy"
+      ],
+      "classification": "necessary-tie-in",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions",
+      "note": "Annual interlude positioned alongside New Avengers (2013) #17–18."
+    },
+    {
+      "id": "new-avengers-2013-18",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "18",
+      "sortNumber": 18,
+      "displayLabel": "New Avengers (2013) #18",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Valerio Schiti"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "new-avengers-2013-19",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "19",
+      "sortNumber": 19,
+      "displayLabel": "New Avengers (2013) #19",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Valerio Schiti"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "new-avengers-2013-20",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "20",
+      "sortNumber": 20,
+      "displayLabel": "New Avengers (2013) #20",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Valerio Schiti"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "new-avengers-2013-21",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "21",
+      "sortNumber": 21,
+      "displayLabel": "New Avengers (2013) #21",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Valerio Schiti",
+        "Salvador Larroca"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "new-avengers-2013-22",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "22",
+      "sortNumber": 22,
+      "displayLabel": "New Avengers (2013) #22",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Kev Walker"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "new-avengers-2013-23",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "23",
+      "sortNumber": 23,
+      "displayLabel": "New Avengers (2013) #23",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Kev Walker"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-13-the-incursions"
     },
     {
       "id": "avengers-world-2014-15",
@@ -14716,7 +14467,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-13-the-incursions"
     },
     {
       "id": "avengers-world-2014-16",
@@ -14737,7 +14488,390 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-13-the-incursions"
+    },
+    {
+      "id": "avengers-2012-35",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "35",
+      "sortNumber": 35,
+      "displayLabel": "Avengers (2012) #35",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Jim Cheung",
+        "Paco Medina"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
+    },
+    {
+      "id": "avengers-2012-36",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "36",
+      "sortNumber": 36,
+      "displayLabel": "Avengers (2012) #36",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Stefano Caselli"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
+    },
+    {
+      "id": "avengers-2012-37",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "37",
+      "sortNumber": 37,
+      "displayLabel": "Avengers (2012) #37",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Mike Deodato Jr."
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
+    },
+    {
+      "id": "avengers-2012-38",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "38",
+      "sortNumber": 38,
+      "displayLabel": "Avengers (2012) #38",
+      "coverYear": 2015,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Stefano Caselli"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
+    },
+    {
+      "id": "avengers-2012-39",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "39",
+      "sortNumber": 39,
+      "displayLabel": "Avengers (2012) #39",
+      "coverYear": 2015,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Mike Deodato Jr."
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
+    },
+    {
+      "id": "avengers-2012-40",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "40",
+      "sortNumber": 40,
+      "displayLabel": "Avengers (2012) #40",
+      "coverYear": 2015,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Stefano Caselli"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
+    },
+    {
+      "id": "avengers-2012-41",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "41",
+      "sortNumber": 41,
+      "displayLabel": "Avengers (2012) #41",
+      "coverYear": 2015,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Mike Deodato Jr."
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
+    },
+    {
+      "id": "avengers-2012-42",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "42",
+      "sortNumber": 42,
+      "displayLabel": "Avengers (2012) #42",
+      "coverYear": 2015,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Stefano Caselli"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
+    },
+    {
+      "id": "avengers-2012-43",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "43",
+      "sortNumber": 43,
+      "displayLabel": "Avengers (2012) #43",
+      "coverYear": 2015,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Mike Mayhew"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
+    },
+    {
+      "id": "avengers-2012-44",
+      "seriesId": "avengers-2012",
+      "seriesTitle": "Avengers",
+      "issueNumber": "44",
+      "sortNumber": 44,
+      "displayLabel": "Avengers (2012) #44",
+      "coverYear": 2015,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Stefano Caselli",
+        "Kev Walker"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
+    },
+    {
+      "id": "new-avengers-2013-24",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "24",
+      "sortNumber": 24,
+      "displayLabel": "New Avengers (2013) #24",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Valerio Schiti"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
+    },
+    {
+      "id": "new-avengers-2013-25",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "25",
+      "sortNumber": 25,
+      "displayLabel": "New Avengers (2013) #25",
+      "coverYear": 2014,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Kev Walker"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
+    },
+    {
+      "id": "new-avengers-2013-26",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "26",
+      "sortNumber": 26,
+      "displayLabel": "New Avengers (2013) #26",
+      "coverYear": 2015,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Kev Walker"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
+    },
+    {
+      "id": "new-avengers-2013-27",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "27",
+      "sortNumber": 27,
+      "displayLabel": "New Avengers (2013) #27",
+      "coverYear": 2015,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Szymon Kudranski"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
+    },
+    {
+      "id": "new-avengers-2013-28",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "28",
+      "sortNumber": 28,
+      "displayLabel": "New Avengers (2013) #28",
+      "coverYear": 2015,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Mike Deodato Jr.",
+        "Mike Perkins"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
+    },
+    {
+      "id": "new-avengers-2013-29",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "29",
+      "sortNumber": 29,
+      "displayLabel": "New Avengers (2013) #29",
+      "coverYear": 2015,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Kev Walker"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
+    },
+    {
+      "id": "new-avengers-2013-30",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "30",
+      "sortNumber": 30,
+      "displayLabel": "New Avengers (2013) #30",
+      "coverYear": 2015,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Dalibor Talajic"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
+    },
+    {
+      "id": "new-avengers-2013-31",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "31",
+      "sortNumber": 31,
+      "displayLabel": "New Avengers (2013) #31",
+      "coverYear": 2015,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Kev Walker"
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
+    },
+    {
+      "id": "new-avengers-2013-32",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "32",
+      "sortNumber": 32,
+      "displayLabel": "New Avengers (2013) #32",
+      "coverYear": 2015,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Mike Deodato Jr."
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
+    },
+    {
+      "id": "new-avengers-2013-33",
+      "seriesId": "new-avengers-2013",
+      "seriesTitle": "New Avengers",
+      "issueNumber": "33",
+      "sortNumber": 33,
+      "displayLabel": "New Avengers (2013) #33",
+      "coverYear": 2015,
+      "format": "ongoing",
+      "creators": [
+        "Jonathan Hickman",
+        "Mike Deodato Jr."
+      ],
+      "classification": "core",
+      "laneIds": [
+        "lane-hickman"
+      ],
+      "primaryEraId": "era-14-time-runs-out"
     },
     {
       "id": "avengers-world-2014-17",
@@ -14756,7 +14890,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-14-time-runs-out"
     },
     {
       "id": "avengers-world-2014-18",
@@ -14775,7 +14909,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-14-time-runs-out"
     },
     {
       "id": "avengers-world-2014-19",
@@ -14794,7 +14928,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-14-time-runs-out"
     },
     {
       "id": "avengers-world-2014-20",
@@ -14813,7 +14947,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-14-time-runs-out"
     },
     {
       "id": "avengers-world-2014-21",
@@ -14832,7 +14966,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-10-marvel-now-hickman"
+      "primaryEraId": "era-14-time-runs-out"
     },
     {
       "id": "fcbd-secret-wars-2015-0",
@@ -14851,7 +14985,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-11-secret-wars",
+      "primaryEraId": "era-15-secret-wars",
       "subtitle": "Free Comic Book Day 2015",
       "note": "Free Comic Book Day 2015 prelude indexed as issue #0."
     },
@@ -14872,7 +15006,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-11-secret-wars"
+      "primaryEraId": "era-15-secret-wars"
     },
     {
       "id": "secret-wars-2015-2",
@@ -14891,7 +15025,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-11-secret-wars"
+      "primaryEraId": "era-15-secret-wars"
     },
     {
       "id": "secret-wars-2015-3",
@@ -14910,7 +15044,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-11-secret-wars"
+      "primaryEraId": "era-15-secret-wars"
     },
     {
       "id": "secret-wars-2015-4",
@@ -14929,7 +15063,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-11-secret-wars"
+      "primaryEraId": "era-15-secret-wars"
     },
     {
       "id": "secret-wars-2015-5",
@@ -14948,7 +15082,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-11-secret-wars"
+      "primaryEraId": "era-15-secret-wars"
     },
     {
       "id": "secret-wars-2015-6",
@@ -14967,7 +15101,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-11-secret-wars"
+      "primaryEraId": "era-15-secret-wars"
     },
     {
       "id": "secret-wars-2015-7",
@@ -14986,7 +15120,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-11-secret-wars"
+      "primaryEraId": "era-15-secret-wars"
     },
     {
       "id": "secret-wars-2015-8",
@@ -15005,7 +15139,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-11-secret-wars"
+      "primaryEraId": "era-15-secret-wars"
     },
     {
       "id": "secret-wars-2015-9",
@@ -15024,7 +15158,7 @@
       "laneIds": [
         "lane-hickman"
       ],
-      "primaryEraId": "era-11-secret-wars"
+      "primaryEraId": "era-15-secret-wars"
     }
   ],
   "blocks": [
@@ -15742,56 +15876,6 @@
       ]
     },
     {
-      "id": "block-shield-2010",
-      "eraId": "era-04-secret-invasion",
-      "laneId": "lane-hickman",
-      "secondaryLaneIds": [],
-      "orderIndex": 4,
-      "title": "S.H.I.E.L.D. (2010)",
-      "displayRange": "#1–6",
-      "seriesIds": [
-        "shield-2010"
-      ],
-      "issueIds": [
-        "shield-2010-1",
-        "shield-2010-2",
-        "shield-2010-3",
-        "shield-2010-4",
-        "shield-2010-5",
-        "shield-2010-6"
-      ],
-      "editorialClassification": "core",
-      "priority": "recommended",
-      "rationale": "Standalone historical-mystery foundation block in the Hickman lane; readable anytime.",
-      "isOptionalSkipAllowed": true,
-      "fineOrderGroupIds": []
-    },
-    {
-      "id": "block-shield-2011",
-      "eraId": "era-04-secret-invasion",
-      "laneId": "lane-hickman",
-      "secondaryLaneIds": [],
-      "orderIndex": 5,
-      "title": "S.H.I.E.L.D. (2011)",
-      "displayRange": "#1–6",
-      "seriesIds": [
-        "shield-2011"
-      ],
-      "issueIds": [
-        "shield-2011-1",
-        "shield-2011-2",
-        "shield-2011-3",
-        "shield-2011-4",
-        "shield-2011-5",
-        "shield-2011-6"
-      ],
-      "editorialClassification": "core",
-      "priority": "recommended",
-      "rationale": "Direct series continuation in the Hickman lane; issues #5–6 concluded publication in 2018.",
-      "isOptionalSkipAllowed": true,
-      "fineOrderGroupIds": []
-    },
-    {
       "id": "block-mighty-avengers-20-31",
       "eraId": "era-05-dark-reign",
       "laneId": "lane-bendis",
@@ -16152,13 +16236,13 @@
       ]
     },
     {
-      "id": "block-secret-warriors-10-28",
+      "id": "block-secret-warriors-10-16",
       "eraId": "era-06-siege",
       "laneId": "lane-hickman",
       "secondaryLaneIds": [],
       "orderIndex": 5,
-      "title": "Secret Warriors — Concluding Block",
-      "displayRange": "#10–28, Siege one-shot",
+      "title": "Secret Warriors — Siege Block",
+      "displayRange": "#10–16, Siege one-shot",
       "seriesIds": [
         "secret-warriors-2009",
         "siege-secret-warriors-2010"
@@ -16171,61 +16255,11 @@
         "secret-warriors-2009-14",
         "secret-warriors-2009-15",
         "secret-warriors-2009-16",
-        "siege-secret-warriors-2010-1",
-        "secret-warriors-2009-17",
-        "secret-warriors-2009-18",
-        "secret-warriors-2009-19",
-        "secret-warriors-2009-20",
-        "secret-warriors-2009-21",
-        "secret-warriors-2009-22",
-        "secret-warriors-2009-23",
-        "secret-warriors-2009-24",
-        "secret-warriors-2009-25",
-        "secret-warriors-2009-26",
-        "secret-warriors-2009-27",
-        "secret-warriors-2009-28"
+        "siege-secret-warriors-2010-1"
       ],
       "editorialClassification": "core",
       "priority": "essential",
-      "rationale": "Cohesive concluding block of Secret Warriors incorporating its Siege tie-in one-shot between #16 and #17.",
-      "isOptionalSkipAllowed": false,
-      "fineOrderGroupIds": []
-    },
-    {
-      "id": "block-fantastic-four-570-588",
-      "eraId": "era-06-siege",
-      "laneId": "lane-hickman",
-      "secondaryLaneIds": [],
-      "orderIndex": 6,
-      "title": "Fantastic Four (1998) — First Hickman Block",
-      "displayRange": "#570–588",
-      "seriesIds": [
-        "fantastic-four-1998"
-      ],
-      "issueIds": [
-        "fantastic-four-1998-570",
-        "fantastic-four-1998-571",
-        "fantastic-four-1998-572",
-        "fantastic-four-1998-573",
-        "fantastic-four-1998-574",
-        "fantastic-four-1998-575",
-        "fantastic-four-1998-576",
-        "fantastic-four-1998-577",
-        "fantastic-four-1998-578",
-        "fantastic-four-1998-579",
-        "fantastic-four-1998-580",
-        "fantastic-four-1998-581",
-        "fantastic-four-1998-582",
-        "fantastic-four-1998-583",
-        "fantastic-four-1998-584",
-        "fantastic-four-1998-585",
-        "fantastic-four-1998-586",
-        "fantastic-four-1998-587",
-        "fantastic-four-1998-588"
-      ],
-      "editorialClassification": "core",
-      "priority": "essential",
-      "rationale": "Complete nineteen-issue opening run of Hickman’s Fantastic Four block.",
+      "rationale": "Mid-run Secret Warriors block aligned with the Siege chapter, concluding with its tie-in one-shot.",
       "isOptionalSkipAllowed": false,
       "fineOrderGroupIds": []
     },
@@ -16404,11 +16438,130 @@
       "fineOrderGroupIds": []
     },
     {
-      "id": "block-ff-1-11",
+      "id": "block-shield-2010",
       "eraId": "era-07-heroic-age",
       "laneId": "lane-hickman",
       "secondaryLaneIds": [],
       "orderIndex": 6,
+      "title": "S.H.I.E.L.D. (2010)",
+      "displayRange": "#1–6",
+      "seriesIds": [
+        "shield-2010"
+      ],
+      "issueIds": [
+        "shield-2010-1",
+        "shield-2010-2",
+        "shield-2010-3",
+        "shield-2010-4",
+        "shield-2010-5",
+        "shield-2010-6"
+      ],
+      "editorialClassification": "core",
+      "priority": "recommended",
+      "rationale": "Standalone historical-mystery foundation block in the Hickman lane; readable anytime.",
+      "isOptionalSkipAllowed": true,
+      "fineOrderGroupIds": []
+    },
+    {
+      "id": "block-shield-2011",
+      "eraId": "era-07-heroic-age",
+      "laneId": "lane-hickman",
+      "secondaryLaneIds": [],
+      "orderIndex": 7,
+      "title": "S.H.I.E.L.D. (2011)",
+      "displayRange": "#1–6",
+      "seriesIds": [
+        "shield-2011"
+      ],
+      "issueIds": [
+        "shield-2011-1",
+        "shield-2011-2",
+        "shield-2011-3",
+        "shield-2011-4",
+        "shield-2011-5",
+        "shield-2011-6"
+      ],
+      "editorialClassification": "core",
+      "priority": "recommended",
+      "rationale": "Direct series continuation in the Hickman lane; issues #5–6 concluded publication in 2018.",
+      "isOptionalSkipAllowed": true,
+      "fineOrderGroupIds": []
+    },
+    {
+      "id": "block-secret-warriors-17-28",
+      "eraId": "era-07-heroic-age",
+      "laneId": "lane-hickman",
+      "secondaryLaneIds": [],
+      "orderIndex": 8,
+      "title": "Secret Warriors — Concluding Block",
+      "displayRange": "#17–28",
+      "seriesIds": [
+        "secret-warriors-2009"
+      ],
+      "issueIds": [
+        "secret-warriors-2009-17",
+        "secret-warriors-2009-18",
+        "secret-warriors-2009-19",
+        "secret-warriors-2009-20",
+        "secret-warriors-2009-21",
+        "secret-warriors-2009-22",
+        "secret-warriors-2009-23",
+        "secret-warriors-2009-24",
+        "secret-warriors-2009-25",
+        "secret-warriors-2009-26",
+        "secret-warriors-2009-27",
+        "secret-warriors-2009-28"
+      ],
+      "editorialClassification": "core",
+      "priority": "essential",
+      "rationale": "Concluding twelve-issue block completing Hickman’s Secret Warriors ongoing series.",
+      "isOptionalSkipAllowed": false,
+      "fineOrderGroupIds": []
+    },
+    {
+      "id": "block-fantastic-four-570-588",
+      "eraId": "era-07-heroic-age",
+      "laneId": "lane-hickman",
+      "secondaryLaneIds": [],
+      "orderIndex": 9,
+      "title": "Fantastic Four (1998) — First Hickman Block",
+      "displayRange": "#570–588",
+      "seriesIds": [
+        "fantastic-four-1998"
+      ],
+      "issueIds": [
+        "fantastic-four-1998-570",
+        "fantastic-four-1998-571",
+        "fantastic-four-1998-572",
+        "fantastic-four-1998-573",
+        "fantastic-four-1998-574",
+        "fantastic-four-1998-575",
+        "fantastic-four-1998-576",
+        "fantastic-four-1998-577",
+        "fantastic-four-1998-578",
+        "fantastic-four-1998-579",
+        "fantastic-four-1998-580",
+        "fantastic-four-1998-581",
+        "fantastic-four-1998-582",
+        "fantastic-four-1998-583",
+        "fantastic-four-1998-584",
+        "fantastic-four-1998-585",
+        "fantastic-four-1998-586",
+        "fantastic-four-1998-587",
+        "fantastic-four-1998-588"
+      ],
+      "editorialClassification": "core",
+      "priority": "essential",
+      "rationale": "Complete nineteen-issue opening run of Hickman’s Fantastic Four block.",
+      "isOptionalSkipAllowed": false,
+      "fineOrderGroupIds": []
+    },
+    {
+      "id": "block-ff-1-11",
+      "eraId": "era-07-heroic-age",
+      "laneId": "lane-hickman",
+      "secondaryLaneIds": [],
+      "orderIndex": 10,
       "title": "FF (2011) — Opening Block",
       "displayRange": "#1–11",
       "seriesIds": [
@@ -16954,7 +17107,7 @@
     },
     {
       "id": "block-marvel-now-handoff",
-      "eraId": "era-10-marvel-now-hickman",
+      "eraId": "era-10-bendis-finale",
       "laneId": "lane-bendis",
       "secondaryLaneIds": [],
       "orderIndex": 0,
@@ -16984,7 +17137,7 @@
     },
     {
       "id": "block-secret-avengers-29-37",
-      "eraId": "era-10-marvel-now-hickman",
+      "eraId": "era-10-bendis-finale",
       "laneId": "lane-origins-extras",
       "secondaryLaneIds": [],
       "orderIndex": 1,
@@ -17012,7 +17165,7 @@
     },
     {
       "id": "block-age-of-ultron",
-      "eraId": "era-10-marvel-now-hickman",
+      "eraId": "era-10-bendis-finale",
       "laneId": "lane-bendis",
       "secondaryLaneIds": [],
       "orderIndex": 2,
@@ -17040,13 +17193,13 @@
       "fineOrderGroupIds": []
     },
     {
-      "id": "block-avengers-2012-1-44",
-      "eraId": "era-10-marvel-now-hickman",
+      "id": "block-avengers-2012-1-13",
+      "eraId": "era-11-avengers-world",
       "laneId": "lane-hickman",
       "secondaryLaneIds": [],
-      "orderIndex": 3,
-      "title": "Avengers (2012) — Complete Run",
-      "displayRange": "#1–44, #34.1–34.2",
+      "orderIndex": 0,
+      "title": "Avengers (2012) — Avengers World Block",
+      "displayRange": "#1–13",
       "seriesIds": [
         "avengers-2012"
       ],
@@ -17063,7 +17216,56 @@
         "avengers-2012-10",
         "avengers-2012-11",
         "avengers-2012-12",
-        "avengers-2012-13",
+        "avengers-2012-13"
+      ],
+      "editorialClassification": "core",
+      "priority": "essential",
+      "rationale": "Opening thirteen-issue block of Hickman’s Avengers (2012) flagship series.",
+      "isOptionalSkipAllowed": false,
+      "fineOrderGroupIds": [
+        "fine-avengers-world"
+      ]
+    },
+    {
+      "id": "block-new-avengers-2013-1-7",
+      "eraId": "era-11-avengers-world",
+      "laneId": "lane-hickman",
+      "secondaryLaneIds": [],
+      "orderIndex": 1,
+      "title": "New Avengers (2013) — Opening Block",
+      "displayRange": "#1–7",
+      "seriesIds": [
+        "new-avengers-2013"
+      ],
+      "issueIds": [
+        "new-avengers-2013-1",
+        "new-avengers-2013-2",
+        "new-avengers-2013-3",
+        "new-avengers-2013-4",
+        "new-avengers-2013-5",
+        "new-avengers-2013-6",
+        "new-avengers-2013-7"
+      ],
+      "editorialClassification": "core",
+      "priority": "essential",
+      "rationale": "Opening seven-issue block of Hickman’s New Avengers (2013) companion series.",
+      "isOptionalSkipAllowed": false,
+      "fineOrderGroupIds": [
+        "fine-avengers-world"
+      ]
+    },
+    {
+      "id": "block-avengers-2012-14-23",
+      "eraId": "era-12-infinity",
+      "laneId": "lane-hickman",
+      "secondaryLaneIds": [],
+      "orderIndex": 0,
+      "title": "Avengers (2012) — Infinity Block",
+      "displayRange": "#14–23",
+      "seriesIds": [
+        "avengers-2012"
+      ],
+      "issueIds": [
         "avengers-2012-14",
         "avengers-2012-15",
         "avengers-2012-16",
@@ -17073,103 +17275,48 @@
         "avengers-2012-20",
         "avengers-2012-21",
         "avengers-2012-22",
-        "avengers-2012-23",
-        "avengers-2012-24",
-        "avengers-2012-25",
-        "avengers-2012-26",
-        "avengers-2012-27",
-        "avengers-2012-28",
-        "avengers-2012-29",
-        "avengers-2012-30",
-        "avengers-2012-31",
-        "avengers-2012-32",
-        "avengers-2012-33",
-        "avengers-2012-34",
-        "avengers-2012-34-pt-1",
-        "avengers-2012-34-pt-2",
-        "avengers-2012-35",
-        "avengers-2012-36",
-        "avengers-2012-37",
-        "avengers-2012-38",
-        "avengers-2012-39",
-        "avengers-2012-40",
-        "avengers-2012-41",
-        "avengers-2012-42",
-        "avengers-2012-43",
-        "avengers-2012-44"
+        "avengers-2012-23"
       ],
       "editorialClassification": "core",
       "priority": "essential",
-      "rationale": "Complete flagship Avengers (2012) volume with required Infinity and Time Runs Out fine orders.",
+      "rationale": "Ten-issue Avengers (2012) block interleaved directly with Infinity #1–6.",
       "isOptionalSkipAllowed": false,
       "fineOrderGroupIds": [
-        "fine-infinity",
-        "fine-time-runs-out"
+        "fine-infinity"
       ]
     },
     {
-      "id": "block-new-avengers-2013-1-33",
-      "eraId": "era-10-marvel-now-hickman",
+      "id": "block-new-avengers-2013-8-12",
+      "eraId": "era-12-infinity",
       "laneId": "lane-hickman",
       "secondaryLaneIds": [],
-      "orderIndex": 4,
-      "title": "New Avengers (2013) — Complete Run",
-      "displayRange": "#1–33, Annual #1",
+      "orderIndex": 1,
+      "title": "New Avengers (2013) — Infinity Block",
+      "displayRange": "#8–12",
       "seriesIds": [
-        "new-avengers-2013",
-        "new-avengers-annual-2014"
+        "new-avengers-2013"
       ],
       "issueIds": [
-        "new-avengers-2013-1",
-        "new-avengers-2013-2",
-        "new-avengers-2013-3",
-        "new-avengers-2013-4",
-        "new-avengers-2013-5",
-        "new-avengers-2013-6",
-        "new-avengers-2013-7",
         "new-avengers-2013-8",
         "new-avengers-2013-9",
         "new-avengers-2013-10",
         "new-avengers-2013-11",
-        "new-avengers-2013-12",
-        "new-avengers-2013-13",
-        "new-avengers-2013-14",
-        "new-avengers-2013-15",
-        "new-avengers-2013-16",
-        "new-avengers-2013-17",
-        "new-avengers-annual-2014-1",
-        "new-avengers-2013-18",
-        "new-avengers-2013-19",
-        "new-avengers-2013-20",
-        "new-avengers-2013-21",
-        "new-avengers-2013-22",
-        "new-avengers-2013-23",
-        "new-avengers-2013-24",
-        "new-avengers-2013-25",
-        "new-avengers-2013-26",
-        "new-avengers-2013-27",
-        "new-avengers-2013-28",
-        "new-avengers-2013-29",
-        "new-avengers-2013-30",
-        "new-avengers-2013-31",
-        "new-avengers-2013-32",
-        "new-avengers-2013-33"
+        "new-avengers-2013-12"
       ],
       "editorialClassification": "core",
       "priority": "essential",
-      "rationale": "Complete flagship New Avengers (2013) volume including Annual #1 and fine crossover links.",
+      "rationale": "Five-issue New Avengers (2013) block interleaved directly with Infinity #1–6.",
       "isOptionalSkipAllowed": false,
       "fineOrderGroupIds": [
-        "fine-infinity",
-        "fine-time-runs-out"
+        "fine-infinity"
       ]
     },
     {
       "id": "block-infinity-event",
-      "eraId": "era-10-marvel-now-hickman",
+      "eraId": "era-12-infinity",
       "laneId": "lane-hickman",
       "secondaryLaneIds": [],
-      "orderIndex": 5,
+      "orderIndex": 2,
       "title": "Infinity",
       "displayRange": "#1–6",
       "seriesIds": [
@@ -17192,13 +17339,13 @@
       ]
     },
     {
-      "id": "block-avengers-world-1-21",
-      "eraId": "era-10-marvel-now-hickman",
+      "id": "block-avengers-world-1-14",
+      "eraId": "era-13-the-incursions",
       "laneId": "lane-hickman",
       "secondaryLaneIds": [],
-      "orderIndex": 6,
-      "title": "Avengers World (2014)",
-      "displayRange": "#1–21",
+      "orderIndex": 0,
+      "title": "Avengers World (2014) — Opening Block",
+      "displayRange": "#1–14",
       "seriesIds": [
         "avengers-world-2014"
       ],
@@ -17216,9 +17363,181 @@
         "avengers-world-2014-11",
         "avengers-world-2014-12",
         "avengers-world-2014-13",
-        "avengers-world-2014-14",
+        "avengers-world-2014-14"
+      ],
+      "editorialClassification": "core",
+      "priority": "essential",
+      "rationale": "Opening fourteen-issue block of Avengers World (2014) positioned ahead of Avengers #24.",
+      "isOptionalSkipAllowed": false,
+      "fineOrderGroupIds": [
+        "fine-incursions"
+      ]
+    },
+    {
+      "id": "block-avengers-2012-24-34",
+      "eraId": "era-13-the-incursions",
+      "laneId": "lane-hickman",
+      "secondaryLaneIds": [],
+      "orderIndex": 1,
+      "title": "Avengers (2012) — Incursions Block",
+      "displayRange": "#24–34, #34.1–34.2",
+      "seriesIds": [
+        "avengers-2012"
+      ],
+      "issueIds": [
+        "avengers-2012-24",
+        "avengers-2012-25",
+        "avengers-2012-26",
+        "avengers-2012-27",
+        "avengers-2012-28",
+        "avengers-2012-29",
+        "avengers-2012-30",
+        "avengers-2012-31",
+        "avengers-2012-32",
+        "avengers-2012-33",
+        "avengers-2012-34",
+        "avengers-2012-34-pt-1",
+        "avengers-2012-34-pt-2"
+      ],
+      "editorialClassification": "core",
+      "priority": "essential",
+      "rationale": "Post-Infinity Avengers (2012) block concluding with interlude issues #34.1–34.2.",
+      "isOptionalSkipAllowed": false,
+      "fineOrderGroupIds": [
+        "fine-incursions"
+      ]
+    },
+    {
+      "id": "block-new-avengers-2013-13-23",
+      "eraId": "era-13-the-incursions",
+      "laneId": "lane-hickman",
+      "secondaryLaneIds": [],
+      "orderIndex": 2,
+      "title": "New Avengers (2013) — Incursions Block",
+      "displayRange": "#13–23, Annual #1",
+      "seriesIds": [
+        "new-avengers-2013",
+        "new-avengers-annual-2014"
+      ],
+      "issueIds": [
+        "new-avengers-2013-13",
+        "new-avengers-2013-14",
+        "new-avengers-2013-15",
+        "new-avengers-2013-16",
+        "new-avengers-2013-17",
+        "new-avengers-annual-2014-1",
+        "new-avengers-2013-18",
+        "new-avengers-2013-19",
+        "new-avengers-2013-20",
+        "new-avengers-2013-21",
+        "new-avengers-2013-22",
+        "new-avengers-2013-23"
+      ],
+      "editorialClassification": "core",
+      "priority": "essential",
+      "rationale": "Post-Infinity New Avengers (2013) block incorporating Annual #1 between #17 and #18.",
+      "isOptionalSkipAllowed": false,
+      "fineOrderGroupIds": [
+        "fine-incursions"
+      ]
+    },
+    {
+      "id": "block-avengers-world-15-16",
+      "eraId": "era-13-the-incursions",
+      "laneId": "lane-hickman",
+      "secondaryLaneIds": [],
+      "orderIndex": 3,
+      "title": "Avengers World (2014) — Bridge Issues",
+      "displayRange": "#15–16",
+      "seriesIds": [
+        "avengers-world-2014"
+      ],
+      "issueIds": [
         "avengers-world-2014-15",
-        "avengers-world-2014-16",
+        "avengers-world-2014-16"
+      ],
+      "editorialClassification": "core",
+      "priority": "essential",
+      "rationale": "Two-issue bridge block linking The Incursions into Time Runs Out.",
+      "isOptionalSkipAllowed": false,
+      "fineOrderGroupIds": [
+        "fine-incursions"
+      ]
+    },
+    {
+      "id": "block-avengers-2012-35-44",
+      "eraId": "era-14-time-runs-out",
+      "laneId": "lane-hickman",
+      "secondaryLaneIds": [],
+      "orderIndex": 0,
+      "title": "Avengers (2012) — Time Runs Out",
+      "displayRange": "#35–44",
+      "seriesIds": [
+        "avengers-2012"
+      ],
+      "issueIds": [
+        "avengers-2012-35",
+        "avengers-2012-36",
+        "avengers-2012-37",
+        "avengers-2012-38",
+        "avengers-2012-39",
+        "avengers-2012-40",
+        "avengers-2012-41",
+        "avengers-2012-42",
+        "avengers-2012-43",
+        "avengers-2012-44"
+      ],
+      "editorialClassification": "core",
+      "priority": "essential",
+      "rationale": "Final ten issues of Avengers (2012) interleaved with New Avengers (2013) #24–33.",
+      "isOptionalSkipAllowed": false,
+      "fineOrderGroupIds": [
+        "fine-time-runs-out"
+      ]
+    },
+    {
+      "id": "block-new-avengers-2013-24-33",
+      "eraId": "era-14-time-runs-out",
+      "laneId": "lane-hickman",
+      "secondaryLaneIds": [],
+      "orderIndex": 1,
+      "title": "New Avengers (2013) — Time Runs Out",
+      "displayRange": "#24–33",
+      "seriesIds": [
+        "new-avengers-2013"
+      ],
+      "issueIds": [
+        "new-avengers-2013-24",
+        "new-avengers-2013-25",
+        "new-avengers-2013-26",
+        "new-avengers-2013-27",
+        "new-avengers-2013-28",
+        "new-avengers-2013-29",
+        "new-avengers-2013-30",
+        "new-avengers-2013-31",
+        "new-avengers-2013-32",
+        "new-avengers-2013-33"
+      ],
+      "editorialClassification": "core",
+      "priority": "essential",
+      "rationale": "Final ten issues of New Avengers (2013) interleaved with Avengers (2012) #35–44.",
+      "isOptionalSkipAllowed": false,
+      "fineOrderGroupIds": [
+        "fine-time-runs-out"
+      ]
+    },
+    {
+      "id": "block-avengers-world-17-21",
+      "eraId": "era-14-time-runs-out",
+      "laneId": "lane-hickman",
+      "secondaryLaneIds": [],
+      "orderIndex": 2,
+      "title": "Avengers World (2014) — Concluding Block",
+      "displayRange": "#17–21",
+      "seriesIds": [
+        "avengers-world-2014"
+      ],
+      "issueIds": [
         "avengers-world-2014-17",
         "avengers-world-2014-18",
         "avengers-world-2014-19",
@@ -17227,7 +17546,7 @@
       ],
       "editorialClassification": "core",
       "priority": "essential",
-      "rationale": "Complete companion series whose final five issues close out the Time Runs Out fine order.",
+      "rationale": "Final five issues of Avengers World (2014) closing the Time Runs Out sequence.",
       "isOptionalSkipAllowed": false,
       "fineOrderGroupIds": [
         "fine-time-runs-out"
@@ -17235,7 +17554,7 @@
     },
     {
       "id": "block-secret-wars-2015",
-      "eraId": "era-11-secret-wars",
+      "eraId": "era-15-secret-wars",
       "laneId": "lane-hickman",
       "secondaryLaneIds": [],
       "orderIndex": 0,
@@ -17666,7 +17985,7 @@
     },
     {
       "id": "fine-infinity",
-      "eraId": "era-10-marvel-now-hickman",
+      "eraId": "era-12-infinity",
       "title": "Infinity — Issue-by-Issue Crossover Order",
       "required": true,
       "summary": "Interleaved chapter order uniting Infinity #1–6 with Avengers (2012) #14–23 and New Avengers (2013) #8–12.",
@@ -17804,7 +18123,7 @@
     },
     {
       "id": "fine-time-runs-out",
-      "eraId": "era-10-marvel-now-hickman",
+      "eraId": "era-14-time-runs-out",
       "title": "Time Runs Out — Issue-by-Issue Order",
       "required": true,
       "summary": "Alternating final sequence for Avengers (2012) #35–44 and New Avengers (2013) #24–33 followed by Avengers World #17–21.",
@@ -18955,6 +19274,396 @@
           "note": "Concluding companion chapter"
         }
       ]
+    },
+    {
+      "id": "fine-avengers-world",
+      "eraId": "era-11-avengers-world",
+      "title": "Avengers World — Optional Interleaved Order",
+      "required": false,
+      "summary": "Optional issue-by-issue interleaving for the opening chapters of Avengers (2012) #1–13 and New Avengers (2013) #1–7.",
+      "participatingLaneIds": [
+        "lane-hickman"
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "issueId": "avengers-2012-1",
+          "role": "core-event",
+          "note": "Opening chapter"
+        },
+        {
+          "stepNumber": 2,
+          "issueId": "avengers-2012-2",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 3,
+          "issueId": "avengers-2012-3",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 4,
+          "issueId": "new-avengers-2013-1",
+          "role": "parallel-chapter",
+          "note": "Companion opening chapter"
+        },
+        {
+          "stepNumber": 5,
+          "issueId": "new-avengers-2013-2",
+          "role": "parallel-chapter",
+          "note": "Parallel chapter"
+        },
+        {
+          "stepNumber": 6,
+          "issueId": "new-avengers-2013-3",
+          "role": "parallel-chapter",
+          "note": "Parallel chapter"
+        },
+        {
+          "stepNumber": 7,
+          "issueId": "avengers-2012-4",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 8,
+          "issueId": "avengers-2012-5",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 9,
+          "issueId": "new-avengers-2013-4",
+          "role": "parallel-chapter",
+          "note": "Parallel chapter"
+        },
+        {
+          "stepNumber": 10,
+          "issueId": "new-avengers-2013-5",
+          "role": "parallel-chapter",
+          "note": "Parallel chapter"
+        },
+        {
+          "stepNumber": 11,
+          "issueId": "new-avengers-2013-6",
+          "role": "parallel-chapter",
+          "note": "Parallel chapter"
+        },
+        {
+          "stepNumber": 12,
+          "issueId": "avengers-2012-6",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 13,
+          "issueId": "avengers-2012-7",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 14,
+          "issueId": "avengers-2012-8",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 15,
+          "issueId": "avengers-2012-9",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 16,
+          "issueId": "avengers-2012-10",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 17,
+          "issueId": "avengers-2012-11",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 18,
+          "issueId": "avengers-2012-12",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 19,
+          "issueId": "avengers-2012-13",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 20,
+          "issueId": "new-avengers-2013-7",
+          "role": "epilogue",
+          "note": "Bridge chapter ahead of Infinity"
+        }
+      ]
+    },
+    {
+      "id": "fine-incursions",
+      "eraId": "era-13-the-incursions",
+      "title": "The Incursions — Optional Interleaved Order",
+      "required": false,
+      "summary": "Optional interleaved sequence uniting Avengers World #1–16, Avengers (2012) #24–34.2, and New Avengers (2013) #13–23 plus Annual #1.",
+      "participatingLaneIds": [
+        "lane-hickman"
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "issueId": "avengers-world-2014-1",
+          "role": "parallel-chapter",
+          "note": "Companion series chapter"
+        },
+        {
+          "stepNumber": 2,
+          "issueId": "avengers-world-2014-2",
+          "role": "parallel-chapter",
+          "note": "Companion series chapter"
+        },
+        {
+          "stepNumber": 3,
+          "issueId": "avengers-world-2014-3",
+          "role": "parallel-chapter",
+          "note": "Companion series chapter"
+        },
+        {
+          "stepNumber": 4,
+          "issueId": "avengers-world-2014-4",
+          "role": "parallel-chapter",
+          "note": "Companion series chapter"
+        },
+        {
+          "stepNumber": 5,
+          "issueId": "avengers-world-2014-5",
+          "role": "parallel-chapter",
+          "note": "Companion series chapter"
+        },
+        {
+          "stepNumber": 6,
+          "issueId": "avengers-world-2014-6",
+          "role": "parallel-chapter",
+          "note": "Companion series chapter"
+        },
+        {
+          "stepNumber": 7,
+          "issueId": "avengers-world-2014-7",
+          "role": "parallel-chapter",
+          "note": "Companion series chapter"
+        },
+        {
+          "stepNumber": 8,
+          "issueId": "avengers-world-2014-8",
+          "role": "parallel-chapter",
+          "note": "Companion series chapter"
+        },
+        {
+          "stepNumber": 9,
+          "issueId": "avengers-world-2014-9",
+          "role": "parallel-chapter",
+          "note": "Companion series chapter"
+        },
+        {
+          "stepNumber": 10,
+          "issueId": "avengers-world-2014-10",
+          "role": "parallel-chapter",
+          "note": "Companion series chapter"
+        },
+        {
+          "stepNumber": 11,
+          "issueId": "avengers-world-2014-11",
+          "role": "parallel-chapter",
+          "note": "Companion series chapter"
+        },
+        {
+          "stepNumber": 12,
+          "issueId": "avengers-world-2014-12",
+          "role": "parallel-chapter",
+          "note": "Companion series chapter"
+        },
+        {
+          "stepNumber": 13,
+          "issueId": "avengers-world-2014-13",
+          "role": "parallel-chapter",
+          "note": "Companion series chapter"
+        },
+        {
+          "stepNumber": 14,
+          "issueId": "avengers-world-2014-14",
+          "role": "parallel-chapter",
+          "note": "Companion series chapter"
+        },
+        {
+          "stepNumber": 15,
+          "issueId": "avengers-2012-24",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 16,
+          "issueId": "new-avengers-2013-13",
+          "role": "parallel-chapter",
+          "note": "Parallel chapter"
+        },
+        {
+          "stepNumber": 17,
+          "issueId": "new-avengers-2013-14",
+          "role": "parallel-chapter",
+          "note": "Parallel chapter"
+        },
+        {
+          "stepNumber": 18,
+          "issueId": "new-avengers-2013-15",
+          "role": "parallel-chapter",
+          "note": "Parallel chapter"
+        },
+        {
+          "stepNumber": 19,
+          "issueId": "avengers-2012-25",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 20,
+          "issueId": "avengers-2012-26",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 21,
+          "issueId": "avengers-2012-27",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 22,
+          "issueId": "avengers-2012-28",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 23,
+          "issueId": "new-avengers-2013-16",
+          "role": "parallel-chapter",
+          "note": "Parallel chapter"
+        },
+        {
+          "stepNumber": 24,
+          "issueId": "new-avengers-2013-17",
+          "role": "parallel-chapter",
+          "note": "Parallel chapter"
+        },
+        {
+          "stepNumber": 25,
+          "issueId": "avengers-2012-29",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 26,
+          "issueId": "avengers-2012-30",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 27,
+          "issueId": "avengers-2012-31",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 28,
+          "issueId": "avengers-2012-32",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 29,
+          "issueId": "avengers-2012-33",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 30,
+          "issueId": "avengers-2012-34",
+          "role": "core-event",
+          "note": "Core chapter"
+        },
+        {
+          "stepNumber": 31,
+          "issueId": "new-avengers-annual-2014-1",
+          "role": "parallel-chapter",
+          "note": "Annual interlude"
+        },
+        {
+          "stepNumber": 32,
+          "issueId": "new-avengers-2013-18",
+          "role": "parallel-chapter",
+          "note": "Parallel chapter"
+        },
+        {
+          "stepNumber": 33,
+          "issueId": "new-avengers-2013-19",
+          "role": "parallel-chapter",
+          "note": "Parallel chapter"
+        },
+        {
+          "stepNumber": 34,
+          "issueId": "new-avengers-2013-20",
+          "role": "parallel-chapter",
+          "note": "Parallel chapter"
+        },
+        {
+          "stepNumber": 35,
+          "issueId": "new-avengers-2013-21",
+          "role": "parallel-chapter",
+          "note": "Parallel chapter"
+        },
+        {
+          "stepNumber": 36,
+          "issueId": "new-avengers-2013-22",
+          "role": "parallel-chapter",
+          "note": "Parallel chapter"
+        },
+        {
+          "stepNumber": 37,
+          "issueId": "new-avengers-2013-23",
+          "role": "parallel-chapter",
+          "note": "Parallel chapter"
+        },
+        {
+          "stepNumber": 38,
+          "issueId": "avengers-2012-34-pt-1",
+          "role": "epilogue",
+          "note": "Point One interlude"
+        },
+        {
+          "stepNumber": 39,
+          "issueId": "avengers-2012-34-pt-2",
+          "role": "epilogue",
+          "note": "Point Two interlude"
+        },
+        {
+          "stepNumber": 40,
+          "issueId": "avengers-world-2014-15",
+          "role": "epilogue",
+          "note": "Bridge chapter"
+        },
+        {
+          "stepNumber": 41,
+          "issueId": "avengers-world-2014-16",
+          "role": "epilogue",
+          "note": "Bridge chapter"
+        }
+      ]
     }
   ],
   "dependencies": [
@@ -19290,7 +19999,7 @@
     {
       "id": "dep-048",
       "fromBlockId": "block-secret-warriors-1-9",
-      "toBlockId": "block-secret-warriors-10-28",
+      "toBlockId": "block-secret-warriors-10-16",
       "type": "series-continuation",
       "label": "Series continuation"
     },
@@ -19520,111 +20229,195 @@
     },
     {
       "id": "dep-081",
+      "fromBlockId": "block-secret-warriors-10-16",
+      "toBlockId": "block-secret-warriors-17-28",
+      "type": "series-continuation",
+      "label": "Series continuation"
+    },
+    {
+      "id": "dep-082",
       "fromBlockId": "block-avx-core",
       "toBlockId": "block-marvel-now-handoff",
       "type": "mandatory",
       "label": "Post-event transition"
     },
     {
-      "id": "dep-082",
+      "id": "dep-083",
       "fromBlockId": "block-avengers-2010-25-30",
       "toBlockId": "block-marvel-now-handoff",
       "type": "series-continuation",
       "label": "Series continuation"
     },
     {
-      "id": "dep-083",
+      "id": "dep-084",
       "fromBlockId": "block-new-avengers-2010-24-30",
       "toBlockId": "block-marvel-now-handoff",
       "type": "series-continuation",
       "label": "Series continuation"
     },
     {
-      "id": "dep-084",
+      "id": "dep-085",
       "fromBlockId": "block-secret-avengers-26-28",
       "toBlockId": "block-secret-avengers-29-37",
       "type": "series-continuation",
       "label": "Series continuation"
     },
     {
-      "id": "dep-085",
-      "fromBlockId": "block-fantastic-four-600-611",
-      "toBlockId": "block-avengers-2012-1-44",
-      "type": "recommended",
-      "label": "Hickman lane continuation"
-    },
-    {
       "id": "dep-086",
-      "fromBlockId": "block-ff-12-23",
-      "toBlockId": "block-new-avengers-2013-1-33",
-      "type": "recommended",
-      "label": "Hickman lane continuation"
-    },
-    {
-      "id": "dep-087",
-      "fromBlockId": "block-ultimate-ultimates",
-      "toBlockId": "block-new-avengers-2013-1-33",
-      "type": "recommended",
-      "label": "Recommended Ultimate core context"
-    },
-    {
-      "id": "dep-088",
       "fromBlockId": "block-marvel-now-handoff",
       "toBlockId": "block-age-of-ultron",
       "type": "recommended",
       "label": "Closing Bendis lane event"
     },
     {
+      "id": "dep-087",
+      "fromBlockId": "block-fantastic-four-600-611",
+      "toBlockId": "block-avengers-2012-1-13",
+      "type": "recommended",
+      "label": "Hickman lane continuation"
+    },
+    {
+      "id": "dep-088",
+      "fromBlockId": "block-ff-12-23",
+      "toBlockId": "block-new-avengers-2013-1-7",
+      "type": "recommended",
+      "label": "Hickman lane continuation"
+    },
+    {
       "id": "dep-089",
-      "fromBlockId": "block-marvel-now-handoff",
-      "toBlockId": "block-avengers-2012-1-44",
-      "type": "convergence",
-      "label": "Event milestone connecting Bendis and Hickman lanes"
+      "fromBlockId": "block-ultimate-ultimates",
+      "toBlockId": "block-new-avengers-2013-1-7",
+      "type": "recommended",
+      "label": "Recommended Ultimate core context"
     },
     {
       "id": "dep-090",
       "fromBlockId": "block-marvel-now-handoff",
-      "toBlockId": "block-new-avengers-2013-1-33",
+      "toBlockId": "block-avengers-2012-1-13",
       "type": "convergence",
       "label": "Event milestone connecting Bendis and Hickman lanes"
     },
     {
       "id": "dep-091",
-      "fromBlockId": "block-avengers-2012-1-44",
-      "toBlockId": "block-infinity-event",
-      "type": "recommended",
-      "label": "Crossover tie-in chapter"
+      "fromBlockId": "block-marvel-now-handoff",
+      "toBlockId": "block-new-avengers-2013-1-7",
+      "type": "convergence",
+      "label": "Event milestone connecting Bendis and Hickman lanes"
     },
     {
       "id": "dep-092",
-      "fromBlockId": "block-new-avengers-2013-1-33",
+      "fromBlockId": "block-avengers-2012-1-13",
+      "toBlockId": "block-avengers-2012-14-23",
+      "type": "series-continuation",
+      "label": "Series continuation"
+    },
+    {
+      "id": "dep-093",
+      "fromBlockId": "block-new-avengers-2013-1-7",
+      "toBlockId": "block-new-avengers-2013-8-12",
+      "type": "series-continuation",
+      "label": "Series continuation"
+    },
+    {
+      "id": "dep-094",
+      "fromBlockId": "block-avengers-2012-14-23",
       "toBlockId": "block-infinity-event",
       "type": "recommended",
       "label": "Crossover tie-in chapter"
     },
     {
-      "id": "dep-093",
-      "fromBlockId": "block-infinity-event",
-      "toBlockId": "block-avengers-world-1-21",
-      "type": "recommended",
-      "label": "Parallel reading block"
-    },
-    {
-      "id": "dep-094",
-      "fromBlockId": "block-avengers-2012-1-44",
-      "toBlockId": "block-secret-wars-2015",
-      "type": "mandatory",
-      "label": "Required saga prerequisite"
-    },
-    {
       "id": "dep-095",
-      "fromBlockId": "block-new-avengers-2013-1-33",
-      "toBlockId": "block-secret-wars-2015",
-      "type": "mandatory",
-      "label": "Required saga prerequisite"
+      "fromBlockId": "block-new-avengers-2013-8-12",
+      "toBlockId": "block-infinity-event",
+      "type": "recommended",
+      "label": "Crossover tie-in chapter"
     },
     {
       "id": "dep-096",
+      "fromBlockId": "block-avengers-2012-14-23",
+      "toBlockId": "block-avengers-2012-24-34",
+      "type": "series-continuation",
+      "label": "Series continuation"
+    },
+    {
+      "id": "dep-097",
+      "fromBlockId": "block-new-avengers-2013-8-12",
+      "toBlockId": "block-new-avengers-2013-13-23",
+      "type": "series-continuation",
+      "label": "Series continuation"
+    },
+    {
+      "id": "dep-098",
+      "fromBlockId": "block-infinity-event",
+      "toBlockId": "block-avengers-world-1-14",
+      "type": "recommended",
+      "label": "Post-event series launch"
+    },
+    {
+      "id": "dep-099",
+      "fromBlockId": "block-infinity-event",
+      "toBlockId": "block-avengers-2012-24-34",
+      "type": "mandatory",
+      "label": "Post-event continuation"
+    },
+    {
+      "id": "dep-100",
+      "fromBlockId": "block-infinity-event",
+      "toBlockId": "block-new-avengers-2013-13-23",
+      "type": "mandatory",
+      "label": "Post-event continuation"
+    },
+    {
+      "id": "dep-101",
+      "fromBlockId": "block-avengers-world-1-14",
+      "toBlockId": "block-avengers-world-15-16",
+      "type": "series-continuation",
+      "label": "Series continuation"
+    },
+    {
+      "id": "dep-102",
+      "fromBlockId": "block-avengers-2012-24-34",
+      "toBlockId": "block-avengers-2012-35-44",
+      "type": "series-continuation",
+      "label": "Series continuation"
+    },
+    {
+      "id": "dep-103",
+      "fromBlockId": "block-new-avengers-2013-13-23",
+      "toBlockId": "block-new-avengers-2013-24-33",
+      "type": "series-continuation",
+      "label": "Series continuation"
+    },
+    {
+      "id": "dep-104",
+      "fromBlockId": "block-avengers-world-15-16",
+      "toBlockId": "block-avengers-world-17-21",
+      "type": "series-continuation",
+      "label": "Series continuation"
+    },
+    {
+      "id": "dep-105",
+      "fromBlockId": "block-avengers-2012-35-44",
+      "toBlockId": "block-secret-wars-2015",
+      "type": "mandatory",
+      "label": "Required saga prerequisite"
+    },
+    {
+      "id": "dep-106",
+      "fromBlockId": "block-new-avengers-2013-24-33",
+      "toBlockId": "block-secret-wars-2015",
+      "type": "mandatory",
+      "label": "Required saga prerequisite"
+    },
+    {
+      "id": "dep-107",
+      "fromBlockId": "block-avengers-world-17-21",
+      "toBlockId": "block-secret-wars-2015",
+      "type": "recommended",
+      "label": "Companion prelude context"
+    },
+    {
+      "id": "dep-108",
       "fromBlockId": "block-ultimate-ultimates",
       "toBlockId": "block-secret-wars-2015",
       "type": "recommended",
@@ -19702,14 +20495,14 @@
         "block-mighty-avengers-32-36",
         "block-dark-avengers-13-16",
         "block-initiative-31-35",
-        "block-secret-warriors-10-28"
+        "block-secret-warriors-10-16"
       ],
       "summary": "Event milestone aligning the conclusion of the first Bendis Avengers cycle, the final Initiative block, and the ongoing Secret Warriors run.",
       "handoffLabel": "Cross-lane event hub"
     },
     {
       "id": "conv-marvel-now-handoff",
-      "eraId": "era-10-marvel-now-hickman",
+      "eraId": "era-11-avengers-world",
       "orderIndex": 0,
       "title": "Marvel NOW! Flagship Handoff",
       "participatingLaneIds": [
@@ -19718,10 +20511,10 @@
       ],
       "blockIds": [
         "block-marvel-now-handoff",
-        "block-avengers-2012-1-44",
-        "block-new-avengers-2013-1-33"
+        "block-avengers-2012-1-13",
+        "block-new-avengers-2013-1-7"
       ],
-      "summary": "Transition milestone shifting flagship Avengers and New Avengers reading from the Bendis lane to the Hickman lane.",
+      "summary": "Transition milestone shifting flagship Avengers and New Avengers reading from the Bendis Finale chapter to Hickman’s Avengers World chapter.",
       "handoffLabel": "Primary lane handoff"
     }
   ]
